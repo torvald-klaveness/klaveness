@@ -46,13 +46,15 @@ export const careersHome = {
     ] satisfies RichLine,
     image: heroCareers,
   },
-  // Client's revised text (October 2026).
+  // Client's revised text (October 2026). First line is the section's serif statement.
+  introEyebrow: "Careers at Klaveness",
   intro: [
     "The shipping industry is evolving rapidly. Decarbonization, digitalization, changing trade patterns, and increasing complexity across global supply chains are reshaping how cargo moves around the world.",
     "At Klaveness, we see these challenges as opportunities. We are looking for curious, ambitious people who want to learn, grow, and contribute to shaping the future of shipping.",
     "Whether you are early in your career or an experienced professional, you’ll have the opportunity to work alongside talented colleagues from around the world and contribute to solutions that make shipping more efficient, resilient, and sustainable.",
   ],
   joining: {
+    eyebrow: "Opportunities",
     title: "Joining our team",
     paragraphs: [
       "Klaveness offers opportunities across a wide range of disciplines, including commercial shipping, operations, technology, finance, compliance, sustainability, and corporate services.",
@@ -63,6 +65,7 @@ export const careersHome = {
     imageAlt: "Two Klaveness colleagues working together at a screen in the Singapore office",
   },
   students: {
+    eyebrow: "Early careers",
     title: "Students and internships",
     paragraphs: [
       "We believe meaningful careers often start with meaningful opportunities.",
@@ -97,12 +100,14 @@ export const workingWithUs = {
         text: ", reflects our belief that shipping can work better. By challenging convention and finding smarter ways to move cargo, we aim to support more resilient, decarbonized, and cost-effective seaborne supply chains.",
       },
     ] satisfies RichLine,
+    valuesEyebrow: "Our values",
     valuesTitle:
-      "The decisions we make, the solutions we develop, and the way we work together are guided by our core values:",
+      "The decisions we make, the solutions we develop, and the way we work together are guided by four core values.",
     image: visionImage,
     imageAlt: "Two Klaveness colleagues in conversation at a meeting table",
   },
   development: {
+    eyebrow: "Growing with us",
     title: "Personal and professional development",
     paragraphs: [
       "Professional growth is a shared responsibility between employees and leaders. Through ongoing feedback, development conversations, training, and practical experience, we support employees in building rewarding long-term careers.",
@@ -116,10 +121,11 @@ export const workingWithUs = {
     imageAlt: "A Klaveness employee reading in the office library corner",
   },
   benefits: {
-    title: "Employee benefits",
+    eyebrow: "Employee benefits",
+    // Serif statement under the label (no separate title, per the designer review).
     intro:
       "We believe people do their best work when they have opportunities to grow, contribute, and maintain a healthy work-life balance. That’s why we focus on creating an environment where employees can develop their skills, take on new challenges, and build rewarding long-term careers.",
-    listIntro: "Benefits vary by role and location but include:",
+    listIntro: "Benefits vary by role and location, and include:",
     items: [
       { icon: "compensation", text: "Competitive compensation and benefits packages" },
       { icon: "development", text: "Professional development and training opportunities" },
@@ -148,16 +154,18 @@ export const lifeAtKlaveness = {
     image: heroLife,
   },
   impact: {
+    eyebrow: "Our culture",
     lead: "At Klaveness, employees have the opportunity to work across businesses, functions, and geographies while helping address some of the most important challenges facing global trade and maritime supply chains.",
     paragraphs: [
       "We combine the reach of an international business with the agility and responsibility that comes from being a Group with a diverse portfolio of companies. This creates opportunities to take ownership, broaden experience, and make a meaningful impact.",
       "Across the Group, we are united by a shared ambition to improve trading efficiency by finding better ways to align commercial, operational, and environmental considerations. Our culture is built on collaboration, trust, curiosity, and continuous improvement. We encourage employees to challenge established thinking, learn from one another, and contribute to shaping the future of shipping.",
     ],
-    links: { "trading efficiency": "/trading-efficiency" },
+    links: { "trading efficiency": "/strategy" },
     image: placeToGrowImage,
     imageAlt: "Two Klaveness colleagues discussing ideas at a whiteboard in the Manila office",
   },
   equalOpportunities: {
+    eyebrow: "Diversity and inclusion",
     title: "Equal opportunities",
     paragraphs: [
       "At Klaveness, we are committed to providing equal opportunities for all employees and applicants. Employment-related decisions are based on qualifications, merit, performance, and other job-related factors.",
@@ -211,6 +219,7 @@ export const meetOurPeople = {
     ] satisfies RichLine,
     image: heroMeet,
   },
+  introEyebrow: "Our people",
   intro: [
     "Across the Klaveness Group, employees contribute in many ways, from building commercial relationships and optimizing vessel operations to developing digital solutions, supporting customers, managing risk, and advancing new ideas across the maritime industry.",
     "What connects us is a shared ambition to improve the nature of shipping. Whether working in shipping, technology, finance, sustainability, or corporate functions, every employee plays a role in helping customers navigate an increasingly complex operating environment.",
@@ -299,7 +308,8 @@ export const vacanciesPage = {
     ] satisfies RichLine,
     image: heroVacancies,
   },
-  title: "Current Vacancies",
+  eyebrow: "Open positions",
+  title: "Current vacancies",
   empty: "We have no vacant positions for the time being.",
   follow: "Follow Torvald Klaveness on LinkedIn to hear about new opportunities.",
   /** Add open positions here; the page lists them automatically. */

@@ -31,13 +31,14 @@ export const dryBulkPage = {
     image: heroImage,
   },
   intro: {
+    eyebrow: "Our business",
     title: "Much more than your traditional operator",
     paragraphs: [
       "At Klaveness Dry Bulk, we believe that commercial shipping can be smarter, more collaborative, and deliver greater value across the maritime ecosystem.",
       "Yet the reality is that freight markets are highly competitive, where standard contracts and price-driven decisions often dominate. In this environment, differentiation can be limited and value is easily lost.",
     ],
     approach: {
-      heading: "Our approach is different.",
+      heading: "Our approach is different",
       points: [
         "We offer alternative freight structures that go beyond traditional market contracts.",
         "We combine market expertise with digital enablement to reduce trading inefficiencies.",
@@ -80,6 +81,7 @@ export const dryBulkPage = {
     ] satisfies RichLine,
   },
   baumarine: {
+    eyebrow: "Our Panamax pool",
     title: "Baumarine by Klaveness",
     paragraphs: [
       "Baumarine is our global Panamax and Kamsarmax pool and strategic platform for shipowners in volatile freight markets.",
@@ -90,6 +92,7 @@ export const dryBulkPage = {
     imageAlt: "A bulk carrier on the horizon at sunset, framed by dark cliffs",
   },
   innovation: {
+    eyebrow: "Digital innovation",
     title: "Innovation is in our DNA",
     paragraphs: [
       "Klaveness Dry Bulk developed its ‘Market Manager’ initiative to improve freight decision-making and increase transparency in bulk shipping markets. What began as an internal innovation soon became a market-facing digital solution.",

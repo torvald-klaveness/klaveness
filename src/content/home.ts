@@ -21,6 +21,8 @@ export const home = {
       { text: "the nature of", strong: false },
       { text: "Shipping", strong: true },
     ],
+    // Supporting line on the right of the title (designer review: balance the hero).
+    lead: "A pioneering shipping group developing and investing in companies that remove inefficiencies in how cargo is traded and transported by sea.",
   },
 
   // Client's revised homepage text (October 2026).
@@ -39,7 +41,7 @@ export const home = {
   // Entry points (client: "News, Trading Efficiency, Sustainability").
   entryPoints: [
     { icon: "news", title: "News", href: "/news" },
-    { icon: "chart", title: "Strategy", href: "/trading-efficiency" },
+    { icon: "chart", title: "Strategy", href: "/strategy" },
     { icon: "leaf", title: "Sustainability", href: "/sustainability" },
   ],
 

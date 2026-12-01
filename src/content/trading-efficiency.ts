@@ -10,7 +10,7 @@ import type { RichLine } from "@/content/types";
  * until the client supplies their own.
  */
 export const tradingEfficiencyPage = {
-  href: "/trading-efficiency",
+  href: "/strategy",
   meta: {
     title: "Strategy",
     description:
@@ -25,6 +25,7 @@ export const tradingEfficiencyPage = {
     image: heroImage,
   },
   intro: {
+    eyebrow: "Trading efficiency",
     statement:
       "Shipping moves the world’s food, energy, and raw materials. It is one of the most efficient industries in the world. Yet significant inefficiencies remain across the maritime value chain.",
     paragraphs: [
@@ -35,6 +36,7 @@ export const tradingEfficiencyPage = {
     imageAlt: "Deck view of a bulk carrier loading cement clinker from barges in Cam Pha, Vietnam",
   },
   whyItMatters: {
+    eyebrow: "The challenge",
     title: "Why it matters",
     paragraphs: [
       "The shipping industry is facing growing pressure to reduce emissions, improve resilience, manage volatility, and control costs. At the same time, supply chains are becoming increasingly complex and interconnected.",
@@ -43,6 +45,7 @@ export const tradingEfficiencyPage = {
     ],
   },
   opportunity: {
+    eyebrow: "Our research",
     title: "The opportunity",
     paragraphs: [
       [
@@ -79,6 +82,7 @@ export const tradingEfficiencyPage = {
     report: null as { label: string; href: string } | null,
   },
   whyNow: {
+    eyebrow: "Market trends",
     title: "Why now",
     paragraphs: [
       "Supply chains are becoming increasingly complex, expectations around resilience and transparency are growing, and the transition to lower-emission shipping is accelerating.",
@@ -89,6 +93,7 @@ export const tradingEfficiencyPage = {
     imageAlt: "Digital illustration of a cargo ship drawn in lines of blue light on a dark sea",
   },
   approach: {
+    eyebrow: "Our direction",
     title: "Our approach",
     paragraphs: [
       "Trading efficiency sits at the center of Klaveness’ corporate direction and our vision to improve the nature of shipping.",
@@ -99,11 +104,12 @@ export const tradingEfficiencyPage = {
     imageAlt: "Two Klaveness colleagues looking at a laptop together in the office",
   },
   explore: {
+    eyebrow: "Learn more",
     title: "Explore trading efficiency",
     body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our latest research, insights, and industry perspectives on the challenges and opportunities ahead.",
     // Topics without an href are not linked yet: destinations to come from the client.
     topics: [
-      { label: "What is trading efficiency", href: "/trading-efficiency/explained" },
+      { label: "What is trading efficiency", href: "/strategy/trading-efficiency" },
       { label: "Research and reports" },
       { label: "Customer stories" },
       { label: "Thought leadership" },

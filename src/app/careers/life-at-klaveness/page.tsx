@@ -3,7 +3,13 @@ import Image from "next/image";
 
 import { CareersNav } from "@/components/careers/CareersNav";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import {
+  Paragraphs,
+  Photo,
+  SectionIntro,
+  sectionY,
+  split,
+} from "@/components/sustainability/blocks";
 import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkedText } from "@/components/ui/LinkedText";
@@ -38,12 +44,12 @@ export default function LifeAtKlavenessPage() {
       {/* A place to grow and make an impact */}
       <section
         id="impact"
-        aria-label="A place to grow and make an impact"
+        aria-labelledby="impact-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <p className="font-serif text-quote font-light text-pretty text-copy">{impact.lead}</p>
+            <SectionIntro id="impact-title" eyebrow={impact.eyebrow} statement={impact.lead} />
             <div className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em] text-body font-light text-pretty text-copy">
               {impact.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>
@@ -75,9 +81,7 @@ export default function LifeAtKlavenessPage() {
             className="mx-auto w-full max-w-[26rem] md:max-w-none"
           />
           <div className="reveal md:max-w-[38rem]">
-            <h2 id="equal-opportunities-title" className="heading-display text-section text-copy">
-              {eo.title}
-            </h2>
+            <SectionIntro id="equal-opportunities-title" eyebrow={eo.eyebrow} title={eo.title} />
             <Paragraphs
               items={eo.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"

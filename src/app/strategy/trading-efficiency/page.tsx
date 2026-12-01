@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /*
  * A definition page only: what trading efficiency is, shown step by step.
- * Why it matters, the scale and Klaveness' approach live on /trading-efficiency.
+ * Why it matters, the scale and Klaveness' approach live on /strategy.
  * Wording follows the report "The cost of trading inefficiency in dry bulk and
  * tanker shipping" (Torvald Klaveness, November 2026).
  */
@@ -404,7 +404,7 @@ export default function TradingEfficiencyExplainedPage() {
                 Trading efficiency looks at the whole chain, not just one part of it. Read why it
                 matters and how Klaveness approaches it.
               </p>
-              <ArrowLink href="/trading-efficiency">Trading efficiency at Klaveness</ArrowLink>
+              <ArrowLink href="/strategy">Trading efficiency at Klaveness</ArrowLink>
             </div>
           </div>
         </section>

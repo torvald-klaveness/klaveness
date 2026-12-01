@@ -193,7 +193,7 @@ export const aboutPage = {
       "Shipping underpins global trade, yet many inefficiencies remain across the way we trade and transport cargo. We believe better outcomes come from finding smarter ways for cargo owners, shipowners, operators, and other stakeholders to work together. This belief is reflected in our focus on improving trading efficiency across global seaborne supply chains.",
       "This vision continues to guide our investments, our businesses, and the solutions we bring to market.",
     ],
-    dimensionsTitle: "What it means to us:",
+    dimensionsTitle: "What it means to us",
     dimensions: [
       {
         words: [{ text: "Improving", strong: true }],

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 import { CareersNav } from "@/components/careers/CareersNav";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, sectionY } from "@/components/sustainability/blocks";
+import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { careersPages, meetOurPeople as page } from "@/content/careers";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -43,12 +43,12 @@ export default function MeetOurPeoplePage() {
 
       <section
         id="stories"
-        aria-label="Stories from our people"
+        aria-labelledby="stories-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)] pb-[clamp(6rem,10vw,12rem)]`}
       >
         <div className="container-site">
           <div className="reveal max-w-[60rem]">
-            <p className="font-serif text-quote font-light text-pretty text-copy">{intro[0]}</p>
+            <SectionIntro id="stories-title" eyebrow={page.introEyebrow} statement={intro[0]} />
             <Paragraphs
               items={intro.slice(1)}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] max-w-[46rem] space-y-[1.15em]"

@@ -85,9 +85,9 @@ export default function AboutUsPage() {
             </div>
           </div>
 
-          <h3 className="reveal mt-[clamp(3rem,5vw,6rem)] text-label font-bold text-copy">
+          <Eyebrow as="h3" className="reveal mt-[clamp(3rem,5vw,6rem)]">
             {vision.dimensionsTitle}
-          </h3>
+          </Eyebrow>
 
           {/*
            * The three dimensions of the vision, styled after the homepage hero title.

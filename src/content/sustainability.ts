@@ -62,7 +62,7 @@ export const sustainabilityPage = {
       "Trading efficiency is a key pillar of our sustainability approach. More efficient trading patterns, better asset utilization, improved planning, and stronger coordination between stakeholders can reduce emissions, lower resource consumption, improve safety, and create greater value across the supply chain.",
       "Through the vessels, freight solutions and digital services of our portfolio companies, we help customers navigate an increasingly complex operating environment while contributing to a more sustainable shipping industry.",
     ],
-    link: { label: "More about our strategy", href: "/trading-efficiency" },
+    link: { label: "More about our strategy", href: "/strategy" },
   },
   esg: {
     eyebrow: "Our sustainability priorities",
@@ -118,7 +118,6 @@ export const esgPage = {
       "Torvald Klaveness supports the transition towards a lower-emission and more resource-efficient maritime industry through its ownership, investments and strategic priorities. We encourage our portfolio companies to identify and manage their most material environmental impacts, develop credible transition plans and explore commercial solutions that can improve both environmental and economic performance.",
       "Our role is to support progress across the portfolio while recognizing that environmental priorities, targets and actions must reflect the activities and responsibilities of each individual business.",
     ],
-    focusTitle: "We do this through:",
     focus: [
       "Integrating environmental risks and opportunities into strategy and investment decisions.",
       "Supporting portfolio companies in developing relevant targets and transition plans.",

@@ -68,7 +68,7 @@ export const mainNav: NavItem[] = [
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
     ],
   },
-  { label: "Strategy", href: "/trading-efficiency" },
+  { label: "Strategy", href: "/strategy" },
   {
     label: "Sustainability",
     href: "/sustainability",

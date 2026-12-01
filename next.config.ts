@@ -38,9 +38,15 @@ const nextConfig: NextConfig = {
         destination: "/about/ownership-and-investments",
         permanent: true,
       })),
+      // The Strategy page moved from /trading-efficiency to match its menu label (December 2026).
+      ...["/sustainability/trading-efficiency", "/trading-efficiency"].map((source) => ({
+        source,
+        destination: "/strategy",
+        permanent: true,
+      })),
       {
-        source: "/sustainability/trading-efficiency",
-        destination: "/trading-efficiency",
+        source: "/trading-efficiency/explained",
+        destination: "/strategy/trading-efficiency",
         permanent: true,
       },
       // Old individual bio pages open the bio panel on the leadership page.

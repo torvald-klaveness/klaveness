@@ -27,6 +27,13 @@ export const metadata: Metadata = {
   },
 };
 
+/** The pillar's title: serif, like section titles elsewhere, so it never looks like body text. */
+function PillarTitle({ children }: { children: string }) {
+  return (
+    <p className="heading-display text-section text-pretty text-copy">{children}</p>
+  );
+}
+
 function PillarEyebrow({ pillar, label }: { pillar: EsgPillarKey; label: string }) {
   const Icon = esgIcons[pillar];
   return (
@@ -65,9 +72,12 @@ export default function EsgPage() {
             <div className="reveal">
               <PillarEyebrow pillar="environmental" label={env.label} />
               <div className="mt-[clamp(1.5rem,2.6vw,3rem)]">
-                <SubHeading>{env.heading}</SubHeading>
-                <Paragraphs items={env.paragraphs} className="space-y-[1.15em]" />
-                <FocusList items={env.focus} title={env.focusTitle} />
+                <PillarTitle>{env.heading}</PillarTitle>
+                <Paragraphs
+                  items={env.paragraphs}
+                  className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+                />
+                <FocusList items={env.focus} label="How we do this" />
               </div>
             </div>
             <Photo
@@ -94,14 +104,17 @@ export default function EsgPage() {
             <div className="reveal">
               <PillarEyebrow pillar="social" label={social.label} />
               <div className="mt-[clamp(1.5rem,2.6vw,3rem)]">
-                <SubHeading>{social.working.heading}</SubHeading>
-                <Paragraphs items={social.working.paragraphs} className="space-y-[1.15em]" />
+                <PillarTitle>{social.working.heading}</PillarTitle>
+                <Paragraphs
+                  items={social.working.paragraphs}
+                  className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+                />
               </div>
               <div className="mt-[1.6em]">
                 <SubHeading>{social.beyond.heading}</SubHeading>
                 <Paragraphs items={social.beyond.paragraphs} className="space-y-[1.15em]" />
               </div>
-              <FocusList items={social.focus} />
+              <FocusList items={social.focus} label="Areas of focus" />
             </div>
           </div>
         </div>
@@ -118,9 +131,12 @@ export default function EsgPage() {
             <div className="reveal">
               <PillarEyebrow pillar="governance" label={gov.label} />
               <div className="mt-[clamp(1.5rem,2.6vw,3rem)]">
-                <SubHeading>{gov.heading}</SubHeading>
-                <Paragraphs items={gov.paragraphs} className="space-y-[1.15em]" />
-                <FocusList items={gov.focus} />
+                <PillarTitle>{gov.heading}</PillarTitle>
+                <Paragraphs
+                  items={gov.paragraphs}
+                  className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+                />
+                <FocusList items={gov.focus} label="Areas of focus" />
                 <p className="mt-[1.6em] text-body font-light text-copy">
                   {gov.structureNote.text}{" "}
                   <Link

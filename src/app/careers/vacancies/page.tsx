@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CareersNav } from "@/components/careers/CareersNav";
 import { ArrowRight, LinkedInIcon } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
-import { sectionY } from "@/components/sustainability/blocks";
+import { SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { careersPages, vacanciesPage as page } from "@/content/careers";
 import { formatNewsDate } from "@/lib/news/shared";
 import { site } from "@/content/site";
@@ -41,9 +41,12 @@ export default function VacanciesPage() {
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)] pb-[clamp(6rem,10vw,12rem)]`}
       >
         <div className="container-site">
-          <h2 id="vacancies-title" className="reveal heading-display text-section text-copy">
-            {page.title}
-          </h2>
+          <SectionIntro
+            id="vacancies-title"
+            eyebrow={page.eyebrow}
+            title={page.title}
+            className="reveal"
+          />
 
           {vacancies.length ? (
             <ul className="reveal mt-[clamp(1.75rem,3vw,3.5rem)] border-t border-copy">

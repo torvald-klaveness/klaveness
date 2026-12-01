@@ -3,9 +3,16 @@ import Link from "next/link";
 
 import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import {
+  Paragraphs,
+  Photo,
+  SectionIntro,
+  sectionY,
+  split,
+} from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CountUp } from "@/components/ui/CountUp";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RichText } from "@/components/ui/RichText";
 import { tradingEfficiencyPage as page } from "@/content/trading-efficiency";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -22,7 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function TradingEfficiencyPage() {
+export default function StrategyPage() {
   const { hero, intro, whyItMatters, opportunity, whyNow, approach, explore } = page;
 
   return (
@@ -39,17 +46,15 @@ export default function TradingEfficiencyPage() {
       {/* Introduction */}
       <section
         id="intro"
-        aria-label="Introduction"
+        aria-labelledby="intro-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <p className="font-serif text-quote font-light text-pretty text-copy">
-              {intro.statement}
-            </p>
+            <SectionIntro id="intro-title" eyebrow={intro.eyebrow} statement={intro.statement} />
             <Paragraphs
               items={intro.paragraphs}
-              className="mt-[clamp(1.5rem,2.4vw,2.75rem)] space-y-[1.15em]"
+              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
             />
           </div>
           <Photo image={intro.image} alt={intro.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" />
@@ -59,13 +64,14 @@ export default function TradingEfficiencyPage() {
       {/* Why it matters */}
       <section id="why-it-matters" aria-labelledby="why-it-matters-title" className={sectionY}>
         <div className="container-site">
-          <div className="grid gap-[clamp(1.5rem,3vw,3rem)] border-t border-copy pt-[clamp(2rem,3.4vw,4rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-[5.3%]">
-            <h2
+          {/* Label and title on the left, text on the right (as "Why we exist" on About us). */}
+          <div className="grid gap-[clamp(1.25rem,2.4vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-[5.3%]">
+            <SectionIntro
               id="why-it-matters-title"
-              className="reveal heading-display text-section text-balance text-copy"
-            >
-              {whyItMatters.title}
-            </h2>
+              eyebrow={whyItMatters.eyebrow}
+              title={whyItMatters.title}
+              className="reveal"
+            />
             <Paragraphs
               items={whyItMatters.paragraphs}
               className="reveal reveal-delay-1 space-y-[1.15em]"
@@ -78,9 +84,11 @@ export default function TradingEfficiencyPage() {
       <section id="the-opportunity" aria-labelledby="opportunity-title" className={sectionY}>
         <div className={`container-site items-start ${split.textImage}`}>
           <div className="reveal">
-            <h2 id="opportunity-title" className="heading-display text-section text-copy">
-              {opportunity.title}
-            </h2>
+            <SectionIntro
+              id="opportunity-title"
+              eyebrow={opportunity.eyebrow}
+              title={opportunity.title}
+            />
             <div className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em] text-body font-light text-pretty text-copy">
               {opportunity.paragraphs.map((line, index) => (
                 <p key={index}>
@@ -130,9 +138,7 @@ export default function TradingEfficiencyPage() {
             sizes="(min-width: 768px) 50vw, 100vw"
           />
           <div className="reveal">
-            <h2 id="why-now-title" className="heading-display text-section text-copy">
-              {whyNow.title}
-            </h2>
+            <SectionIntro id="why-now-title" eyebrow={whyNow.eyebrow} title={whyNow.title} />
             <Paragraphs
               items={whyNow.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -145,9 +151,7 @@ export default function TradingEfficiencyPage() {
       <section id="our-approach" aria-labelledby="approach-title" className={sectionY}>
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <h2 id="approach-title" className="heading-display text-section text-copy">
-              {approach.title}
-            </h2>
+            <SectionIntro id="approach-title" eyebrow={approach.eyebrow} title={approach.title} />
             <Paragraphs
               items={approach.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -170,9 +174,15 @@ export default function TradingEfficiencyPage() {
         <div className="container-site">
           <div className="reveal rounded-media bg-navy px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2.5rem,5vw,6rem)] text-white">
             <div className="grid gap-[clamp(1.25rem,2.4vw,3rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:items-end">
-              <h2 id="explore-title" className="heading-display text-section text-balance">
-                {explore.title}
-              </h2>
+              <div>
+                <Eyebrow tone="light">{explore.eyebrow}</Eyebrow>
+                <h2
+                  id="explore-title"
+                  className="heading-display mt-[clamp(1.5rem,2.6vw,3rem)] text-section text-balance"
+                >
+                  {explore.title}
+                </h2>
+              </div>
               <p className="text-body font-light text-pretty text-white/85">{explore.body}</p>
             </div>
             <ul className="mt-[clamp(2rem,3.6vw,4rem)] grid grid-cols-2 gap-[clamp(0.75rem,1.4vw,1.5rem)] lg:grid-cols-4">
