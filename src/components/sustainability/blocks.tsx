@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { RichText } from "@/components/ui/RichText";
 import type { RichLine } from "@/content/types";
@@ -58,11 +59,15 @@ export function SubHeading({
   return <Tag className="text-label font-bold text-copy">{children}</Tag>;
 }
 
-export function FocusList({ items }: { items: readonly string[] }) {
+/**
+ * Bulleted list under a section's text. No bold lead-in ("Areas of focus:"):
+ * the designer review asked for those to go, so they never compete with the
+ * section's title. Pass `label` only for a screen-reader name.
+ */
+export function FocusList({ items, label }: { items: readonly string[]; label?: string }) {
   return (
     <div className="mt-[1.6em] text-body text-copy">
-      <h4 className="font-bold">Areas of focus:</h4>
-      <ul className="list-dots font-light">
+      <ul aria-label={label} className="list-dots font-light">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -77,47 +82,68 @@ export function Photo({
   alt,
   sizes,
   className = "",
+  quality,
 }: {
   image: StaticImageData;
   alt: string;
   sizes: string;
   className?: string;
+  /** Optimizer quality (75 or 90, see next.config); 90 for detailed images. */
+  quality?: 75 | 90;
 }) {
   return (
     <div className={`reveal-image overflow-hidden rounded-media ${className}`}>
-      <Image src={image} alt={alt} placeholder="blur" sizes={sizes} className="h-auto w-full" />
+      <Image
+        src={image}
+        alt={alt}
+        placeholder="blur"
+        sizes={sizes}
+        quality={quality}
+        className="h-auto w-full"
+      />
     </div>
   );
 }
 
-/** Grey panel with “Our targets” and “<year> performance”, split by a hairline. */
-export function TargetsCard({
-  targets,
-  performance,
-  year,
+/**
+ * The site's one section opening (designer review, December 2026):
+ * the orange-ruled label, then EITHER a serif title OR a serif statement,
+ * never both. Body text follows in `Paragraphs`.
+ * The title (or, for a statement, the label) is the section's h2 with `id`.
+ */
+export function SectionIntro({
+  eyebrow,
+  title,
+  statement,
+  id,
+  className = "",
 }: {
-  targets: readonly string[];
-  performance: readonly string[];
-  year: number;
-}) {
+  eyebrow: string;
+  id: string;
+  className?: string;
+} & ({ title: ReactNode; statement?: never } | { statement: ReactNode; title?: never })) {
   return (
-    <div className="reveal mt-[clamp(3rem,4vw,4.75rem)] grid rounded-media bg-panel px-[clamp(1.5rem,3.2vw,3.75rem)] py-[clamp(2rem,3.6vw,4.25rem)] md:grid-cols-2">
-      <div className="pb-8 md:pr-[clamp(2rem,5vw,6rem)] md:pb-0">
-        <h4 className="font-serif text-label font-bold text-copy">Our targets:</h4>
-        <ul className="list-dots mt-[1.4em] text-body font-light text-copy">
-          {targets.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="border-t border-grey-50/70 pt-8 md:border-t-0 md:border-l md:pt-0 md:pl-[clamp(2rem,5vw,6.25rem)]">
-        <h4 className="font-serif text-label font-bold text-copy">{year} performance:</h4>
-        <ul className="list-dots mt-[1.4em] text-body font-light text-copy">
-          {performance.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
+    <div className={className}>
+      {title ? (
+        <>
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <h2
+            id={id}
+            className="heading-display mt-[clamp(1.5rem,2.6vw,3rem)] text-section text-pretty text-copy"
+          >
+            {title}
+          </h2>
+        </>
+      ) : (
+        <>
+          <Eyebrow as="h2" id={id}>
+            {eyebrow}
+          </Eyebrow>
+          <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
+            {statement}
+          </p>
+        </>
+      )}
     </div>
   );
 }

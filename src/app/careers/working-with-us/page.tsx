@@ -4,17 +4,24 @@ import { ValuesExplorer } from "@/components/about/ValuesExplorer";
 import { CareersNav } from "@/components/careers/CareersNav";
 import { benefitIcons } from "@/components/icons/benefits";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import {
+  Paragraphs,
+  Photo,
+  SectionIntro,
+  sectionY,
+  split,
+} from "@/components/sustainability/blocks";
 import { RichText } from "@/components/ui/RichText";
 import { aboutPage } from "@/content/about";
 import { careersPages, workingWithUs as page } from "@/content/careers";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: careersPages.workingWithUs.href },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
     url: careersPages.workingWithUs.href,
@@ -43,12 +50,13 @@ export default function WorkingWithUsPage() {
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>
             <div className="reveal">
-              <Eyebrow as="h2" id="vision-eyebrow">
-                {vision.eyebrow}
-              </Eyebrow>
-              <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
-                <RichText line={vision.statement} strongClassName="font-normal text-orange-ink" />
-              </p>
+              <SectionIntro
+                id="vision-eyebrow"
+                eyebrow={vision.eyebrow}
+                statement={
+                  <RichText line={vision.statement} strongClassName="font-normal text-orange-ink" />
+                }
+              />
             </div>
             <Photo
               image={vision.image}
@@ -58,7 +66,11 @@ export default function WorkingWithUsPage() {
           </div>
 
           <div className="mt-[clamp(4rem,7vw,8rem)]">
-            <ValuesExplorer title={vision.valuesTitle} items={aboutPage.values.items} />
+            <ValuesExplorer
+              eyebrow={vision.valuesEyebrow}
+              title={vision.valuesTitle}
+              items={aboutPage.values.items}
+            />
           </div>
         </div>
       </section>
@@ -72,9 +84,11 @@ export default function WorkingWithUsPage() {
             sizes="(min-width: 768px) 50vw, 100vw"
           />
           <div className="reveal">
-            <h2 id="development-title" className="heading-display text-section text-copy">
-              {development.title}
-            </h2>
+            <SectionIntro
+              id="development-title"
+              eyebrow={development.eyebrow}
+              title={development.title}
+            />
             <Paragraphs
               items={development.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -98,17 +112,12 @@ export default function WorkingWithUsPage() {
       >
         <div className="container-site">
           <div className="reveal max-w-[52rem]">
-            <h2 id="benefits-title" className="heading-display text-section text-copy">
-              {benefits.title}
-            </h2>
-            <p className="mt-[clamp(1.25rem,2vw,2.25rem)] font-serif text-quote font-light text-pretty text-copy">
-              {benefits.intro}
-            </p>
+            <SectionIntro id="benefits-title" eyebrow={benefits.eyebrow} statement={benefits.intro} />
           </div>
 
           <div className={`mt-[clamp(2.5rem,4vw,5rem)] items-center ${split.textImage}`}>
             <div className="reveal">
-              <p className="text-body font-medium text-copy">{benefits.listIntro}</p>
+              <p className="text-body font-light text-copy">{benefits.listIntro}</p>
               <ul className="mt-[clamp(1rem,1.6vw,1.75rem)] grid gap-px overflow-hidden rounded-xl bg-grey-50/60 sm:grid-cols-2">
                 {benefits.items.map((item) => {
                   const Icon = benefitIcons[item.icon];

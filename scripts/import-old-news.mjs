@@ -50,17 +50,19 @@ const MOVED_PAGES = {
   "/team": "/contact/team",
   "/baumarine": "/companies/klaveness-dry-bulk/baumarine",
   "/businesses/klaveness-dry-bulk": "/companies/klaveness-dry-bulk",
-  "/businesses/klaveness-holding": "/companies/klaveness-finance",
+  "/businesses/klaveness-holding": "/about/ownership-and-investments",
   "/sustainability/our-approach": "/sustainability",
-  "/sustainability/trading-efficiency": "/trading-efficiency",
+  "/sustainability/trading-efficiency": "/strategy",
+  "/trading-efficiency": "/strategy",
+  "/trading-efficiency-report-download": "/strategy/trading-efficiency-report",
   "/careers/equal-opportunities": "/careers/life-at-klaveness#equal-opportunities",
-  "/elisabeth-trstad": "/about/board-of-directors#elisabeth-torstad",
+  "/elisabeth-trstad": "/about/governance#elisabeth-torstad",
+  "/about/board-of-directors": "/about/governance#board-of-directors",
 };
 const LEADERSHIP = [
   "ernst-meyer",
   "trine-hellum",
   "fabian-flaaten",
-  "goran-andreassen",
   "engebret-dahm",
   "ingrid-kylstad",
   "michael-jorgensen",
@@ -74,7 +76,7 @@ const BOARD = [
   "mehrdad-amini",
 ];
 for (const slug of LEADERSHIP) MOVED_PAGES[`/${slug}`] = `/about/executive-committee#${slug}`;
-for (const slug of BOARD) MOVED_PAGES[`/${slug}`] = `/about/board-of-directors#${slug}`;
+for (const slug of BOARD) MOVED_PAGES[`/${slug}`] = `/about/governance#${slug}`;
 
 /* Pages the new site has at the same address. */
 const SAME_PAGES = new Set([
@@ -83,7 +85,7 @@ const SAME_PAGES = new Set([
   "/about/about-us",
   "/about/governance",
   "/about/executive-committee",
-  "/about/board-of-directors",
+  "/about/ownership-and-investments",
   "/about/financials",
   "/about/compliance",
   "/careers",
@@ -94,7 +96,11 @@ const SAME_PAGES = new Set([
   "/sustainability",
   "/sustainability/esg-priorities",
   "/sustainability/stakeholders",
-  "/trading-efficiency",
+  "/strategy",
+  "/contact/offices",
+  "/contact/team",
+  "/companies/klaveness-dry-bulk",
+  "/companies/klaveness-dry-bulk/baumarine",
 ]);
 
 /* Suggested filters; every article is reviewed by hand afterwards. */

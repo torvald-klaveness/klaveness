@@ -3,16 +3,24 @@ import type { Metadata } from "next";
 import { CareersNav } from "@/components/careers/CareersNav";
 import { OfficeClocks } from "@/components/careers/OfficeClocks";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import {
+  Paragraphs,
+  Photo,
+  SectionIntro,
+  sectionY,
+  split,
+} from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { careersHome as page, careersPages } from "@/content/careers";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: careersPages.home.href },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
     url: careersPages.home.href,
@@ -29,18 +37,19 @@ export default function CareersPage() {
         statement={hero.statement}
         image={hero.image}
         nextId="intro"
-        imagePosition="50% 45%"
+        imagePosition="20% 15%"
+        quality={90}
       />
 
       {/* Intro */}
       <section
         id="intro"
-        aria-label="Careers at Klaveness"
+        aria-labelledby="intro-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
       >
         <div className="container-site">
           <div className="reveal max-w-[60rem]">
-            <p className="font-serif text-quote font-light text-pretty text-copy">{intro[0]}</p>
+            <SectionIntro id="intro-title" eyebrow={page.introEyebrow} statement={intro[0]} />
             <Paragraphs
               items={intro.slice(1)}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] max-w-[46rem] space-y-[1.15em]"
@@ -54,9 +63,7 @@ export default function CareersPage() {
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>
             <div className="reveal">
-              <h2 id="joining-title" className="heading-display text-section text-copy">
-                {joining.title}
-              </h2>
+              <SectionIntro id="joining-title" eyebrow={joining.eyebrow} title={joining.title} />
               <Paragraphs
                 items={joining.paragraphs}
                 className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -98,9 +105,7 @@ export default function CareersPage() {
             className="mx-auto w-full max-w-[34rem] md:mx-0"
           />
           <div className="reveal">
-            <h2 id="students-title" className="heading-display text-section text-copy">
-              {students.title}
-            </h2>
+            <SectionIntro id="students-title" eyebrow={students.eyebrow} title={students.title} />
             <Paragraphs
               items={students.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"

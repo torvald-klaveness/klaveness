@@ -3,17 +3,25 @@ import Image from "next/image";
 
 import { CareersNav } from "@/components/careers/CareersNav";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import {
+  Paragraphs,
+  Photo,
+  SectionIntro,
+  sectionY,
+  split,
+} from "@/components/sustainability/blocks";
 import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { careersPages, lifeAtKlaveness as page } from "@/content/careers";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: careersPages.life.href },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
     url: careersPages.life.href,
@@ -36,12 +44,12 @@ export default function LifeAtKlavenessPage() {
       {/* A place to grow and make an impact */}
       <section
         id="impact"
-        aria-label="A place to grow and make an impact"
+        aria-labelledby="impact-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <p className="font-serif text-quote font-light text-pretty text-copy">{impact.lead}</p>
+            <SectionIntro id="impact-title" eyebrow={impact.eyebrow} statement={impact.lead} />
             <div className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em] text-body font-light text-pretty text-copy">
               {impact.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>
@@ -64,12 +72,16 @@ export default function LifeAtKlavenessPage() {
         aria-labelledby="equal-opportunities-title"
         className={`scroll-mt-16 ${sectionY}`}
       >
-        <div className={`container-site items-center ${split.imageText}`}>
-          <Photo image={eo.image} alt={eo.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" />
-          <div className="reveal">
-            <h2 id="equal-opportunities-title" className="heading-display text-section text-copy">
-              {eo.title}
-            </h2>
+        {/* Portrait photo in a narrower column, so it balances the text beside it. */}
+        <div className="container-site grid items-center gap-12 md:grid-cols-[38%_minmax(0,1fr)] md:gap-[8%]">
+          <Photo
+            image={eo.image}
+            alt={eo.imageAlt}
+            sizes="(min-width: 768px) 38vw, 100vw"
+            className="mx-auto w-full max-w-[26rem] md:max-w-none"
+          />
+          <div className="reveal md:max-w-[38rem]">
+            <SectionIntro id="equal-opportunities-title" eyebrow={eo.eyebrow} title={eo.title} />
             <Paragraphs
               items={eo.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
