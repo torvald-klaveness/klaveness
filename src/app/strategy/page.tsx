@@ -99,7 +99,7 @@ export default function StrategyPage() {
             {opportunity.report ? (
               <ArrowLink
                 href={opportunity.report.href}
-                external
+                external={opportunity.report.href.startsWith("http")}
                 className="mt-[clamp(1.5rem,2.6vw,3rem)]"
               >
                 {opportunity.report.label}

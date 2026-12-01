@@ -44,6 +44,12 @@ const nextConfig: NextConfig = {
         destination: "/strategy",
         permanent: true,
       })),
+      // The report landing page on the old site.
+      {
+        source: "/trading-efficiency-report-download",
+        destination: "/strategy/trading-efficiency-report",
+        permanent: true,
+      },
       {
         source: "/trading-efficiency/explained",
         destination: "/strategy/trading-efficiency",

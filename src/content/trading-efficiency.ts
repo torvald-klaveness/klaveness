@@ -2,6 +2,8 @@ import clinkerImage from "@/assets/images/news/clinker-shipment.webp";
 import digitalShipImage from "@/assets/images/sustainability/stakeholders-digital-ship.webp";
 import heroImage from "@/assets/images/trading-efficiency/hero.webp";
 import approachImage from "@/assets/images/trading-efficiency/our-approach.webp";
+import reportCoverImage from "@/assets/images/trading-efficiency/report/report-cover.webp";
+import reportHeroImage from "@/assets/images/trading-efficiency/report/hero-wave.webp";
 import type { RichLine } from "@/content/types";
 
 /*
@@ -78,8 +80,10 @@ export const tradingEfficiencyPage = {
       },
       { display: "5–10%", label: "Of total freight spend" },
     ],
-    // Client: "See report here (link)". Shown once the report URL is supplied.
-    report: null as { label: string; href: string } | null,
+    // Client: "See report here (link)".
+    report: { label: "Request the Trading Efficiency Report", href: "/strategy/trading-efficiency-report" } as
+      | { label: string; href: string }
+      | null,
   },
   whyNow: {
     eyebrow: "Market trends",
@@ -110,9 +114,71 @@ export const tradingEfficiencyPage = {
     // Topics without an href are not linked yet: destinations to come from the client.
     topics: [
       { label: "What is trading efficiency", href: "/strategy/trading-efficiency" },
-      { label: "Research and reports" },
+      { label: "Research and reports", href: "/strategy/trading-efficiency-report" },
       { label: "Customer stories" },
       { label: "Thought leadership" },
     ] as { label: string; href?: string }[],
+  },
+} as const;
+
+/*
+ * The Trading Efficiency Report landing page, carried over from the old site's
+ * klaveness.com/trading-efficiency-report-download (November 2026), in the new
+ * site's section style. Requests go to the same HubSpot form as before.
+ */
+export const tradingEfficiencyReport = {
+  href: "/strategy/trading-efficiency-report",
+  meta: {
+    title: "Trading Efficiency Report",
+    description:
+      "The cost of trading inefficiency in dry bulk and tanker shipping: a Torvald Klaveness study into value creation potential. Request your copy of the report.",
+  },
+  hero: {
+    eyebrow: "Trading Efficiency Report",
+    statement: [
+      { text: "A study into " },
+      { text: "value creation potential", strong: true },
+    ] satisfies RichLine,
+    image: reportHeroImage,
+  },
+  study: {
+    eyebrow: "The study",
+    statement: "The cost of trading inefficiency in dry bulk and tanker shipping",
+    points: [
+      {
+        title: "What we did",
+        body: "Looked at bulk shipping from the cargo owner’s perspective, explored around 50 possible sources of inefficiency in dry bulk and product tanker shipping, and took a closer look at 14 of them.",
+      },
+      {
+        title: "Why we did it",
+        body: "To understand where friction in shipping adds avoidable cost, see how large it is, and to build a solid, evidence-based understanding of trading efficiency in bulk shipping.",
+      },
+      {
+        title: "What we found",
+        body: "Commercial decisions, how vessels are used and how ports are coordinated all add significant avoidable cost. Inventory buffers add further cost beyond freight.",
+      },
+    ],
+    link: { label: "Request your copy", href: "#request" },
+  },
+  figures: {
+    eyebrow: "Key figures",
+    identified: { label: "Identified potential per year", value: "USD ~10bn" },
+    parts: [
+      { value: "USD ~7bn", label: "Quantified" },
+      { value: "USD ~3bn", label: "Identified, not yet quantified" },
+    ],
+    illustrative: {
+      label: "Illustrative total per year",
+      value: "USD 10–20bn?",
+      note: "Includes potential not yet identified. Illustrative only.",
+    },
+  },
+  request: {
+    eyebrow: "Download the report",
+    title: "Request your copy today",
+    image: reportCoverImage,
+    imageAlt:
+      "Three printed copies of the report ‘A study into value creation potential: the cost of trading inefficiency in dry bulk and tanker shipping’",
+    hubspot: { portalId: "4605420", formId: "e3ae1977-ed61-40e7-a0d9-8124286072fc", region: "na1" },
   },
 } as const;
