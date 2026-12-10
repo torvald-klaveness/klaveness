@@ -57,7 +57,7 @@ export const aboutPage = {
   whoWeAre: {
     eyebrow: "Who we are",
     statement:
-      "Torvald Klaveness is a family-owned shipping group with 80 years of heritage in the shipping industry. Through our portfolio companies, we focus on exploring new ways to move cargo more efficiently across global seaborne supply chains by combining maritime expertise, innovative business models, and digital capabilities.",
+      "Torvald Klaveness is a family-owned shipping group with 80 years of heritage in the shipping industry. Through our businesses, we focus on exploring new ways to move cargo more efficiently across global seaborne supply chains by combining maritime expertise, innovative business models, and digital capabilities.",
     image: visionImage,
     imageAlt: "A vessel on the horizon at dusk",
   },
