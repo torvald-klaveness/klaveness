@@ -94,6 +94,7 @@ export const pillarIcons = {
   leaf: LeafIcon,
   briefcase: BriefcaseIcon,
   news: NewsIcon,
+  document: DocumentIcon,
 } as const;
 
 export type PillarIconName = keyof typeof pillarIcons;

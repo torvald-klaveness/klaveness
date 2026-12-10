@@ -39,6 +39,12 @@ export type TimelineEntry = {
  * the new design. The timeline runs newest to oldest.
  */
 export const aboutPage = {
+  // Entry points at the bottom of the page (moved out of the About menu).
+  entryPoints: [
+    { icon: "compass", title: "Governance", href: "/about/governance" },
+    { icon: "chart", title: "Financials", href: "/about/financials" },
+    { icon: "document", title: "Compliance", href: "/about/compliance" },
+  ],
   meta: {
     title: "About us",
     description:
@@ -190,6 +196,7 @@ export const aboutPage = {
       "Shipping underpins global trade, yet many inefficiencies remain across the way we trade and transport cargo. We believe better outcomes come from finding smarter ways for cargo owners, shipowners, operators, and other stakeholders to work together. This belief is reflected in our focus on improving trading efficiency across global seaborne supply chains.",
       "This vision continues to guide our investments, our businesses, and the solutions we bring to market.",
     ],
+    link: { label: "Read more about our corporate direction.", href: "/strategy/trading-efficiency" },
     dimensionsTitle: "What it means to us",
     dimensions: [
       {

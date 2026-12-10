@@ -46,15 +46,11 @@ export const mainNav: NavItem[] = [
     href: "/about/about-us",
     children: [
       { label: "About us", href: "/about/about-us" },
-      { label: "Governance", href: "/about/governance" },
       { label: "Leadership team", href: "/about/executive-committee" },
-      { label: "Ownership and Investments", href: "/about/ownership-and-investments" },
-      { label: "Financials", href: "/about/financials" },
-      { label: "Compliance", href: "/about/compliance" },
     ],
   },
   {
-    label: "Companies",
+    label: "Our Portfolio",
     href: "/companies",
     menuOnly: true,
     // Same as the current site: these companies have their own websites.
@@ -66,9 +62,22 @@ export const mainNav: NavItem[] = [
       },
       { label: "Klaveness Digital", href: "https://www.klavenessdigital.com", external: true },
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
+      { label: "Klaveness Finans", href: "/about/ownership-and-investments" },
+      { label: "Barklav", href: "https://barklav.ro/", external: true },
     ],
   },
-  { label: "Strategy", href: "/strategy" },
+  {
+    label: "Our People",
+    href: "/careers",
+    children: [
+      { label: "Careers", href: "/careers" },
+      { label: "Working with us", href: "/careers/working-with-us" },
+      { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
+      { label: "Meet our people", href: "/careers/meet-our-people" },
+      { label: "Vacancies", href: "/careers/vacancies" },
+    ],
+  },
+  { label: "Trading Efficiency", href: "/strategy" },
   {
     label: "Sustainability",
     href: "/sustainability",
@@ -82,17 +91,6 @@ export const mainNav: NavItem[] = [
     label: "News",
     href: "/news",
     description: "Stories, announcements and insights from across the Group.",
-  },
-  {
-    label: "Careers",
-    href: "/careers",
-    children: [
-      { label: "Careers", href: "/careers" },
-      { label: "Working with us", href: "/careers/working-with-us" },
-      { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
-      { label: "Meet our people", href: "/careers/meet-our-people" },
-      { label: "Vacancies", href: "/careers/vacancies" },
-    ],
   },
   {
     label: "Contact",

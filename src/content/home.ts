@@ -32,7 +32,7 @@ export const home = {
     title: "For 80 years, Torvald Klaveness has challenged the status quo.",
     // Under the heading, left column.
     story: [
-      "Shipping has been our business since 1946, and we’ve never stopped asking how it could be better. Today, we believe global trade can be far less wasteful.",
+      "Shipping has been our business since 1946, and we’ve never stopped asking how it could be better. Today we continue to explore new ways to make global seaborne trade more efficient.",
       "Better for our customers, and better for the world they ship in.",
     ],
     link: { label: "About us", href: "/about/about-us" },
@@ -41,7 +41,7 @@ export const home = {
   // Entry points (client: "News, Trading Efficiency, Sustainability").
   entryPoints: [
     { icon: "news", title: "News", href: "/news" },
-    { icon: "chart", title: "Strategy", href: "/strategy" },
+    { icon: "chart", title: "Trading Efficiency", href: "/strategy" },
     { icon: "briefcase", title: "Careers", href: "/careers" },
   ],
 
@@ -91,8 +91,8 @@ export const home = {
         tag: "Joint Venture",
         // Dummy text and image until the real material is ready.
         body: "Placeholder text for Barklav. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-        href: "#",
-        external: false,
+        href: "https://barklav.ro/",
+        external: true,
         image: placeholderImage,
         imageAlt: "Placeholder image for Barklav",
       },

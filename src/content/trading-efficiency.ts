@@ -14,12 +14,12 @@ import type { RichLine } from "@/content/types";
 export const tradingEfficiencyPage = {
   href: "/strategy",
   meta: {
-    title: "Strategy",
+    title: "Trading Efficiency",
     description:
       "Improving the nature of shipping through trading efficiency: why it matters, the opportunity, where inefficiencies exist, and Klaveness’ approach.",
   },
   hero: {
-    eyebrow: "Strategy",
+    eyebrow: "Trading Efficiency",
     statement: [
       { text: "Improving the nature of shipping through " },
       { text: "trading efficiency", strong: true },
