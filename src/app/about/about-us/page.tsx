@@ -49,10 +49,6 @@ export default function AboutUsPage() {
             <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
               {whoWeAre.statement}
             </p>
-            <Paragraphs
-              items={whoWeAre.paragraphs}
-              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
-            />
           </div>
           <Photo
             image={whoWeAre.image}
