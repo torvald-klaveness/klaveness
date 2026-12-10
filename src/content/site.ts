@@ -77,7 +77,6 @@ export const mainNav: NavItem[] = [
       { label: "Vacancies", href: "/careers/vacancies" },
     ],
   },
-  { label: "Trading Efficiency", href: "/strategy" },
   {
     label: "Sustainability",
     href: "/sustainability",
@@ -88,16 +87,17 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "News",
-    href: "/news",
-    description: "Stories, announcements and insights from across the Group.",
-  },
-  {
-    label: "Contact",
-    href: "/contact/offices",
+    label: "Explore",
+    href: "/explore",
+    menuOnly: true,
     children: [
-      { label: "Offices", href: "/contact/offices" },
-      { label: "Team", href: "/contact/team" },
+      { label: "Trading Efficiency", href: "/strategy" },
+      {
+        label: "News & Insights",
+        href: "/news",
+        description: "Stories, announcements and insights from across the Group.",
+      },
+      { label: "Contact", href: "/contact/offices" },
     ],
   },
 ];

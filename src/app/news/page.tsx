@@ -11,7 +11,9 @@ import { sharedOpenGraph } from "@/lib/metadata";
 // Articles come from the content repo; see src/lib/news/config.ts.
 export const revalidate = 900;
 
-const description = mainNav.find((item) => item.href === "/news")?.description;
+const description = mainNav
+  .flatMap((item) => item.children ?? [])
+  .find((link) => link.href === "/news")?.description;
 
 export const metadata: Metadata = {
   title: "Newsroom",
