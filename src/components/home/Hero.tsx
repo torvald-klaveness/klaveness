@@ -50,7 +50,7 @@ export function Hero() {
           ))}
         </h1>
         <p
-          className="motion-safe-only max-w-[26rem] animate-rise text-body font-light text-pretty text-white/90 md:col-span-4 md:col-start-9 md:pb-[0.35em]"
+          className="motion-safe-only max-w-[26rem] animate-rise text-body font-medium text-pretty text-white md:col-span-4 md:col-start-9 md:pb-[0.35em]"
           style={{ animationDelay: "200ms" }}
         >
           {hero.lead}

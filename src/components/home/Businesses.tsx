@@ -23,6 +23,7 @@ export function Businesses() {
                 image={item.image}
                 imageAlt={item.imageAlt}
                 title={item.name}
+                tag={item.tag}
                 body={item.body}
                 cta={item.external ? "Visit website" : "Learn more"}
                 external={item.external}

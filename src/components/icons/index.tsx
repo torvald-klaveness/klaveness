@@ -59,6 +59,17 @@ export function LeafIcon(props: IconProps) {
   );
 }
 
+export function BriefcaseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 40 40" {...base} {...props}>
+      <rect x="6" y="12" width="28" height="20" rx="2.5" />
+      <path d="M15 12V9.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 25 9.5V12" />
+      <path d="M6 22h28" stroke={accent} />
+      <path d="M18 22v2.5h4V22" stroke={accent} />
+    </svg>
+  );
+}
+
 export function NewsIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 40 40" {...base} {...props}>
@@ -81,6 +92,7 @@ export const pillarIcons = {
   compass: CompassIcon,
   chart: ChartIcon,
   leaf: LeafIcon,
+  briefcase: BriefcaseIcon,
   news: NewsIcon,
 } as const;
 

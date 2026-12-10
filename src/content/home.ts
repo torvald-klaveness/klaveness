@@ -3,6 +3,7 @@ import historyImage from "@/assets/images/home/history.webp";
 import kccImage from "@/assets/images/home/klaveness-combination-carriers.webp";
 import kdImage from "@/assets/images/home/klaveness-digital.webp";
 import kdbImage from "@/assets/images/home/klaveness-dry-bulk.webp";
+import placeholderImage from "@/assets/images/home/placeholder.webp";
 
 export const home = {
   hero: {
@@ -22,7 +23,7 @@ export const home = {
       { text: "Shipping", strong: true },
     ],
     // Supporting line on the right of the title (designer review: balance the hero).
-    lead: "A pioneering shipping group developing and investing in companies that remove inefficiencies in how cargo is traded and transported by sea.",
+    lead: "A pioneering shipping group that develops and invests in businesses working to improve the nature of shipping.",
   },
 
   // Client's revised homepage text (October 2026).
@@ -32,7 +33,6 @@ export const home = {
     // Under the heading, left column.
     story: [
       "Shipping has been our business since 1946, and we’ve never stopped asking how it could be better. Today, we believe global trade can be far less wasteful.",
-      "We are a pioneering shipping group that develops and invests in companies working to remove inefficiencies in the way cargo is traded and transported by sea.",
       "Better for our customers, and better for the world they ship in.",
     ],
     link: { label: "About us", href: "/about/about-us" },
@@ -42,14 +42,15 @@ export const home = {
   entryPoints: [
     { icon: "news", title: "News", href: "/news" },
     { icon: "chart", title: "Strategy", href: "/strategy" },
-    { icon: "leaf", title: "Sustainability", href: "/sustainability" },
+    { icon: "briefcase", title: "Careers", href: "/careers" },
   ],
 
   businesses: {
-    eyebrow: "Our portfolio companies",
+    eyebrow: "Our portfolio",
     items: [
       {
         name: "Klaveness Combination Carriers",
+        tag: "Industrial company",
         body: "Klaveness Combination Carriers (KCC) is an Oslo Stock Exchange-listed company in which Torvald Klaveness is the main shareholder, operating a fleet of combination carriers designed to reduce ballast voyages and lower emissions.",
         href: "https://www.combinationcarriers.com",
         external: true,
@@ -59,6 +60,7 @@ export const home = {
       },
       {
         name: "Klaveness Digital",
+        tag: "Industrial company",
         body: "Klaveness Digital (KD) is a wholly owned subsidiary of Torvald Klaveness that develops digital solutions to improve decision-making, reduce risk, and increase efficiency across supply chains and commercial operations.",
         href: "https://www.klavenessdigital.com",
         external: true,
@@ -67,12 +69,32 @@ export const home = {
       },
       {
         name: "Klaveness Dry Bulk",
+        tag: "Industrial company",
         body: "Klaveness Dry Bulk (KDB), 75% owned by Torvald Klaveness, is a leading dry bulk operator and manager of the world’s largest Panamax pool, helping customers optimize performance through innovative freight solutions, strategic partnerships, and digital tools.",
         href: "/companies/klaveness-dry-bulk",
         external: false,
         image: kdbImage,
         imageAlt:
           "Aerial view of bulk carriers moored at a terminal, with the Klaveness Dry Bulk logo",
+      },
+      {
+        name: "Klaveness Finans",
+        tag: "Investment company",
+        body: "Klaveness Finans provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio, and invests across the maritime and energy sectors.",
+        href: "/about/ownership-and-investments",
+        external: false,
+        image: placeholderImage,
+        imageAlt: "Placeholder image for Klaveness Finans",
+      },
+      {
+        name: "Barklav",
+        tag: "Joint Venture",
+        // Dummy text and image until the real material is ready.
+        body: "Placeholder text for Barklav. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        href: "#",
+        external: false,
+        image: placeholderImage,
+        imageAlt: "Placeholder image for Barklav",
       },
     ],
   },
