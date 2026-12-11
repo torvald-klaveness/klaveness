@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { PeopleDirectory } from "@/components/about/PeopleDirectory";
 import { PageHero } from "@/components/layout/PageHero";
 import { sectionY } from "@/components/sustainability/blocks";
-import { leadershipPage as page } from "@/content/leadership";
+import { boardPage, leadershipPage as page } from "@/content/leadership";
 import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -33,7 +33,7 @@ export default function LeadershipPage() {
       <div
         className={`container-site ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
       >
-        <PeopleDirectory teams={teams} />
+        <PeopleDirectory teams={[...teams, ...boardPage.teams]} />
       </div>
     </>
   );
