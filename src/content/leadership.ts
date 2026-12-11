@@ -185,12 +185,12 @@ export type PersonSlug = keyof typeof people;
 
 export const leadershipPage = {
   meta: {
-    title: "Leadership team",
+    title: "Leadership",
     description:
       "The leadership team oversees the daily operations of our business and drives the strategic direction.",
   },
   hero: {
-    eyebrow: "Leadership team",
+    eyebrow: "Leadership",
     statement: [
       { text: "The leadership team oversees the " },
       { text: "daily operations", strong: true },
