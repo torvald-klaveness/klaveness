@@ -98,7 +98,14 @@ export const mainNav: NavItem[] = [
       { label: "Trading Efficiency", href: "/strategy" },
     ],
   },
-  { label: "Contact", href: "/contact/offices" },
+  {
+    label: "Contact",
+    href: "/contact/offices",
+    children: [
+      { label: "Offices", href: "/contact/offices" },
+      { label: "Team", href: "/contact/team" },
+    ],
+  },
 ];
 
 export const legalNav: NavLink[] = [

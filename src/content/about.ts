@@ -5,6 +5,7 @@ import complianceHeroImage from "@/assets/images/about/compliance-hero.webp";
 import financialsHeroImage from "@/assets/images/about/financials-hero.webp";
 import governanceHeroImage from "@/assets/images/about/governance-hero.webp";
 import heroImage from "@/assets/images/about/hero-hull-wake.webp";
+import placeholderImage from "@/assets/images/home/placeholder.webp";
 import t1946 from "@/assets/images/about/timeline/1946.webp";
 import t1958 from "@/assets/images/about/timeline/1958.webp";
 import t1960s from "@/assets/images/about/timeline/1960s.webp";
@@ -196,7 +197,10 @@ export const aboutPage = {
       "Shipping underpins global trade, yet many inefficiencies remain across the way we trade and transport cargo. We believe better outcomes come from finding smarter ways for cargo owners, shipowners, operators, and other stakeholders to work together. This belief is reflected in our focus on improving trading efficiency across global seaborne supply chains.",
       "This vision continues to guide our investments, our businesses, and the solutions we bring to market.",
     ],
-    link: { label: "Read more about our corporate direction.", href: "/strategy/trading-efficiency" },
+    link: {
+      label: "Read more about our corporate direction.",
+      href: "/strategy/trading-efficiency",
+    },
     dimensionsTitle: "What it means to us",
     dimensions: [
       {
@@ -218,6 +222,16 @@ export const aboutPage = {
         imageAlt: "Aerial view of the deck of an orange bulk carrier",
       },
     ] satisfies { words: RichLine; body: string; image: StaticImageData; imageAlt: string }[],
+  },
+  // Placeholder text, to be edited.
+  companies: {
+    eyebrow: "Our companies",
+    statement:
+      "Our companies operate in different parts of the value chain, united by a shared vision: improving the nature of shipping.",
+    link: { label: "Meet our companies", href: "/companies" },
+    // Placeholder image until the real one is ready.
+    image: placeholderImage,
+    imageAlt: "Placeholder image for the Our companies section",
   },
   values: {
     eyebrow: "How we work",

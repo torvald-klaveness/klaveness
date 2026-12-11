@@ -7,6 +7,7 @@ import { ValuesExplorer } from "@/components/about/ValuesExplorer";
 import { pillarIcons } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { aboutPage as page } from "@/content/about";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutUsPage() {
-  const { hero, whoWeAre, timeline, vision, values, entryPoints } = page;
+  const { hero, whoWeAre, timeline, vision, values, companies, entryPoints } = page;
 
   return (
     <>
@@ -138,6 +139,28 @@ export default function AboutUsPage() {
       <section aria-labelledby="values-title" className={sectionY}>
         <div className="container-site">
           <ValuesExplorer eyebrow={values.eyebrow} title={values.title} items={values.items} />
+        </div>
+      </section>
+
+      {/* Our companies — links to the Companies overview */}
+      <section aria-labelledby="companies-title" className={sectionY}>
+        <div className={`container-site items-center ${split.imageText}`}>
+          <Photo
+            image={companies.image}
+            alt={companies.imageAlt}
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+          <div className="reveal">
+            <Eyebrow as="h2" id="companies-title">
+              {companies.eyebrow}
+            </Eyebrow>
+            <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
+              {companies.statement}
+            </p>
+            <ArrowLink href={companies.link.href} className="mt-[clamp(1.5rem,2.4vw,2.5rem)]">
+              {companies.link.label}
+            </ArrowLink>
+          </div>
         </div>
       </section>
 
