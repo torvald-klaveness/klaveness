@@ -52,7 +52,6 @@ export const mainNav: NavItem[] = [
   {
     label: "Companies",
     href: "/companies",
-    menuOnly: true,
     // Same as the current site: these companies have their own websites.
     children: [
       {
@@ -87,19 +86,19 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Explore",
+    label: "News & Insights",
     href: "/explore",
     menuOnly: true,
     children: [
-      { label: "Trading Efficiency", href: "/strategy" },
       {
-        label: "News & Insights",
+        label: "News",
         href: "/news",
         description: "Stories, announcements and insights from across the Group.",
       },
-      { label: "Contact", href: "/contact/offices" },
+      { label: "Trading Efficiency", href: "/strategy" },
     ],
   },
+  { label: "Contact", href: "/contact/offices" },
 ];
 
 export const legalNav: NavLink[] = [

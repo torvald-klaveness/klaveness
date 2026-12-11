@@ -14,10 +14,10 @@ export function SiteFooter() {
     (item) =>
       (item.children?.length ?? 0) > 1 &&
       item.href !== "/contact/offices" &&
-      item.label !== "Explore",
+      item.href !== "/explore",
   );
   // The Explore menu's pages go in the footer's Explore column.
-  const exploreLinks = mainNav.find((item) => item.label === "Explore")?.children ?? [];
+  const exploreLinks = mainNav.find((item) => item.href === "/explore")?.children ?? [];
   const year = new Date().getFullYear();
   const { headquarters: hq } = site;
 
