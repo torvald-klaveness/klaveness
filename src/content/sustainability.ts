@@ -62,7 +62,7 @@ export const sustainabilityPage = {
       "Trading efficiency is a key pillar of our sustainability approach. More efficient trading patterns, better asset utilization, improved planning, and stronger coordination between stakeholders can reduce emissions, lower resource consumption, improve safety, and create greater value across the supply chain.",
       "Through the vessels, freight solutions and digital services of our portfolio companies, we help customers navigate an increasingly complex operating environment while contributing to a more sustainable shipping industry.",
     ],
-    link: { label: "More about our strategy", href: "/strategy" },
+    link: { label: "More about our corporate direction", href: "/strategy" },
   },
   esg: {
     eyebrow: "Our sustainability priorities",

@@ -42,7 +42,7 @@ export const home = {
   entryPoints: [
     { icon: "news", title: "News", href: "/news" },
     { icon: "chart", title: "Trading Efficiency", href: "/strategy" },
-    { icon: "briefcase", title: "Careers", href: "/careers" },
+    { icon: "briefcase", title: "Our People", href: "/careers/meet-our-people" },
   ],
 
   businesses: {
