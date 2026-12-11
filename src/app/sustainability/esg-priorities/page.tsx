@@ -29,9 +29,7 @@ export const metadata: Metadata = {
 
 /** The pillar's title: serif, like section titles elsewhere, so it never looks like body text. */
 function PillarTitle({ children }: { children: string }) {
-  return (
-    <p className="heading-display text-section text-pretty text-copy">{children}</p>
-  );
+  return <p className="heading-display text-section text-pretty text-copy">{children}</p>;
 }
 
 function PillarEyebrow({ pillar, label }: { pillar: EsgPillarKey; label: string }) {
@@ -65,7 +63,7 @@ export default function EsgPage() {
       <section
         id="environmental"
         aria-labelledby="environmental-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className={`items-start ${split.textImage}`}>
@@ -124,7 +122,7 @@ export default function EsgPage() {
       <section
         id="governance"
         aria-labelledby="governance-title"
-        className={`scroll-mt-16 ${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`scroll-mt-16 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <div className={`items-start ${split.textImage}`}>

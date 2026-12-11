@@ -35,7 +35,7 @@ export default function CompliancePage() {
 
       <div
         id="compliance"
-        className={`container-site scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)] pb-[clamp(6rem,10vw,12rem)]`}
+        className={`container-site scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="grid gap-[clamp(2.5rem,5vw,6rem)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)]">
           {/* In-page index: stays in view while reading */}

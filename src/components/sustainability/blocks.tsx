@@ -9,7 +9,7 @@ import type { RichLine } from "@/content/types";
 /* Small building blocks shared by the Sustainability, ESG and Stakeholders pages. */
 
 /** Vertical rhythm between sections, as in the XD artboards (~270px at 1920). */
-export const sectionY = "py-[clamp(4.5rem,7vw,8.5rem)]";
+export const sectionY = "py-[clamp(2.75rem,4.5vw,5.5rem)]";
 
 /** Two-column splits from the XD grid: images take 50%, text ~45%. */
 export const split = {

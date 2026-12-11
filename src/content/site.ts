@@ -50,7 +50,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Our Portfolio",
+    label: "Companies",
     href: "/companies",
     menuOnly: true,
     // Same as the current site: these companies have their own websites.

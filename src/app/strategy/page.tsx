@@ -47,7 +47,7 @@ export default function StrategyPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -169,7 +169,7 @@ export default function StrategyPage() {
       <section
         id="explore"
         aria-labelledby="explore-title"
-        className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <div className="reveal rounded-media bg-navy px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2.5rem,5vw,6rem)] text-white">

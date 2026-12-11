@@ -42,7 +42,7 @@ export default function GovernancePage() {
       <section
         id="principles"
         aria-labelledby="principles-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site grid gap-[clamp(2rem,4vw,5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
           <h2
@@ -69,7 +69,7 @@ export default function GovernancePage() {
         </div>
       </section>
 
-      <section className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+      <section className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
           <PeopleDirectory teams={boardPage.teams} />
         </div>

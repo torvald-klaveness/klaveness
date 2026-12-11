@@ -31,7 +31,7 @@ export default function LeadershipPage() {
         imagePosition="50% 50%"
       />
       <div
-        className={`container-site ${sectionY} pt-[clamp(5rem,9vw,11rem)] pb-[clamp(6rem,10vw,12rem)]`}
+        className={`container-site ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <PeopleDirectory teams={teams} />
       </div>

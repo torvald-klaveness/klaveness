@@ -12,7 +12,7 @@ export function Intro() {
     <section
       id="who-we-are"
       aria-labelledby="who-we-are-title"
-      className="scroll-mt-16 pt-28 pb-24 md:pt-40 md:pb-32"
+      className="scroll-mt-16 pt-28 pb-12 md:pt-40 md:pb-16"
     >
       <div className="container-site">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">

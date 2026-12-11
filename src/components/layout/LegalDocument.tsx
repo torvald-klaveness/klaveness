@@ -16,7 +16,7 @@ export function LegalDocument({ page }: { page: LegalPage }) {
 
       <article
         aria-labelledby="page-title"
-        className="container-site pt-[clamp(3rem,5vw,6rem)] pb-[clamp(4.5rem,7vw,8.5rem)]"
+        className="container-site pt-[clamp(3rem,5vw,6rem)] pb-[clamp(2.75rem,4.5vw,5.5rem)]"
       >
         <div className="mx-auto max-w-[52rem] space-y-[clamp(4rem,7vw,8rem)]">
           {page.sections.map((section, index) => (

@@ -177,7 +177,7 @@ export default function TradingEfficiencyExplainedPage() {
         {/* 1 The definition */}
         <section
           id="te-definition"
-          className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+          className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
         >
           <div className="container-site">
             <div className="reveal te-copy te-copy-wide">
@@ -397,7 +397,7 @@ export default function TradingEfficiencyExplainedPage() {
         </section>
 
         {/* Close: the rest of the story is on the Strategy page */}
-        <section className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+        <section className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
           <div className="container-site">
             <div className="reveal grid gap-[clamp(1.5rem,3vw,3rem)] border-t border-copy pt-[clamp(2rem,3.4vw,4rem)] md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-[5.3%]">
               <p className="max-w-[46rem] font-serif text-quote font-light text-pretty text-copy">

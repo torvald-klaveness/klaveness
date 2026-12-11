@@ -120,7 +120,7 @@
   .te-flow{grid-template-columns:1fr}
   .te-flow-step::after{display:none}
   .te-scrolly{height:auto}
-  .te-pin{position:static;height:auto;padding:clamp(4.5rem,7vw,8.5rem) 0}
+  .te-pin{position:static;height:auto;padding:clamp(2.75rem,4.5vw,5.5rem) 0}
   .te-duo,.te-pipe{margin:3rem auto 0}
   .te-steps,.te-caption{display:none}
   .te-problem .te-scrolly .links,.te-problem .te-scrolly .arrows,.te-problem .te-scrolly .te-hub{opacity:1!important}

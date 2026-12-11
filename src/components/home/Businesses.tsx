@@ -6,7 +6,7 @@ export function Businesses() {
   const { businesses } = home;
 
   return (
-    <section aria-label={businesses.eyebrow} className="py-24 md:py-32">
+    <section aria-label={businesses.eyebrow} className="pt-12 pb-12 md:pt-16 md:pb-16">
       <div className="container-site">
         <div className="reveal">
           <Eyebrow>{businesses.eyebrow}</Eyebrow>

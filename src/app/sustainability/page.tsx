@@ -40,7 +40,7 @@ export default function SustainabilityPage() {
       <section
         id="approach"
         aria-labelledby="approach-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_29%] md:gap-[8%]">
           <div className="reveal md:max-w-[87%] md:pt-[clamp(1.5rem,2.9vw,3.5rem)]">
@@ -115,7 +115,7 @@ export default function SustainabilityPage() {
       </section>
 
       {/* Our ESG priorities — image tucked behind the pillar card */}
-      <section aria-labelledby="esg-title" className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+      <section aria-labelledby="esg-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
           <div className={`items-start ${split.textImage}`}>
             <div className="reveal">

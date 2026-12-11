@@ -45,7 +45,7 @@ export default function CareersPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className="reveal max-w-[60rem]">
@@ -95,7 +95,7 @@ export default function CareersPage() {
       <section
         id="students-and-internships"
         aria-labelledby="students-title"
-        className={`scroll-mt-16 ${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`scroll-mt-16 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo

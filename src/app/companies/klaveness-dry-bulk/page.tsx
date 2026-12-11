@@ -45,7 +45,7 @@ export default function KlavenessDryBulkPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>
@@ -162,7 +162,7 @@ export default function KlavenessDryBulkPage() {
       {/* Innovation is in our DNA */}
       <section
         aria-labelledby="innovation-title"
-        className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">

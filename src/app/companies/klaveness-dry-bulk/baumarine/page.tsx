@@ -37,7 +37,7 @@ export default function BaumarinePage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -92,7 +92,7 @@ export default function BaumarinePage() {
       </section>
 
       {/* Stronger Together */}
-      <section aria-label="Contact" className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+      <section aria-label="Contact" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="reveal container-site flex flex-col items-center text-center">
           <p className="max-w-[min(100%,56rem)] font-serif text-quote font-light text-balance text-copy">
             <RichText line={closing.statement} strongClassName="font-semibold" />

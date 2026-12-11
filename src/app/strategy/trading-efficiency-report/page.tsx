@@ -47,7 +47,7 @@ export default function TradingEfficiencyReportPage() {
       <section
         id="study"
         aria-labelledby="study-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-start ${split.textImage}`}>
           <div className="reveal">
@@ -76,7 +76,9 @@ export default function TradingEfficiencyReportPage() {
 
             <dl className="mt-[clamp(1.5rem,2.6vw,3rem)]">
               <div className="flex flex-col-reverse gap-2">
-                <dt className="text-body-sm font-light text-white/80">{figures.identified.label}</dt>
+                <dt className="text-body-sm font-light text-white/80">
+                  {figures.identified.label}
+                </dt>
                 <dd className="heading-display text-[clamp(2.5rem,4.2vw,5rem)] leading-none">
                   {figures.identified.value}
                 </dd>
@@ -88,7 +90,9 @@ export default function TradingEfficiencyReportPage() {
                     key={part.value}
                     className="flex flex-col-reverse gap-1 rounded-xl bg-white/[0.06] p-[clamp(1rem,1.6vw,1.5rem)] ring-1 ring-white/15"
                   >
-                    <dt className="text-body-sm font-light text-pretty text-white/80">{part.label}</dt>
+                    <dt className="text-body-sm font-light text-pretty text-white/80">
+                      {part.label}
+                    </dt>
                     <dd className="heading-display text-[clamp(1.5rem,2.2vw,2.5rem)] leading-none whitespace-nowrap">
                       {part.value}
                     </dd>
@@ -100,7 +104,10 @@ export default function TradingEfficiencyReportPage() {
                 <dt className="text-body-sm font-light text-white/80">
                   {figures.illustrative.label}
                   <span className="mt-[clamp(0.75rem,1.2vw,1.25rem)] flex items-start gap-2 text-white/70">
-                    <span aria-hidden className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-orange" />
+                    <span
+                      aria-hidden
+                      className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-orange"
+                    />
                     {figures.illustrative.note}
                   </span>
                 </dt>

@@ -46,7 +46,7 @@ export default function StakeholdersPage() {
       <section
         id="working-with-stakeholders"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)] pb-[clamp(6rem,10vw,12rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site grid gap-[clamp(2.5rem,4vw,4rem)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-[5.3%]">
           <div className="reveal md:sticky md:top-28 md:self-start">

@@ -37,7 +37,7 @@ export default function KlavenessFinancePage() {
       <section
         id="finance"
         aria-label="Ownership and Investments"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -87,7 +87,7 @@ export default function KlavenessFinancePage() {
       </section>
 
       {/* Meet our investment team */}
-      <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+      <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
           <div className="reveal grid gap-[clamp(2rem,4vw,5rem)] rounded-media bg-panel px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2rem,4.4vw,5.25rem)] 2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] 2xl:items-center">
             <h2 id="team-title" className="heading-display text-section text-balance text-copy">
