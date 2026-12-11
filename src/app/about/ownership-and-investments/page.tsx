@@ -6,15 +6,17 @@ import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
 import { financePage as page } from "@/content/companies";
 import { bioHref, people } from "@/content/leadership";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/companies/klaveness-finance" },
+  alternates: { canonical: "/about/ownership-and-investments" },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/companies/klaveness-finance",
+    url: "/about/ownership-and-investments",
   },
 };
 
@@ -28,13 +30,14 @@ export default function KlavenessFinancePage() {
         statement={hero.statement}
         image={hero.image}
         nextId="finance"
-        imagePosition="50% 50%"
+        imagePosition="60% 50%"
+        quality={90}
       />
 
       <section
         id="finance"
-        aria-label="Klaveness Finance"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        aria-label="Ownership and Investments"
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -84,29 +87,32 @@ export default function KlavenessFinancePage() {
       </section>
 
       {/* Meet our investment team */}
-      <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}>
+      <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
           <div className="reveal grid gap-[clamp(2rem,4vw,5rem)] rounded-media bg-panel px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2rem,4.4vw,5.25rem)] 2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] 2xl:items-center">
             <h2 id="team-title" className="heading-display text-section text-balance text-copy">
               {team.title}
             </h2>
 
-            <ul className="grid gap-[clamp(1.5rem,2.6vw,3rem)] sm:grid-cols-2">
+            {/* Two columns only when there is more than one person, so a single card keeps its width. */}
+            <ul
+              className={`grid gap-[clamp(1.5rem,2.6vw,3rem)] ${team.people.length > 1 ? "sm:grid-cols-2" : ""}`}
+            >
               {team.people.map(({ slug, email }) => {
                 const person = people[slug];
                 return (
                   <li key={slug} className="flex gap-[clamp(1rem,1.6vw,1.75rem)]">
-                    <div className="relative aspect-[4/5] w-[clamp(5.5rem,7.5vw,8.5rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+                    <div className="relative aspect-[4/5] w-[clamp(9rem,15vw,17rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
                       <Image
                         src={person.image}
                         alt={`Portrait of ${person.name}`}
                         fill
-                        sizes="136px"
+                        sizes="(min-width: 768px) 15vw, 144px"
                         className="object-cover object-[50%_20%]"
                       />
                     </div>
                     <div className="flex min-w-0 flex-col">
-                      <p className="heading-display text-[clamp(1.125rem,1.55vw,1.75rem)] text-copy">
+                      <p className="heading-display text-[clamp(1.125rem,1.55vw,1.75rem)] whitespace-nowrap text-copy">
                         {person.name}
                       </p>
                       <p className="mt-1 text-body-sm font-light text-pretty text-copy">

@@ -1,7 +1,9 @@
 import clinkerImage from "@/assets/images/news/clinker-shipment.webp";
-import pentaImage from "@/assets/images/news/mv-penta.webp";
 import digitalShipImage from "@/assets/images/sustainability/stakeholders-digital-ship.webp";
 import heroImage from "@/assets/images/trading-efficiency/hero.webp";
+import approachImage from "@/assets/images/trading-efficiency/our-approach.webp";
+import reportCoverImage from "@/assets/images/trading-efficiency/report/report-cover.webp";
+import reportHeroImage from "@/assets/images/trading-efficiency/report/hero-wave.webp";
 import type { RichLine } from "@/content/types";
 
 /*
@@ -10,11 +12,11 @@ import type { RichLine } from "@/content/types";
  * until the client supplies their own.
  */
 export const tradingEfficiencyPage = {
-  href: "/trading-efficiency",
+  href: "/strategy",
   meta: {
     title: "Trading Efficiency",
     description:
-      "Improving the nature of shipping through trading efficiency: why it matters, the opportunity, where inefficiencies exist, and Klaveness' approach.",
+      "Improving the nature of shipping through trading efficiency: why it matters, the opportunity, where inefficiencies exist, and Klaveness’ approach.",
   },
   hero: {
     eyebrow: "Trading Efficiency",
@@ -25,8 +27,9 @@ export const tradingEfficiencyPage = {
     image: heroImage,
   },
   intro: {
+    eyebrow: "Trading efficiency",
     statement:
-      "Shipping moves the world's food, energy, and raw materials. It is one of the most efficient industries in the world. Yet significant inefficiencies remain across the maritime value chain.",
+      "Shipping moves the world’s food, energy, and raw materials. It is one of the most efficient industries in the world. Yet significant inefficiencies remain across the maritime value chain.",
     paragraphs: [
       "Every day, decisions are made about how cargo is bought, sold, transported, stored, and delivered. Too often, those decisions are optimized for individual contracts, vessels, or organizations rather than the wider supply chain.",
       "At Klaveness, we believe greater value can be created when decisions are optimized across the broader shipping ecosystem. Improving trading efficiency is our approach to addressing these inefficiencies and creating better outcomes across the maritime value chain.",
@@ -35,6 +38,7 @@ export const tradingEfficiencyPage = {
     imageAlt: "Deck view of a bulk carrier loading cement clinker from barges in Cam Pha, Vietnam",
   },
   whyItMatters: {
+    eyebrow: "The challenge",
     title: "Why it matters",
     paragraphs: [
       "The shipping industry is facing growing pressure to reduce emissions, improve resilience, manage volatility, and control costs. At the same time, supply chains are becoming increasingly complex and interconnected.",
@@ -43,11 +47,12 @@ export const tradingEfficiencyPage = {
     ],
   },
   opportunity: {
+    eyebrow: "Our research",
     title: "The opportunity",
     paragraphs: [
       [
         {
-          text: "Klaveness analyzed several inefficiencies across global dry bulk and tanker markets to better understand where value is lost and where opportunities exist to improve performance.",
+          text: "Klaveness reviewed around 50 potential sources of inefficiency across global dry bulk and tanker markets, and assessed 14 of them in detail, to better understand where value is lost and where opportunities exist to improve performance.",
         },
       ],
       [
@@ -75,21 +80,13 @@ export const tradingEfficiencyPage = {
       },
       { display: "5–10%", label: "Of total freight spend" },
     ],
-    // Client: "See report here (link)". Shown once the report URL is supplied.
-    report: null as { label: string; href: string } | null,
-  },
-  inefficiencies: {
-    title: "Where inefficiencies exist",
-    // Client draft: may become a drop-down list once each area has its own text.
-    items: [
-      "Arrival and port optimization",
-      "Asset utilization",
-      "Inventory management",
-      "Commercial incentives",
-      "Data sharing and visibility",
-    ],
+    // Client: "See report here (link)".
+    report: { label: "Request the Trading Efficiency Report", href: "/strategy/trading-efficiency-report" } as
+      | { label: string; href: string }
+      | null,
   },
   whyNow: {
+    eyebrow: "Market trends",
     title: "Why now",
     paragraphs: [
       "Supply chains are becoming increasingly complex, expectations around resilience and transparency are growing, and the transition to lower-emission shipping is accelerating.",
@@ -100,19 +97,88 @@ export const tradingEfficiencyPage = {
     imageAlt: "Digital illustration of a cargo ship drawn in lines of blue light on a dark sea",
   },
   approach: {
+    eyebrow: "Our direction",
     title: "Our approach",
     paragraphs: [
-      "Trading efficiency sits at the center of Klaveness' corporate direction and our vision to improve the nature of shipping.",
+      "Trading efficiency sits at the center of Klaveness’ corporate direction and our vision to improve the nature of shipping.",
       "We believe it represents one of the largest opportunities for value creation in shipping. While technology and innovation will play an important role, many of the greatest opportunities will require collaboration across the wider industry.",
       "Through our businesses, partnerships, and continued investment in innovation, we aim to contribute to this development and help advance trading efficiency across global seaborne supply chains.",
     ],
-    image: pentaImage,
-    imageAlt: "The Klaveness Japan team on the quayside in front of M/V Penta in Mizushima",
+    image: approachImage,
+    imageAlt: "Two Klaveness colleagues looking at a laptop together in the office",
   },
   explore: {
+    eyebrow: "Learn more",
     title: "Explore trading efficiency",
     body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our latest research, insights, and industry perspectives on the challenges and opportunities ahead.",
-    // Not linked yet: destinations to come from the client.
-    topics: ["Research & reports", "Customer stories", "Industry insights", "Thought leadership"],
+    // Topics without an href are not linked yet: destinations to come from the client.
+    topics: [
+      { label: "What is trading efficiency", href: "/strategy/trading-efficiency" },
+      { label: "Research and reports", href: "/strategy/trading-efficiency-report" },
+      { label: "Customer stories" },
+      { label: "Thought leadership" },
+    ] as { label: string; href?: string }[],
+  },
+} as const;
+
+/*
+ * The Trading Efficiency Report landing page, carried over from the old site's
+ * klaveness.com/trading-efficiency-report-download (November 2026), in the new
+ * site's section style. Requests go to the same HubSpot form as before.
+ */
+export const tradingEfficiencyReport = {
+  href: "/strategy/trading-efficiency-report",
+  meta: {
+    title: "Trading Efficiency Report",
+    description:
+      "The cost of trading inefficiency in dry bulk and tanker shipping: a Torvald Klaveness study into value creation potential. Request your copy of the report.",
+  },
+  hero: {
+    eyebrow: "Trading Efficiency Report",
+    statement: [
+      { text: "A study into " },
+      { text: "value creation potential", strong: true },
+    ] satisfies RichLine,
+    image: reportHeroImage,
+  },
+  study: {
+    eyebrow: "The study",
+    statement: "The cost of trading inefficiency in dry bulk and tanker shipping",
+    points: [
+      {
+        title: "What we did",
+        body: "Looked at bulk shipping from the cargo owner’s perspective, explored around 50 possible sources of inefficiency in dry bulk and product tanker shipping, and took a closer look at 14 of them.",
+      },
+      {
+        title: "Why we did it",
+        body: "To understand where friction in shipping adds avoidable cost, see how large it is, and to build a solid, evidence-based understanding of trading efficiency in bulk shipping.",
+      },
+      {
+        title: "What we found",
+        body: "Commercial decisions, how vessels are used and how ports are coordinated all add significant avoidable cost. Inventory buffers add further cost beyond freight.",
+      },
+    ],
+    link: { label: "Request your copy", href: "#request" },
+  },
+  figures: {
+    eyebrow: "Key figures",
+    identified: { label: "Identified potential per year", value: "USD ~10bn" },
+    parts: [
+      { value: "USD ~7bn", label: "Quantified" },
+      { value: "USD ~3bn", label: "Identified, not yet quantified" },
+    ],
+    illustrative: {
+      label: "Illustrative total per year",
+      value: "USD 10–20bn?",
+      note: "Includes potential not yet identified. Illustrative only.",
+    },
+  },
+  request: {
+    eyebrow: "Download the report",
+    title: "Request your copy today",
+    image: reportCoverImage,
+    imageAlt:
+      "Three printed copies of the report ‘A study into value creation potential: the cost of trading inefficiency in dry bulk and tanker shipping’",
+    hubspot: { portalId: "4605420", formId: "e3ae1977-ed61-40e7-a0d9-8124286072fc", region: "na1" },
   },
 } as const;

@@ -10,12 +10,14 @@ import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { type OfficeDetail, contactPages, mapsHref, officesPage as page } from "@/content/contact";
 import { offices } from "@/content/offices";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: contactPages.offices.href },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
     url: contactPages.offices.href,
@@ -34,14 +36,14 @@ export default function OfficesPage() {
         statement={hero.statement}
         image={hero.image}
         nextId="around-the-clock"
-        imagePosition="60% 50%"
+        imagePosition="50% 45%"
       />
 
       {/* Live map: every pin jumps to its office below */}
       <section
         id="around-the-clock"
         aria-labelledby="map-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <Eyebrow as="h2" id="map-title" className="reveal">
@@ -153,7 +155,7 @@ function OfficeSection({
     <section
       id={office.id}
       aria-labelledby={titleId}
-      className={`scroll-mt-20 ${sectionY} ${last ? "pb-[clamp(6rem,10vw,12rem)]" : ""}`}
+      className={`scroll-mt-20 ${sectionY} ${last ? "pb-[clamp(3.5rem,6vw,7rem)]" : ""}`}
     >
       <div className={`container-site items-center ${flipped ? split.imageText : split.textImage}`}>
         <div className={`reveal ${flipped ? "md:order-2" : ""}`}>

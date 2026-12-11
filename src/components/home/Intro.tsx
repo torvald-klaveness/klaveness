@@ -12,7 +12,7 @@ export function Intro() {
     <section
       id="who-we-are"
       aria-labelledby="who-we-are-title"
-      className="scroll-mt-16 pt-28 pb-24 md:pt-40 md:pb-32"
+      className="scroll-mt-16 pt-28 pb-12 md:pt-40 md:pb-16"
     >
       <div className="container-site">
         <div className="grid gap-10 md:grid-cols-12 md:gap-8">
@@ -21,9 +21,15 @@ export function Intro() {
             <h2 id="who-we-are-title" className="heading-display mt-8 text-section text-copy">
               {intro.title}
             </h2>
+            <div className="mt-8 max-w-[44rem]">
+              {intro.story.map((paragraph) => (
+                <p key={paragraph} className="prose-soft text-body not-first:mt-5">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
           <div className="reveal reveal-delay-1 md:col-span-4 md:col-start-9 md:pt-16">
-            <p className="prose-soft text-body">{intro.body}</p>
             <ArrowLink href={intro.link.href} className="mt-6">
               {intro.link.label}
             </ArrowLink>
@@ -41,7 +47,7 @@ export function Intro() {
                   index > 0 ? "border-t border-line md:border-t-0 md:border-l" : ""
                 }`}
               >
-                <Icon className="size-[clamp(2.25rem,2.6vw,3rem)] text-copy" strokeWidth={1.1} />
+                <Icon className="size-[clamp(2.25rem,2.6vw,3rem)] text-navy" strokeWidth={1.1} />
                 <h3 className="mt-5 text-[clamp(1.125rem,1.35vw,1.625rem)] font-medium text-copy">
                   {entry.title}
                 </h3>

@@ -46,17 +46,12 @@ export const mainNav: NavItem[] = [
     href: "/about/about-us",
     children: [
       { label: "About us", href: "/about/about-us" },
-      { label: "Governance", href: "/about/governance" },
-      { label: "Leadership team", href: "/about/executive-committee" },
-      { label: "Board of directors", href: "/about/board-of-directors" },
-      { label: "Financials", href: "/about/financials" },
-      { label: "Compliance", href: "/about/compliance" },
+      { label: "Leadership", href: "/about/executive-committee" },
     ],
   },
   {
     label: "Companies",
     href: "/companies",
-    menuOnly: true,
     // Same as the current site: these companies have their own websites.
     children: [
       {
@@ -66,27 +61,12 @@ export const mainNav: NavItem[] = [
       },
       { label: "Klaveness Digital", href: "https://www.klavenessdigital.com", external: true },
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
-      // Formerly Klaveness Holding (client, Oct 2026).
-      { label: "Klaveness Finance", href: "/companies/klaveness-finance" },
-    ],
-  },
-  { label: "Trading Efficiency", href: "/trading-efficiency" },
-  {
-    label: "Sustainability",
-    href: "/sustainability",
-    children: [
-      { label: "Sustainability", href: "/sustainability" },
-      { label: "ESG priority", href: "/sustainability/esg-priorities" },
-      { label: "Our stakeholders", href: "/sustainability/stakeholders" },
+      { label: "Klaveness Finans", href: "/about/ownership-and-investments" },
+      { label: "Barklav", href: "https://barklav.ro/", external: true },
     ],
   },
   {
-    label: "News",
-    href: "/news",
-    description: "Stories, announcements and insights from across the group.",
-  },
-  {
-    label: "Careers",
+    label: "Our People",
     href: "/careers",
     children: [
       { label: "Careers", href: "/careers" },
@@ -94,6 +74,28 @@ export const mainNav: NavItem[] = [
       { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
       { label: "Meet our people", href: "/careers/meet-our-people" },
       { label: "Vacancies", href: "/careers/vacancies" },
+    ],
+  },
+  {
+    label: "Sustainability",
+    href: "/sustainability",
+    children: [
+      { label: "Sustainability", href: "/sustainability" },
+      { label: "ESG priorities", href: "/sustainability/esg-priorities" },
+      { label: "Our stakeholders", href: "/sustainability/stakeholders" },
+    ],
+  },
+  {
+    label: "News & Insights",
+    href: "/explore",
+    menuOnly: true,
+    children: [
+      {
+        label: "News",
+        href: "/news",
+        description: "Stories, announcements and insights from across the Group.",
+      },
+      { label: "Trading Efficiency", href: "/strategy" },
     ],
   },
   {
