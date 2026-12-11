@@ -92,10 +92,10 @@ export function SiteHeader() {
           }`}
         >
           <Link href="/" aria-label={`${site.name} — home`} className="relative z-10 shrink-0">
-            {/* The logo mark alone; the full logo stays in the footer. */}
+            {/* The full logo: the mark with the Torvald Klaveness name. */}
             <Logo
-              variant="symbol"
-              className="h-7 w-auto md:h-[clamp(2rem,2.3vw,2.75rem)]"
+              variant="stacked"
+              className="h-9 w-auto md:h-[clamp(2.5rem,3vw,3.5rem)]"
               title={site.name}
             />
           </Link>
