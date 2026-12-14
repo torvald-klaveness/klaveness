@@ -29,7 +29,8 @@ export const metadata: Metadata = {
 };
 
 export default function TradingEfficiencyReportPage() {
-  const { hero, study, figures, request } = page;
+  const { hero, study, figures, findings, request } = page;
+  const largest = Math.max(...findings.areas.map((area) => area.value));
   const email = site.headquarters.email;
 
   return (
@@ -117,6 +118,41 @@ export default function TradingEfficiencyReportPage() {
               </div>
             </dl>
           </aside>
+        </div>
+      </section>
+
+      {/* The findings: largest quantified areas, as bars */}
+      <section aria-labelledby="findings-title" className={`${sectionY} pt-0`}>
+        <div className={`container-site items-start ${split.textImage}`}>
+          <div className="reveal">
+            <SectionIntro id="findings-title" eyebrow={findings.eyebrow} title={findings.title} />
+            <Paragraphs items={[findings.lead]} className="mt-[clamp(1.25rem,2vw,2.25rem)]" />
+          </div>
+          <div className="reveal reveal-delay-1">
+            <p className="text-eyebrow font-medium text-copy uppercase">{findings.caption}</p>
+            <dl className="mt-[clamp(1rem,1.6vw,1.75rem)] border-t border-grey-50/70">
+              {findings.areas.map((area) => (
+                <div
+                  key={area.label}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2 border-b border-grey-50/70 py-[clamp(1rem,1.6vw,1.5rem)]"
+                >
+                  <dt className="text-body font-light text-pretty text-copy">{area.label}</dt>
+                  <dd className="heading-display text-[clamp(1.375rem,1.9vw,2.125rem)] leading-none whitespace-nowrap text-copy">
+                    USD ~{area.value.toFixed(1)}bn
+                  </dd>
+                  <span aria-hidden className="col-span-2 h-2 overflow-hidden rounded-full bg-grey-30">
+                    <span
+                      className="block h-full rounded-full bg-navy"
+                      style={{ width: `${(area.value / largest) * 100}%` }}
+                    />
+                  </span>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-[clamp(1rem,1.6vw,1.5rem)] text-body-sm font-light text-pretty text-ink-muted">
+              {findings.caveat}
+            </p>
+          </div>
         </div>
       </section>
 

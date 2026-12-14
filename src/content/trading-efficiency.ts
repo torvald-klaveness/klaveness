@@ -28,9 +28,11 @@ export const tradingEfficiencyPage = {
   },
   intro: {
     eyebrow: "Trading efficiency",
+    // One-line summary from the internal "Our strategic direction" page (December 2026).
     statement:
-      "Shipping moves the world’s food, energy, and raw materials. It is one of the most efficient industries in the world. Yet significant inefficiencies remain across the maritime value chain.",
+      "Trading efficiency is how we look for better ways to create value across the wider shipping system.",
     paragraphs: [
+      "Shipping moves the world’s food, energy, and raw materials. It is one of the most efficient industries in the world. Yet significant inefficiencies remain across the maritime value chain.",
       "Every day, decisions are made about how cargo is bought, sold, transported, stored, and delivered. Too often, those decisions are optimized for individual contracts, vessels, or organizations rather than the wider supply chain.",
       "At Klaveness, we believe greater value can be created when decisions are optimized across the broader shipping ecosystem. Improving trading efficiency is our approach to addressing these inefficiencies and creating better outcomes across the maritime value chain.",
     ],
@@ -38,8 +40,8 @@ export const tradingEfficiencyPage = {
     imageAlt: "Deck view of a bulk carrier loading cement clinker from barges in Cam Pha, Vietnam",
   },
   whyItMatters: {
-    eyebrow: "The challenge",
-    title: "Why it matters",
+    eyebrow: "Why it matters",
+    title: "Shipping works well, but the wider system can work better.",
     paragraphs: [
       "The shipping industry is facing growing pressure to reduce emissions, improve resilience, manage volatility, and control costs. At the same time, supply chains are becoming increasingly complex and interconnected.",
       "Many of these challenges cannot be solved by a single company acting alone. They require better coordination, stronger incentives, improved visibility, and smarter decision-making across the wider value chain.",
@@ -70,6 +72,9 @@ export const tradingEfficiencyPage = {
         },
       ],
     ] satisfies RichLine[],
+    // As in the report: the figure is a potential, not a forecast.
+    caveat:
+      "The ~USD 7bn is addressable potential, not a net savings forecast: estimates differ in scope and overlaps are not removed.",
     // The two figures from the paragraph above, shown large.
     figures: [
       {
@@ -104,6 +109,17 @@ export const tradingEfficiencyPage = {
       "We believe it represents one of the largest opportunities for value creation in shipping. While technology and innovation will play an important role, many of the greatest opportunities will require collaboration across the wider industry.",
       "Through our businesses, partnerships, and continued investment in innovation, we aim to contribute to this development and help advance trading efficiency across global seaborne supply chains.",
     ],
+    // "Our way of working", from the internal Trading Efficiency pages.
+    loop: {
+      title: "Try a little. Learn a lot.",
+      text: "We do not need every answer before we start. We use our expertise, test ideas thoughtfully and build on what we learn.",
+      steps: [
+        { label: "See", text: "Identify an inefficiency" },
+        { label: "Try", text: "Test a better approach" },
+        { label: "Learn", text: "Understand what creates value" },
+        { label: "Build", text: "Scale what works" },
+      ],
+    },
     image: approachImage,
     imageAlt: "Two Klaveness colleagues looking at a laptop together in the office",
   },
@@ -170,8 +186,23 @@ export const tradingEfficiencyReport = {
     illustrative: {
       label: "Illustrative total per year",
       value: "USD 10–20bn?",
-      note: "Includes potential not yet identified. Illustrative only.",
+      note: "Includes potential not yet identified. Illustrative only: 5–10% of ~USD 190bn annual freight spend.",
     },
+  },
+  // From the report's summary (internal "Our strategic direction" page, December 2026).
+  findings: {
+    eyebrow: "The findings",
+    title: "Where the value is lost",
+    lead: "The pattern behind the numbers: the party able to act is often not the one that benefits.",
+    caption: "Largest quantified areas, USD per year",
+    areas: [
+      { label: "Excess transaction costs", value: 1.6 },
+      { label: "Unrealized vessel upsizing potential", value: 1.4 },
+      { label: "Unrealized vessel intake potential", value: 1.0 },
+      { label: "Unrealized arrival time optimization", value: 0.7 },
+    ],
+    caveat:
+      "The ~USD 7bn is addressable potential, not a net savings forecast: estimates differ in scope and overlaps are not removed. About USD 3bn more is identified but not yet quantified.",
   },
   request: {
     eyebrow: "Download the report",

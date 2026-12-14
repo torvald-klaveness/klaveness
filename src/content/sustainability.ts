@@ -59,7 +59,8 @@ export const sustainabilityPage = {
     imageAlt:
       "Aerial view of a red bulk carrier at sea with a digital data overlay tracing its route",
     paragraphs: [
-      "Trading efficiency is a key pillar of our sustainability approach. More efficient trading patterns, better asset utilization, improved planning, and stronger coordination between stakeholders can reduce emissions, lower resource consumption, improve safety, and create greater value across the supply chain.",
+      // Not "a key pillar of our sustainability approach": Torvald Klaveness has no separate sustainability strategy (December 2026).
+      "Trading efficiency is central to our corporate direction, and it is closely linked to how shipping can become more sustainable. More efficient trading patterns, better asset utilization, improved planning, and stronger coordination between stakeholders can reduce emissions, lower resource consumption, improve safety, and create greater value across the supply chain.",
       "Through the vessels, freight solutions and digital services of our portfolio companies, we help customers navigate an increasingly complex operating environment while contributing to a more sustainable shipping industry.",
     ],
     link: { label: "More about our corporate direction", href: "/trading-efficiency" },

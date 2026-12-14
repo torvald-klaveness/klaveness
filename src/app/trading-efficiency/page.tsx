@@ -7,6 +7,7 @@ import {
   Paragraphs,
   Photo,
   SectionIntro,
+  SubHeading,
   sectionY,
   split,
 } from "@/components/sustainability/blocks";
@@ -96,6 +97,9 @@ export default function TradingEfficiencyPage() {
                 </p>
               ))}
             </div>
+            <p className="mt-[clamp(1rem,1.6vw,1.5rem)] text-body-sm font-light text-pretty text-ink-muted">
+              {opportunity.caveat}
+            </p>
             {opportunity.report ? (
               <ArrowLink
                 href={opportunity.report.href}
@@ -149,19 +153,44 @@ export default function TradingEfficiencyPage() {
 
       {/* Our approach */}
       <section id="our-approach" aria-labelledby="approach-title" className={sectionY}>
-        <div className={`container-site items-center ${split.textImage}`}>
-          <div className="reveal">
-            <SectionIntro id="approach-title" eyebrow={approach.eyebrow} title={approach.title} />
-            <Paragraphs
-              items={approach.paragraphs}
-              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+        <div className="container-site">
+          <div className={`items-center ${split.textImage}`}>
+            <div className="reveal">
+              <SectionIntro id="approach-title" eyebrow={approach.eyebrow} title={approach.title} />
+              <Paragraphs
+                items={approach.paragraphs}
+                className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+              />
+            </div>
+            <Photo
+              image={approach.image}
+              alt={approach.imageAlt}
+              sizes="(min-width: 768px) 50vw, 100vw"
             />
           </div>
-          <Photo
-            image={approach.image}
-            alt={approach.imageAlt}
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
+
+          {/* Our way of working: four plain steps (See, Try, Learn, Build). */}
+          <div className="mt-[clamp(3.5rem,6vw,7rem)]">
+            <div className="reveal max-w-[46rem]">
+              <SubHeading>{approach.loop.title}</SubHeading>
+              <Paragraphs items={[approach.loop.text]} className="mt-2" />
+            </div>
+            <ol className="mt-[clamp(1.5rem,2.6vw,3rem)] grid gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+              {approach.loop.steps.map((step, i) => (
+                <li
+                  key={step.label}
+                  className={`reveal ${i ? `reveal-delay-${Math.min(i, 2)}` : ""} border-t-2 border-copy pt-[clamp(1rem,1.6vw,1.75rem)]`}
+                >
+                  <span className="text-eyebrow font-medium text-orange-ink uppercase">
+                    {String(i + 1).padStart(2, "0")} {step.label}
+                  </span>
+                  <p className="mt-[clamp(0.5rem,0.9vw,1rem)] text-body font-light text-pretty text-copy">
+                    {step.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
