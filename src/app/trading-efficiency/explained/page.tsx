@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import heroImage from "@/assets/images/trading-efficiency/explained-hero.webp";
-import reportCover from "@/assets/images/trading-efficiency/report/report-cover.webp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { Ic } from "@/components/trading-efficiency/ExplainerIcon";
+import { ReportCta } from "@/components/trading-efficiency/ReportCta";
+import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import type { ExplainerIcon } from "@/content/trading-efficiency-explained-icons";
-import { ArrowLink } from "@/components/ui/ArrowLink";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 
 import "./explained.css";
 
@@ -293,43 +291,8 @@ export default function TradingEfficiencyExplainedPage() {
           </div>
         </section>
 
-        {/* Call to action: the report */}
-        <section
-          aria-labelledby="te-report-title"
-          className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
-        >
-          <div className="container-site">
-            <div className="reveal grid items-center gap-[clamp(2rem,4vw,4rem)] overflow-hidden rounded-media bg-navy px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2.5rem,5vw,6rem)] text-white md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-              <div>
-                <Eyebrow tone="light">The report</Eyebrow>
-                <h2
-                  id="te-report-title"
-                  className="heading-display mt-[clamp(1.5rem,2.6vw,3rem)] text-section text-balance"
-                >
-                  The cost of trading inefficiency in dry bulk and tanker shipping
-                </h2>
-                <p className="mt-[clamp(1.25rem,2vw,2.25rem)] max-w-[34rem] text-body font-light text-pretty text-white/85">
-                  Our study quantifies around USD 7bn a year in potentially avoidable costs across
-                  dry bulk and product tanker shipping, and where they come from.
-                </p>
-                <div className="mt-[clamp(1.75rem,3vw,3rem)] flex flex-wrap gap-x-10 gap-y-4">
-                  <ArrowLink href="/trading-efficiency/report" variant="light">
-                    Request the report
-                  </ArrowLink>
-                  <ArrowLink href="/trading-efficiency" variant="light">
-                    Trading efficiency at Klaveness
-                  </ArrowLink>
-                </div>
-              </div>
-              <Image
-                src={reportCover}
-                alt=""
-                sizes="(min-width: 768px) 40vw, 100vw"
-                className="mx-auto h-auto w-full max-w-[30rem]"
-              />
-            </div>
-          </div>
-        </section>
+        <ReportCta />
+        <TradingEfficiencyNav current="/trading-efficiency/explained" />
       </div>
     </>
   );

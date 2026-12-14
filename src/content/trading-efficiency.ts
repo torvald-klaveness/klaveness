@@ -11,6 +11,23 @@ import type { RichLine } from "@/content/types";
  * October 2026, marked "work in progress"). Images are from the current site
  * until the client supplies their own.
  */
+/**
+ * The Trading Efficiency section: its pages, in menu order. The navigation box
+ * at the end of every page in the section is built from this list.
+ */
+export const tradingEfficiencySection = {
+  eyebrow: "Trading efficiency",
+  title: "Explore trading efficiency",
+  body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our research, insights, and industry perspectives on the challenges and opportunities ahead.",
+  pages: [
+    { label: "Trading efficiency", href: "/trading-efficiency" },
+    { label: "What is trading efficiency", href: "/trading-efficiency/explained" },
+    { label: "Customer stories", href: "/trading-efficiency/customer-stories" },
+    { label: "Thought leadership", href: "/trading-efficiency/thought-leadership" },
+    { label: "Download Report", href: "/trading-efficiency/report", download: true },
+  ],
+} as const;
+
 export const tradingEfficiencyPage = {
   href: "/trading-efficiency",
   meta: {
@@ -120,18 +137,6 @@ export const tradingEfficiencyPage = {
     },
     image: approachImage,
     imageAlt: "Two Klaveness colleagues looking at a laptop together in the office",
-  },
-  explore: {
-    eyebrow: "Learn more",
-    title: "Explore trading efficiency",
-    body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our latest research, insights, and industry perspectives on the challenges and opportunities ahead.",
-    // Topics without an href are not linked yet: destinations to come from the client.
-    topics: [
-      { label: "What is trading efficiency", href: "/trading-efficiency/explained" },
-      { label: "Research and reports", href: "/trading-efficiency/report" },
-      { label: "Customer stories" },
-      { label: "Thought leadership" },
-    ] as { label: string; href?: string }[],
   },
 } as const;
 

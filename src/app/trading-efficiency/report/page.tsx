@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { HubSpotForm } from "@/components/forms/HubSpotForm";
+import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import { PageHero } from "@/components/layout/PageHero";
 import {
   Paragraphs,
@@ -171,6 +172,7 @@ export default function TradingEfficiencyReportPage() {
           </div>
         </div>
       </section>
+      <TradingEfficiencyNav current={page.href} />
     </>
   );
 }
