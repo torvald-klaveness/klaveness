@@ -22,9 +22,9 @@ export const tradingEfficiencySection = {
   pages: [
     { label: "Our direction", href: "/trading-efficiency" },
     { label: "Our definition", href: "/trading-efficiency/explained" },
-    { label: "Our customer stories", href: "/trading-efficiency/customer-stories" },
-    { label: "Our thought leadership", href: "/trading-efficiency/thought-leadership" },
-    { label: "Download the report", href: "/trading-efficiency/report", download: true },
+    { label: "Customer stories", href: "/trading-efficiency/customer-stories" },
+    { label: "Thought leadership", href: "/trading-efficiency/thought-leadership" },
+    { label: "Download report", href: "/trading-efficiency/report", download: true },
   ],
 } as const;
 
