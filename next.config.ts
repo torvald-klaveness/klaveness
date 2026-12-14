@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/careers/equal-opportunities",
-        destination: "/careers/life-at-klaveness#equal-opportunities",
+        destination: "/careers/working-with-us#equal-opportunities",
+        permanent: true,
+      },
+      // Life at Klaveness was merged into Working with us (December 2026).
+      {
+        source: "/careers/life-at-klaveness",
+        destination: "/careers/working-with-us",
         permanent: true,
       },
       // Klaveness Holding is now Ownership and Investments, under About.

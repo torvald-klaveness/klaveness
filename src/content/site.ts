@@ -71,7 +71,6 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "Careers", href: "/careers" },
       { label: "Working with us", href: "/careers/working-with-us" },
-      { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
       { label: "Meet our people", href: "/careers/meet-our-people" },
       { label: "Vacancies", href: "/careers/vacancies" },
     ],

@@ -5,7 +5,6 @@ import benefitsImage from "@/assets/images/careers/benefits.webp";
 import developmentImage from "@/assets/images/careers/development.webp";
 import equalOpportunitiesImage from "@/assets/images/careers/equal-opportunities.webp";
 import heroCareers from "@/assets/images/careers/hero-careers.webp";
-import heroLife from "@/assets/images/careers/hero-life-at-klaveness.webp";
 import heroMeet from "@/assets/images/careers/hero-meet-our-people.webp";
 import heroVacancies from "@/assets/images/careers/hero-vacancies.webp";
 import heroWorking from "@/assets/images/careers/hero-working-with-us.webp";
@@ -27,7 +26,6 @@ import type { RichLine } from "@/content/types";
 export const careersPages = {
   home: { label: "Careers", href: "/careers" },
   workingWithUs: { label: "Working with us", href: "/careers/working-with-us" },
-  life: { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
   people: { label: "Meet our people", href: "/careers/meet-our-people" },
   vacancies: { label: "Vacancies", href: "/careers/vacancies" },
 } as const;
@@ -84,11 +82,15 @@ export const workingWithUs = {
   meta: {
     title: "Working with us",
     description:
-      "Our vision, improving the nature of shipping, our core values, personal and professional development through the Klaveness Academy, and employee benefits.",
+      "A place to grow and make an impact: our culture, vision and values, personal and professional development, employee benefits, equal opportunities, and key facts about the people of Klaveness.",
   },
+  // Working with us and Life at Klaveness merged into one page (December 2026).
   hero: {
     eyebrow: "Working with us",
-    statement: [{ text: "Our " }, { text: "vision and values", strong: true }] satisfies RichLine,
+    statement: [
+      { text: "A place to " },
+      { text: "grow and make an impact", strong: true },
+    ] satisfies RichLine,
     image: heroWorking,
   },
   vision: {
@@ -113,10 +115,13 @@ export const workingWithUs = {
       "Professional growth is a shared responsibility between employees and leaders. Through ongoing feedback, development conversations, training, and practical experience, we support employees in building rewarding long-term careers.",
       "Learning is embedded in our culture. We encourage employees to broaden their expertise, develop new skills, and explore opportunities across functions and businesses. We believe continuous learning, adaptability, and knowledge sharing are essential to individual growth and long-term business success.",
     ],
-    academy: {
-      name: "Klaveness Academy",
-      text: "The Klaveness Academy serves as our internal learning platform, supporting the development of capabilities relevant to both current and future roles.",
-    },
+    // Shown as the last paragraph of the section, with the name in bold.
+    academy: [
+      { text: "The Klaveness Academy", strong: true },
+      {
+        text: " serves as our internal learning platform, supporting the development of capabilities relevant to both current and future roles.",
+      },
+    ] satisfies RichLine,
     image: developmentImage,
     imageAlt: "A Klaveness employee reading in the office library corner",
   },
@@ -136,22 +141,6 @@ export const workingWithUs = {
     ] satisfies { icon: BenefitIcon; text: string }[],
     image: benefitsImage,
     imageAlt: "Colleagues at work in the Klaveness Dubai office",
-  },
-} as const;
-
-export const lifeAtKlaveness = {
-  meta: {
-    title: "Life at Klaveness",
-    description:
-      "A place to grow and make an impact: our culture, equal opportunities, and key facts about the people of Klaveness.",
-  },
-  hero: {
-    eyebrow: "Life at Klaveness",
-    statement: [
-      { text: "A place to " },
-      { text: "grow and make an impact", strong: true },
-    ] satisfies RichLine,
-    image: heroLife,
   },
   impact: {
     eyebrow: "Our culture",

@@ -54,7 +54,7 @@ const MOVED_PAGES = {
   "/sustainability/our-approach": "/sustainability",
   "/sustainability/trading-efficiency": "/trading-efficiency",
   "/trading-efficiency-report-download": "/trading-efficiency/report",
-  "/careers/equal-opportunities": "/careers/life-at-klaveness#equal-opportunities",
+  "/careers/equal-opportunities": "/careers/working-with-us#equal-opportunities",
   "/elisabeth-trstad": "/about/governance#elisabeth-torstad",
   "/about/board-of-directors": "/about/governance#board-of-directors",
 };
@@ -89,7 +89,6 @@ const SAME_PAGES = new Set([
   "/about/compliance",
   "/careers",
   "/careers/working-with-us",
-  "/careers/life-at-klaveness",
   "/careers/meet-our-people",
   "/careers/vacancies",
   "/sustainability",

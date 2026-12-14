@@ -6,7 +6,6 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import {
   careersHome,
   careersPages,
-  lifeAtKlaveness,
   meetOurPeople,
   vacanciesPage,
   workingWithUs,
@@ -15,7 +14,6 @@ import {
 const cards = [
   { ...careersPages.home, image: careersHome.hero.image },
   { ...careersPages.workingWithUs, image: workingWithUs.hero.image },
-  { ...careersPages.life, image: lifeAtKlaveness.hero.image },
   { ...careersPages.people, image: meetOurPeople.hero.image },
   { ...careersPages.vacancies, image: vacanciesPage.hero.image },
 ];
@@ -33,7 +31,7 @@ export function CareersNav({ current }: { current: string }) {
         <Eyebrow as="h2" id="careers-nav-title">
           More about careers
         </Eyebrow>
-        <ul className="mt-[clamp(1.5rem,2.6vw,3rem)] grid grid-cols-2 gap-[clamp(1rem,1.6vw,2rem)] lg:grid-cols-4">
+        <ul className="mt-[clamp(1.5rem,2.6vw,3rem)] grid gap-[clamp(1rem,1.6vw,2rem)] sm:grid-cols-3">
           {others.map((card) => (
             <li key={card.href}>
               <Link href={card.href} className="group block">
@@ -43,7 +41,7 @@ export function CareersNav({ current }: { current: string }) {
                     alt=""
                     fill
                     placeholder="blur"
-                    sizes="(min-width: 1024px) 23vw, 46vw"
+                    sizes="(min-width: 640px) 31vw, 100vw"
                     className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
                   />
                   <span
