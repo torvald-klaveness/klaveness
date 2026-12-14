@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 
+import { ArrowUpRight } from "@/components/icons";
 import type { TeamGroup, TeamPerson, TeamSection } from "@/content/team";
+
+/* Bios open in a new tab, so visitors keep their place in the directory. */
+const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const normalize = (value: string) =>
   value
@@ -180,9 +184,12 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
                 {bioPage ? (
                   <Link
                     href={bioPage}
-                    className="text-body-sm font-semibold text-copy underline decoration-grey-50 underline-offset-4 hover:decoration-orange"
+                    {...newTab}
+                    className="inline-flex items-center gap-1 text-body-sm font-semibold text-copy underline decoration-grey-50 underline-offset-4 hover:decoration-orange"
                   >
                     View bios
+                    <ArrowUpRight aria-hidden className="size-3.5 text-orange" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </Link>
                 ) : null}
               </div>
@@ -280,10 +287,12 @@ function PersonRow({ person, bio }: { person: TeamPerson; bio?: string }) {
         {bio ? (
           <Link
             href={bio}
-            className="text-body-sm font-semibold text-copy underline decoration-orange/50 underline-offset-4 hover:decoration-orange"
+            {...newTab}
+            className="inline-flex items-center gap-1 text-body-sm font-semibold text-copy underline decoration-orange/50 underline-offset-4 hover:decoration-orange"
           >
             {person.name}
-            <span className="sr-only"> (bio)</span>
+            <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-orange" />
+            <span className="sr-only"> (bio, opens in a new tab)</span>
           </Link>
         ) : (
           <span className="text-body-sm font-semibold text-copy">{person.name}</span>
