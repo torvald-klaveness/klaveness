@@ -7,6 +7,7 @@ import operationalExcellence from "@/assets/images/trading-efficiency/explained/
 import reducedEnvironmentalFootprint from "@/assets/images/trading-efficiency/explained/reduced-environmental-footprint.webp";
 import reducedFreightCost from "@/assets/images/trading-efficiency/explained/reduced-freight-cost.webp";
 import resilience from "@/assets/images/trading-efficiency/explained/resilience.webp";
+import port from "@/assets/images/trading-efficiency/explained/port.svg";
 import ship from "@/assets/images/trading-efficiency/explained/ship.webp";
 import suppliers from "@/assets/images/trading-efficiency/explained/suppliers.webp";
 import trustAndResponsibility from "@/assets/images/trading-efficiency/explained/trust-and-responsibility.webp";
@@ -23,6 +24,8 @@ export const explainerIcons = {
   "employees-at-sea": employeesAtSea,
   "employees-on-shore": employeesOnShore,
   "operational-excellence": operationalExcellence,
+  // Drawn for the "zoom out" cards (quay crane), in the same line style.
+  "port": port,
   "reduced-environmental-footprint": reducedEnvironmentalFootprint,
   "reduced-freight-cost": reducedFreightCost,
   "resilience": resilience,
