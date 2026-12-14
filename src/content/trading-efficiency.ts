@@ -181,26 +181,18 @@ export const tradingEfficiencyReport = {
       { value: "USD ~7bn", label: "Quantified" },
       { value: "USD ~3bn", label: "Identified, not yet quantified" },
     ],
-    illustrative: {
-      label: "Illustrative total per year",
-      value: "USD 10–20bn?",
-      note: "Includes potential not yet identified. Illustrative only: 5–10% of ~USD 190bn annual freight spend.",
+    // Quantified areas, from the report's summary (internal "Our strategic direction" page).
+    areas: {
+      caption: "Largest quantified areas, USD per year",
+      items: [
+        { label: "Excess transaction costs", value: 1.6 },
+        { label: "Unrealized vessel upsizing potential", value: 1.4 },
+        { label: "Unrealized vessel intake potential", value: 1.0 },
+        { label: "Unrealized arrival time optimization", value: 0.7 },
+      ],
     },
-  },
-  // From the report's summary (internal "Our strategic direction" page, December 2026).
-  findings: {
-    eyebrow: "The findings",
-    title: "Where the value is lost",
-    lead: "The pattern behind the numbers: the party able to act is often not the one that benefits.",
-    caption: "Largest quantified areas, USD per year",
-    areas: [
-      { label: "Excess transaction costs", value: 1.6 },
-      { label: "Unrealized vessel upsizing potential", value: 1.4 },
-      { label: "Unrealized vessel intake potential", value: 1.0 },
-      { label: "Unrealized arrival time optimization", value: 0.7 },
-    ],
     caveat:
-      "The ~USD 7bn is addressable potential, not a net savings forecast: estimates differ in scope and overlaps are not removed. About USD 3bn more is identified but not yet quantified.",
+      "Addressable potential, not a net savings forecast: estimates differ in scope and overlaps are not removed.",
   },
   request: {
     eyebrow: "Download the report",
