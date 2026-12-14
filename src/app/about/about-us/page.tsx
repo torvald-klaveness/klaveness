@@ -1,22 +1,31 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 
 import { TimelineCarousel } from "@/components/about/TimelineCarousel";
 import { ValuesExplorer } from "@/components/about/ValuesExplorer";
+import { pillarIcons } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { aboutPage as page } from "@/content/about";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: "/about/about-us" },
-  openGraph: { title: page.meta.title, description: page.meta.description, url: "/about/about-us" },
+  openGraph: {
+    ...sharedOpenGraph,
+    title: page.meta.title,
+    description: page.meta.description,
+    url: "/about/about-us",
+  },
 };
 
 export default function AboutUsPage() {
-  const { hero, whoWeAre, timeline, vision, values } = page;
+  const { hero, whoWeAre, timeline, vision, values, companies, entryPoints } = page;
 
   return (
     <>
@@ -26,13 +35,14 @@ export default function AboutUsPage() {
         image={hero.image}
         nextId="who-we-are"
         imagePosition="50% 60%"
+        quality={90}
       />
 
       {/* Who we are */}
       <section
         id="who-we-are"
         aria-labelledby="who-we-are-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -42,10 +52,6 @@ export default function AboutUsPage() {
             <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
               {whoWeAre.statement}
             </p>
-            <Paragraphs
-              items={whoWeAre.paragraphs}
-              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
-            />
           </div>
           <Photo
             image={whoWeAre.image}
@@ -71,16 +77,23 @@ export default function AboutUsPage() {
               <p className="reveal font-serif text-quote font-light text-pretty text-copy">
                 {vision.statement}
               </p>
-              <Paragraphs
-                items={vision.paragraphs}
-                className="reveal reveal-delay-1 space-y-[1.15em]"
-              />
+              <div className="reveal reveal-delay-1 space-y-[1.15em]">
+                <Paragraphs items={vision.paragraphs} className="space-y-[1.15em]" />
+                <p className="text-body font-light">
+                  <Link
+                    href={vision.link.href}
+                    className="font-normal text-orange-ink underline underline-offset-4 transition-colors duration-300 hover:text-navy"
+                  >
+                    {vision.link.label}
+                  </Link>
+                </p>
+              </div>
             </div>
           </div>
 
-          <h3 className="reveal mt-[clamp(3rem,5vw,6rem)] text-label font-bold text-copy">
+          <Eyebrow as="h3" className="reveal mt-[clamp(3rem,5vw,6rem)]">
             {vision.dimensionsTitle}
-          </h3>
+          </Eyebrow>
 
           {/*
            * The three dimensions of the vision, styled after the homepage hero title.
@@ -129,11 +142,33 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      {/* Our companies — links to the Companies overview */}
+      <section aria-labelledby="companies-title" className={sectionY}>
+        <div className={`container-site items-center ${split.imageText}`}>
+          <Photo
+            image={companies.image}
+            alt={companies.imageAlt}
+            sizes="(min-width: 768px) 50vw, 100vw"
+          />
+          <div className="reveal">
+            <Eyebrow as="h2" id="companies-title">
+              {companies.eyebrow}
+            </Eyebrow>
+            <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
+              {companies.statement}
+            </p>
+            <ArrowLink href={companies.link.href} className="mt-[clamp(1.5rem,2.4vw,2.5rem)]">
+              {companies.link.label}
+            </ArrowLink>
+          </div>
+        </div>
+      </section>
+
       {/* 80 years of innovation — anchor kept from the old site (#history) */}
       <section
         id="history"
         aria-labelledby="history-title"
-        className={`scroll-mt-16 ${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`scroll-mt-16 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <Eyebrow as="h2" id="history-title" className="reveal">
@@ -158,6 +193,35 @@ export default function AboutUsPage() {
             labelledBy="history-title"
             heading={<span />}
           />
+        </div>
+      </section>
+      {/* Entry points: Governance, Financials, Compliance */}
+      <section aria-label="More about Klaveness" className="pb-[clamp(5rem,8vw,9rem)]">
+        <div className="container-site">
+          <ul className="reveal grid rounded-media bg-panel px-6 py-4 md:grid-cols-3 md:px-4 md:py-12">
+            {entryPoints.map((entry, index) => {
+              const Icon = pillarIcons[entry.icon];
+              return (
+                <li
+                  key={entry.title}
+                  className={`flex flex-col items-center px-4 py-10 text-center md:py-2 lg:px-10 ${
+                    index > 0 ? "border-t border-line md:border-t-0 md:border-l" : ""
+                  }`}
+                >
+                  <Icon className="size-[clamp(2.25rem,2.6vw,3rem)] text-navy" strokeWidth={1.1} />
+                  <h3 className="mt-5 text-[clamp(1.125rem,1.35vw,1.625rem)] font-medium text-copy">
+                    {entry.title}
+                  </h3>
+                  <Link
+                    href={entry.href}
+                    className="mt-6 inline-flex h-[clamp(2.25rem,2.3vw,2.75rem)] items-center rounded-md border border-grey-50 px-5 text-[clamp(0.8125rem,0.94vw,1.125rem)] text-copy transition-colors duration-300 hover:border-navy hover:bg-navy hover:text-white"
+                  >
+                    Read more<span className="sr-only"> about {entry.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>

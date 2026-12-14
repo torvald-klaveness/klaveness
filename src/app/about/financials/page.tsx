@@ -9,12 +9,14 @@ import { DocumentCard } from "@/components/ui/DocumentCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { financialsPage as page } from "@/content/about";
 import { annualReports } from "@/content/documents";
+import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
   alternates: { canonical: "/about/financials" },
   openGraph: {
+    ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
     url: "/about/financials",
@@ -40,7 +42,7 @@ export default function FinancialsPage() {
       <section
         id="key-financials"
         aria-labelledby="key-financials-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(5rem,9vw,11rem)]`}
+        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className="reveal flex flex-wrap items-end justify-between gap-4">
@@ -155,7 +157,7 @@ export default function FinancialsPage() {
       {/* Financial reports */}
       <section
         aria-labelledby="reports-title"
-        className={`${sectionY} pb-[clamp(6rem,10vw,12rem)]`}
+        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <h2 id="reports-title" className="reveal heading-display text-section text-copy">

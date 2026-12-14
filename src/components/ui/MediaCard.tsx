@@ -13,6 +13,8 @@ type MediaCardProps = {
   /** For addresses next/image is not allowed to optimise. */
   unoptimized?: boolean;
   title: string;
+  /** Small label over the top-left corner of the image. */
+  tag?: string;
   body?: string;
   meta?: ReactNode;
   cta: string;
@@ -36,6 +38,7 @@ export function MediaCard({
   image,
   imageAlt,
   title,
+  tag,
   body,
   meta,
   cta,
@@ -60,6 +63,11 @@ export function MediaCard({
           sizes={sizes}
           className="object-cover transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
         />
+        {tag ? (
+          <span className="absolute top-3 left-3 rounded-full bg-white px-3 py-1 text-[0.75rem] leading-none font-medium text-navy shadow-sm">
+            {tag}
+          </span>
+        ) : null}
         <div
           aria-hidden
           className="absolute inset-0 rounded-media ring-1 ring-navy/5 transition-colors duration-500 ring-inset group-hover:bg-navy/5"

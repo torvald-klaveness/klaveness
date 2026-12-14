@@ -10,7 +10,7 @@ export function History() {
   const anniversaryYear = site.foundingYear + 80;
 
   return (
-    <section aria-labelledby="history-title" className="py-24 md:py-32">
+    <section aria-labelledby="history-title" className="pt-12 pb-24 md:pt-16 md:pb-32">
       <div className="container-site grid items-center gap-14 md:grid-cols-2 md:gap-16 lg:gap-24">
         <div className="reveal max-w-[clamp(28rem,32vw,38rem)]">
           <Eyebrow>{history.eyebrow}</Eyebrow>
