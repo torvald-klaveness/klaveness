@@ -12,7 +12,7 @@ import type { RichLine } from "@/content/types";
  * until the client supplies their own.
  */
 export const tradingEfficiencyPage = {
-  href: "/strategy",
+  href: "/trading-efficiency",
   meta: {
     title: "Trading Efficiency",
     description:
@@ -81,7 +81,7 @@ export const tradingEfficiencyPage = {
       { display: "5–10%", label: "Of total freight spend" },
     ],
     // Client: "See report here (link)".
-    report: { label: "Request the Trading Efficiency Report", href: "/strategy/trading-efficiency-report" } as
+    report: { label: "Request the Trading Efficiency Report", href: "/trading-efficiency/report" } as
       | { label: string; href: string }
       | null,
   },
@@ -113,8 +113,8 @@ export const tradingEfficiencyPage = {
     body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our latest research, insights, and industry perspectives on the challenges and opportunities ahead.",
     // Topics without an href are not linked yet: destinations to come from the client.
     topics: [
-      { label: "What is trading efficiency", href: "/strategy/trading-efficiency" },
-      { label: "Research and reports", href: "/strategy/trading-efficiency-report" },
+      { label: "What is trading efficiency", href: "/trading-efficiency/explained" },
+      { label: "Research and reports", href: "/trading-efficiency/report" },
       { label: "Customer stories" },
       { label: "Thought leadership" },
     ] as { label: string; href?: string }[],
@@ -127,7 +127,7 @@ export const tradingEfficiencyPage = {
  * site's section style. Requests go to the same HubSpot form as before.
  */
 export const tradingEfficiencyReport = {
-  href: "/strategy/trading-efficiency-report",
+  href: "/trading-efficiency/report",
   meta: {
     title: "Trading Efficiency Report",
     description:

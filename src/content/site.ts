@@ -95,7 +95,7 @@ export const mainNav: NavItem[] = [
         href: "/news",
         description: "Stories, announcements and insights from across the Group.",
       },
-      { label: "Trading Efficiency", href: "/strategy" },
+      { label: "Trading Efficiency", href: "/trading-efficiency" },
     ],
   },
   {

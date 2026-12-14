@@ -41,7 +41,7 @@ export const home = {
   // Entry points (client: "News, Trading Efficiency, Sustainability").
   entryPoints: [
     { icon: "news", title: "News", href: "/news" },
-    { icon: "chart", title: "Trading Efficiency", href: "/strategy" },
+    { icon: "chart", title: "Trading Efficiency", href: "/trading-efficiency" },
     { icon: "briefcase", title: "Our People", href: "/careers/meet-our-people" },
   ],
 

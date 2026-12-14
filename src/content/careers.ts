@@ -160,7 +160,7 @@ export const lifeAtKlaveness = {
       "We combine the reach of an international business with the agility and responsibility that comes from being a Group with a diverse portfolio of companies. This creates opportunities to take ownership, broaden experience, and make a meaningful impact.",
       "Across the Group, we are united by a shared ambition to improve trading efficiency by finding better ways to align commercial, operational, and environmental considerations. Our culture is built on collaboration, trust, curiosity, and continuous improvement. We encourage employees to challenge established thinking, learn from one another, and contribute to shaping the future of shipping.",
     ],
-    links: { "trading efficiency": "/strategy" },
+    links: { "trading efficiency": "/trading-efficiency" },
     image: placeToGrowImage,
     imageAlt: "Two Klaveness colleagues discussing ideas at a whiteboard in the Manila office",
   },

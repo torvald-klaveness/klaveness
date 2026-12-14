@@ -38,23 +38,22 @@ const nextConfig: NextConfig = {
         destination: "/about/ownership-and-investments",
         permanent: true,
       })),
-      // The Strategy page moved from /trading-efficiency to match its menu label (December 2026).
-      ...["/sustainability/trading-efficiency", "/trading-efficiency"].map((source) => ({
+      // Trading Efficiency (menu label) lives at /trading-efficiency. It was briefly at
+      // /strategy (December 2026), so those addresses redirect too.
+      ...["/sustainability/trading-efficiency", "/strategy"].map((source) => ({
         source,
-        destination: "/strategy",
+        destination: "/trading-efficiency",
         permanent: true,
       })),
-      // The report landing page on the old site.
       {
-        source: "/trading-efficiency-report-download",
-        destination: "/strategy/trading-efficiency-report",
+        source: "/strategy/trading-efficiency",
+        destination: "/trading-efficiency/explained",
         permanent: true,
       },
-      {
-        source: "/trading-efficiency/explained",
-        destination: "/strategy/trading-efficiency",
-        permanent: true,
-      },
+      // The report landing page: old site address, and its brief /strategy address.
+      ...["/trading-efficiency-report-download", "/strategy/trading-efficiency-report"].map(
+        (source) => ({ source, destination: "/trading-efficiency/report", permanent: true }),
+      ),
       // Old individual bio pages open the bio panel on the leadership page.
       ...[
         "ernst-meyer",

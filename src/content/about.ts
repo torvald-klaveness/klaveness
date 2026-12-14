@@ -199,7 +199,7 @@ export const aboutPage = {
     ],
     link: {
       label: "Read more about our corporate direction.",
-      href: "/strategy",
+      href: "/trading-efficiency",
     },
     dimensionsTitle: "What it means to us",
     dimensions: [

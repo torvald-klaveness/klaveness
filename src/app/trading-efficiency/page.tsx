@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function StrategyPage() {
+export default function TradingEfficiencyPage() {
   const { hero, intro, whyItMatters, opportunity, whyNow, approach, explore } = page;
 
   return (
