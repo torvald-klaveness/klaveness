@@ -20,11 +20,11 @@ export const tradingEfficiencySection = {
   title: "Explore trading efficiency",
   body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our research, insights, and industry perspectives on the challenges and opportunities ahead.",
   pages: [
-    { label: "Trading efficiency", href: "/trading-efficiency" },
-    { label: "What is trading efficiency", href: "/trading-efficiency/explained" },
-    { label: "Customer stories", href: "/trading-efficiency/customer-stories" },
-    { label: "Thought leadership", href: "/trading-efficiency/thought-leadership" },
-    { label: "Download Report", href: "/trading-efficiency/report", download: true },
+    { label: "Our direction", href: "/trading-efficiency" },
+    { label: "Our definition", href: "/trading-efficiency/explained" },
+    { label: "Our customer stories", href: "/trading-efficiency/customer-stories" },
+    { label: "Our thought leadership", href: "/trading-efficiency/thought-leadership" },
+    { label: "Download the report", href: "/trading-efficiency/report", download: true },
   ],
 } as const;
 

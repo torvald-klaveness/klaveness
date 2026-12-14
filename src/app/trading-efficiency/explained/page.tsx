@@ -4,7 +4,6 @@ import heroImage from "@/assets/images/trading-efficiency/explained-hero.webp";
 import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { Ic } from "@/components/trading-efficiency/ExplainerIcon";
-import { ReportCta } from "@/components/trading-efficiency/ReportCta";
 import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import type { ExplainerIcon } from "@/content/trading-efficiency-explained-icons";
 
@@ -291,7 +290,6 @@ export default function TradingEfficiencyExplainedPage() {
           </div>
         </section>
 
-        <ReportCta />
         <TradingEfficiencyNav current="/trading-efficiency/explained" />
       </div>
     </>
