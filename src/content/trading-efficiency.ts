@@ -111,8 +111,6 @@ export const tradingEfficiencyPage = {
     ],
     // "Our way of working", from the internal Trading Efficiency pages.
     loop: {
-      title: "Try a little. Learn a lot.",
-      text: "We do not need every answer before we start. We use our expertise, test ideas thoughtfully and build on what we learn.",
       steps: [
         { label: "See", text: "Identify an inefficiency" },
         { label: "Try", text: "Test a better approach" },

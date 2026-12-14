@@ -7,10 +7,10 @@ import {
   Paragraphs,
   Photo,
   SectionIntro,
-  SubHeading,
   sectionY,
   split,
 } from "@/components/sustainability/blocks";
+import { DiscoveryLoop } from "@/components/trading-efficiency/DiscoveryLoop";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -169,27 +169,9 @@ export default function TradingEfficiencyPage() {
             />
           </div>
 
-          {/* Our way of working: four plain steps (See, Try, Learn, Build). */}
+          {/* Our way of working: See, Try, Learn, Build, as a loop. */}
           <div className="mt-[clamp(3.5rem,6vw,7rem)]">
-            <div className="reveal max-w-[46rem]">
-              <SubHeading>{approach.loop.title}</SubHeading>
-              <Paragraphs items={[approach.loop.text]} className="mt-2" />
-            </div>
-            <ol className="mt-[clamp(1.5rem,2.6vw,3rem)] grid gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-              {approach.loop.steps.map((step, i) => (
-                <li
-                  key={step.label}
-                  className={`reveal ${i ? `reveal-delay-${Math.min(i, 2)}` : ""} border-t-2 border-copy pt-[clamp(1rem,1.6vw,1.75rem)]`}
-                >
-                  <span className="text-eyebrow font-medium text-orange-ink uppercase">
-                    {String(i + 1).padStart(2, "0")} {step.label}
-                  </span>
-                  <p className="mt-[clamp(0.5rem,0.9vw,1rem)] text-body font-light text-pretty text-copy">
-                    {step.text}
-                  </p>
-                </li>
-              ))}
-            </ol>
+            <DiscoveryLoop steps={approach.loop.steps} />
           </div>
         </div>
       </section>
