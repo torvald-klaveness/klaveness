@@ -135,15 +135,15 @@ export default function StrategyWeek2027Page() {
           <Logo
             variant="stacked"
             title="Torvald Klaveness"
-            className="h-10 w-auto self-start text-white md:h-14"
+            className="h-auto w-[clamp(8.125rem,9vw,10.84rem)] self-start text-white"
           />
 
           <div className="flex flex-1 flex-col justify-center py-10">
             <p
-              className="motion-safe-only flex animate-rise items-center gap-4 text-label font-semibold text-orange uppercase"
+              className="motion-safe-only flex w-[clamp(9.5rem,16.85vw,18.72rem)] animate-rise items-center gap-4 text-label font-semibold whitespace-nowrap text-orange uppercase"
               style={{ animationDelay: "80ms" }}
             >
-              <span aria-hidden className="h-px w-[clamp(2.5rem,5vw,6rem)] bg-orange" />
+              <span aria-hidden className="h-px min-w-4 flex-1 bg-orange" />
               11–15 January 2027
             </p>
             <h1
@@ -151,7 +151,9 @@ export default function StrategyWeek2027Page() {
               className="motion-safe-only mt-[clamp(0.75rem,1.5vw,1.75rem)] animate-rise leading-[0.95] tracking-tight"
               style={{ animationDelay: "160ms" }}
             >
-              <span className="block text-[clamp(1.75rem,3.6vw,4rem)] font-light">Welcome to</span>
+              <span className="block w-fit text-[clamp(1.75rem,3.6vw,4rem)] font-light">
+                Welcome to
+              </span>
               <span className="mt-2 block text-[clamp(2.75rem,7.5vw,8.5rem)] font-bold">
                 Strategy Week <span className="text-orange">2027</span>
               </span>
