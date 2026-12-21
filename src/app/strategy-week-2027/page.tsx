@@ -94,11 +94,20 @@ export default function StrategyWeek2027Page() {
   const ernst = person("ernst-meyer");
   const nadia = person("nadia-naess");
   const fabian = person("fabian-flaaten");
+  // Fabian moderates; Henrik and Nadia are not on the panel.
+  const panelSlugs: (keyof typeof people)[] = [
+    "ernst-meyer",
+    "trine-hellum",
+    "engebret-dahm",
+    "ingrid-kylstad",
+    "michael-jorgensen",
+  ];
   const haley: Presenter = {
     name: "Haley Kerek",
     role: "Head of Corporate Communications",
     image: haleyImage,
   };
+  const panel = panelSlugs.map(person);
 
   return (
     <main id="main" className="flex-1">
@@ -269,61 +278,77 @@ export default function StrategyWeek2027Page() {
           </p>
 
           <div className="mt-[clamp(1rem,1.5vw,2rem)] grid gap-[clamp(1rem,1.5vw,2rem)] md:grid-cols-2">
-            <article className="grid overflow-hidden rounded-media bg-navy text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-              <div className="p-[clamp(1rem,1.4vw,1.75rem)]">
-                <p className="text-eyebrow font-semibold text-orange uppercase">Part 1</p>
-                <p className="heading-display mt-2 text-label font-bold whitespace-nowrap">
-                  09:00–09:20
-                </p>
-                <p className="text-body-sm text-white/75">CET</p>
-                <h3 className="heading-display mt-6 text-label font-bold">Klaveness Finans</h3>
-                <p className="mt-2 text-body-sm font-light">Fireside chat with Nadia and Ernst</p>
-              </div>
-              <div className="grid grid-cols-2 gap-3 p-[clamp(1rem,1.4vw,1.75rem)] sm:pl-0">
+            <article className="overflow-hidden rounded-media bg-navy p-[clamp(1rem,1.4vw,1.75rem)] text-white md:col-span-2">
+              <div className="grid gap-[clamp(1.25rem,2vw,2.5rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                 <div>
-                  <Portrait presenter={nadia} />
-                  <div className="mt-3">
-                    <Name presenter={nadia} light />
-                  </div>
+                  <p className="text-eyebrow font-semibold text-orange uppercase">Part 1</p>
+                  <p className="heading-display mt-2 text-label font-bold whitespace-nowrap">
+                    09:00–09:20
+                  </p>
+                  <p className="text-body-sm text-white/75">CET</p>
+                  <h3 className="heading-display mt-6 text-label font-bold">Klaveness Finans</h3>
+                  <p className="mt-2 text-body-sm font-light">Fireside chat with Nadia and Ernst</p>
                 </div>
-                <div>
-                  <Portrait presenter={ernst} />
-                  <div className="mt-3">
-                    <Name presenter={ernst} light />
-                  </div>
+                <div className="grid max-w-md grid-cols-2 gap-3">
+                  {[nadia, ernst].map((m) => (
+                    <div key={m.name}>
+                      <Portrait presenter={m} />
+                      <div className="mt-3">
+                        <Name presenter={m} light />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </article>
 
-            <article className="grid overflow-hidden rounded-media bg-navy text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-              <div className="p-[clamp(1rem,1.4vw,1.75rem)]">
-                <p className="text-eyebrow font-semibold text-orange uppercase">Part 2</p>
-                <p className="heading-display mt-2 text-label font-bold whitespace-nowrap">
-                  09:20–09:50
-                </p>
-                <p className="text-body-sm text-white/75">CET</p>
-                <h3 className="heading-display mt-6 text-label font-bold">We are Klaveness</h3>
-                <p className="mt-2 text-body-sm font-light">
-                  An Executive Committee panel discussion.
-                </p>
-              </div>
-              <div className="p-[clamp(1rem,1.4vw,1.75rem)] sm:pl-0">
-                <p className="mb-3 text-eyebrow font-semibold text-orange uppercase">
-                  Moderated by
-                </p>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Portrait presenter={fabian} />
-                    <div className="mt-3">
-                      <Name presenter={fabian} light />
-                    </div>
+            <article className="overflow-hidden rounded-media bg-navy p-[clamp(1rem,1.4vw,1.75rem)] text-white md:col-span-2">
+              <div className="grid gap-[clamp(1.5rem,3vw,4rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <div>
+                  <p className="text-eyebrow font-semibold text-orange uppercase">Part 2</p>
+                  <p className="heading-display mt-2 text-label font-bold whitespace-nowrap">
+                    09:20–09:50
+                  </p>
+                  <p className="text-body-sm text-white/75">CET</p>
+                  <h3 className="heading-display mt-6 text-label font-bold">We are Klaveness</h3>
+                  <p className="mt-2 text-body-sm font-light">A panel discussion</p>
+
+                  <div className="mt-[clamp(1.5rem,2.5vw,3rem)] grid max-w-[22rem] grid-cols-2 gap-3">
+                    {[
+                      { label: "Moderator", presenter: fabian },
+                      { label: "Q&A moderator", presenter: haley },
+                    ].map(({ label, presenter }) => (
+                      <div key={label}>
+                        <p className="mb-3 text-eyebrow font-semibold text-orange uppercase">
+                          {label}
+                        </p>
+                        <Portrait presenter={presenter} />
+                        <span className="mt-2 block text-body-sm font-semibold">
+                          {presenter.name}
+                        </span>
+                        <span className="block text-[0.8125rem] leading-snug text-white/75">
+                          {presenter.role}
+                        </span>
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <Portrait presenter={haley} />
-                    <div className="mt-3">
-                      <Name presenter={haley} light />
-                    </div>
-                  </div>
+                </div>
+
+                <div className="lg:border-l lg:border-white/20 lg:pl-[clamp(1.5rem,3vw,4rem)]">
+                  <p className="mb-3 text-eyebrow font-semibold text-orange uppercase">
+                    The panel
+                  </p>
+                  <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+                    {panel.map((m) => (
+                      <li key={m.name} className="max-w-[11rem]">
+                        <Portrait presenter={m} />
+                        <span className="mt-2 block text-body-sm font-semibold">{m.name}</span>
+                        <span className="block text-[0.8125rem] leading-snug text-white/75">
+                          {m.role}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </article>
