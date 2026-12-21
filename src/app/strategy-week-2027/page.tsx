@@ -262,7 +262,7 @@ export default function StrategyWeek2027Page() {
                   <span className="relative size-8 shrink-0 overflow-hidden rounded-full">
                     <Image src={haleyImage} alt="" fill sizes="32px" className="object-cover" />
                   </span>
-                  Q&amp;A in the studio with Haley
+                  Q&amp;A in KlavAir with Haley
                 </p>
                 <div className="mt-auto pt-5">
                   <Name presenter={day.presenter} />
@@ -335,9 +335,7 @@ export default function StrategyWeek2027Page() {
                 </div>
 
                 <div className="lg:border-l lg:border-white/20 lg:pl-[clamp(1.5rem,3vw,4rem)]">
-                  <p className="mb-3 text-eyebrow font-semibold text-orange uppercase">
-                    The panel
-                  </p>
+                  <p className="mb-3 text-eyebrow font-semibold text-orange uppercase">The panel</p>
                   <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
                     {panel.map((m) => (
                       <li key={m.name} className="max-w-[11rem]">
