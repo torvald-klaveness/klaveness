@@ -52,6 +52,12 @@ export const teamSections: TeamSection[] = [
                 email: null,
               },
               {
+                name: "Nadia Næss",
+                office: "Oslo",
+                role: "Chief Investment Officer",
+                email: null,
+              },
+              {
                 name: "Michael Jørgensen",
                 office: "Singapore",
                 role: "Executive Vice President, Head of Dry Bulk",
