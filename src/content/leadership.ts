@@ -96,7 +96,7 @@ export const people = {
     image: michaelJorgensen,
     bio: [
       "With over two decades of shipping experience, Michael Jørgensen serves as EVP and Head of Dry Bulk at Torvald Klaveness. Klaveness Dry Bulk is a leading dry bulk operator known for integrating innovation, sustainability, and digital solutions into its operations. In addition to mainstream operations, Klaveness Dry Bulk and Marubeni Corporation run the Panamax pool Baumarine by MaruKlav, where Jørgensen holds the position of Managing Director.",
-      "Driven by a passion for challenging the status quo and seeking new ways to deliver value, Jørgensen is dedicated to enhancing the sustainability and digitalization of bulk shipping and together with his team, launched the freight decision-making platform Market Manager by Klaveness in 2023.",
+      "Driven by the passion for challenging status quo, seeking new ways to deliver and share value across industry stakeholders, Jørgensen is dedicated to business model innovation and partnerships, moving from thinking shipping as singular voyages to an arena of collaboration and systemic drive for trading efficiency.",
     ],
   },
   "henrik-semb-ronningen": {

@@ -108,9 +108,14 @@ export const tradingEfficiencyPage = {
         value: 7,
         prefix: "USD ",
         suffix: "bn",
-        label: "Addressable value potential, approximately",
+        label: "Quantified addressable value potential, approximately",
       },
       { display: "5–10%", label: "Of total freight spend" },
+      {
+        display: "USD 20bn",
+        label:
+          "We believe there is upwards of this in further value that has not yet been quantified",
+      },
     ],
     // Client: "See report here (link)".
     report: {
