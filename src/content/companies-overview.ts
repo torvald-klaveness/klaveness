@@ -18,11 +18,9 @@ export const companiesOverviewPage = {
   },
   intro: {
     eyebrow: "Our companies",
-    statement:
-      "Torvald Klaveness develops and invests in businesses that bring new ideas to how cargo is traded and transported by sea.",
     paragraphs: [
-      "Placeholder text: our companies operate in different parts of the maritime value chain, from vessels and freight solutions to digital services and investments. Each business has its own management and identity, supported by the Group through active ownership.",
-      "Placeholder text: explore the companies below to learn more about what they do and how they contribute to our shared vision.",
+      "Our companies operate in different parts of the maritime value chain, from vessels and freight solutions to digital services and investments. Each business is supported by the Group through active ownership.",
+      "Explore the companies below to learn more about what they do and how they contribute to our shared vision.",
     ],
   },
 } as const;

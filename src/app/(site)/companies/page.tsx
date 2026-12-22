@@ -40,13 +40,14 @@ export default function CompaniesPage() {
           <Eyebrow as="h2" id="companies-title" className="reveal">
             {intro.eyebrow}
           </Eyebrow>
-          <div className="mt-[clamp(1.5rem,2.6vw,3rem)] grid gap-[clamp(1.25rem,2.4vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] md:gap-[5.3%]">
-            <p className="reveal font-serif text-quote font-light text-pretty text-copy">
-              {intro.statement}
+          <div className="reveal reveal-delay-1 mt-[clamp(1.5rem,2.6vw,3rem)] max-w-[48rem]">
+            {/* First paragraph in the serif used for headings and statements. */}
+            <p className="font-serif text-quote font-light text-pretty text-copy">
+              {intro.paragraphs[0]}
             </p>
             <Paragraphs
-              items={intro.paragraphs}
-              className="reveal reveal-delay-1 space-y-[1.15em]"
+              items={intro.paragraphs.slice(1)}
+              className="mt-[1.15em] space-y-[1.15em]"
             />
           </div>
 
