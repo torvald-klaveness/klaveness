@@ -56,7 +56,7 @@ function AreaIcon({ index }: { index: number }) {
 }
 
 export default function KlavenessFinansPage() {
-  const { hero, intro, strategy, investments, team } = page;
+  const { hero, intro, investments, team } = page;
 
   return (
     <>
@@ -79,25 +79,12 @@ export default function KlavenessFinansPage() {
             <h2 className="font-serif text-quote font-light text-pretty text-copy">
               {intro.statement}
             </h2>
-            <Paragraphs items={[intro.body]} className="mt-[clamp(1.25rem,2vw,2.25rem)]" />
+            <Paragraphs
+              items={intro.paragraphs}
+              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
+            />
           </div>
           <Photo image={intro.image} alt={intro.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" />
-        </div>
-      </section>
-
-      {/* Our investment approach */}
-      <section aria-labelledby="strategy-title" className={sectionY}>
-        <div className="container-site grid gap-[clamp(1.5rem,3vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-[5.3%]">
-          <h2
-            id="strategy-title"
-            className="reveal heading-display text-section text-balance text-copy"
-          >
-            {strategy.title}
-          </h2>
-          <Paragraphs
-            items={strategy.paragraphs}
-            className="reveal reveal-delay-1 space-y-[1.15em]"
-          />
         </div>
       </section>
 

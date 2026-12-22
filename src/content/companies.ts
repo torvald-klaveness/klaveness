@@ -48,7 +48,8 @@ export const dryBulkPage = {
     closing:
       "As a leading operator in the global dry bulk industry and manager of the world’s largest Panamax pool, we aim to align cargo and vessel economics through disciplined execution and differentiated structures.",
     image: teamImage,
-    imageAlt: "A Klaveness Dry Bulk colleague working at his screens, with the Klaveness Dry Bulk logo",
+    imageAlt:
+      "A Klaveness Dry Bulk colleague working at his screens, with the Klaveness Dry Bulk logo",
   },
   services: {
     eyebrow: "Our services",
@@ -186,7 +187,7 @@ export const financePage = {
   meta: {
     title: "Klaveness Finans",
     description:
-      "Klaveness Finans manages a diversified portfolio of financial investments, combining financial expertise with deep knowledge of shipping and related markets.",
+      "Klaveness Finans manages a diversified investment portfolio, combining broad fund investments with selected opportunities in sectors where we have particular expertise.",
   },
   hero: {
     eyebrow: "Klaveness Finans",
@@ -198,17 +199,13 @@ export const financePage = {
   },
   intro: {
     statement:
-      "Klaveness Finans manages a diversified portfolio of financial investments, combining financial expertise with deep knowledge of shipping and related markets.",
-    body: "Our approach is built on disciplined capital management, with a focus on preserving capital, generating attractive returns and maintaining the flexibility to pursue new opportunities.",
+      "Klaveness Finans manages a diversified investment portfolio, combining broad fund investments with selected opportunities in sectors where we have particular expertise.",
+    paragraphs: [
+      "With deep knowledge of shipping and related markets, we use our industry insight and established relationships to identify attractive investment opportunities.",
+      "Our approach emphasizes capital preservation, diversification and maintaining sufficient liquidity to respond when market opportunities arise.",
+    ],
     image: financeTeamImage,
     imageAlt: "Two Klaveness colleagues working together in front of a screen",
-  },
-  strategy: {
-    title: "Our investment approach",
-    paragraphs: [
-      "We combine a broad financial portfolio with selected direct investments in sectors where we have particular expertise.",
-      "Diversification and careful risk management provide a strong foundation, while maintaining liquidity allows us to respond to changing market conditions and act when attractive investment opportunities arise.",
-    ],
   },
   investments: {
     title: "Our investments",
