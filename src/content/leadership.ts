@@ -209,6 +209,7 @@ export const leadershipPage = {
         "ernst-meyer",
         "trine-hellum",
         "fabian-flaaten",
+        "nadia-naess",
         "engebret-dahm",
         "ingrid-kylstad",
         "michael-jorgensen",
