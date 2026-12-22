@@ -35,8 +35,7 @@ export function Hero() {
 
       {/*
        * Same 12-column grid as the intro below, so the title lines up with its text.
-       * Full screen height with a supporting line on the right, so the title isn't
-       * left on its own (designer review, December 2026).
+       * The title stands on its own; the supporting line sits level with the scroll cue.
        */}
       <div className="container-site grid gap-y-8 pb-[clamp(6rem,14svh,8rem)] md:grid-cols-12 md:items-end md:gap-8 md:pb-[clamp(6rem,16svh,11rem)]">
         <h1
@@ -49,33 +48,55 @@ export function Hero() {
             </span>
           ))}
         </h1>
+        {/* Phones: the supporting line sits under the title. */}
         <p
-          className="motion-safe-only max-w-[26rem] animate-rise text-body font-medium text-pretty text-white md:col-span-4 md:col-start-9 md:pb-[0.35em]"
+          className="motion-safe-only max-w-[26rem] animate-rise text-[clamp(1.125rem,4.6vw,1.375rem)] leading-[1.45] font-medium text-pretty text-white md:hidden"
           style={{ animationDelay: "200ms" }}
         >
           {hero.lead}
         </p>
       </div>
 
-      {/* Scroll cue, as on the other pages' heroes. */}
-      <a
-        href="#who-we-are"
-        aria-label="Scroll to content"
-        className="group absolute bottom-[clamp(1.5rem,4vw,3.75rem)] left-1/2 -translate-x-1/2 p-3 text-orange"
-      >
-        <svg
-          viewBox="0 0 16 28"
-          className="motion-safe-only h-7 w-4 animate-[cue_2.4s_var(--ease-in-out-soft)_infinite] transition-transform group-hover:translate-y-1"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          <path d="M8 1v25M1.5 19.5 8 26l6.5-6.5" />
-        </svg>
-      </a>
+      {/* From tablet up: the scroll cue and the supporting line sit together, bottom right. */}
+      <div className="absolute inset-x-0 bottom-[clamp(6rem,16svh,11rem)] hidden md:block">
+        <div className="container-site grid grid-cols-12 gap-8">
+          <div className="col-span-6 col-start-7 flex items-end gap-[clamp(1rem,1.8vw,2rem)]">
+            <ScrollCue className="shrink-0" />
+            <p
+              className="motion-safe-only max-w-[36rem] animate-rise text-[clamp(1.25rem,1.75vw,2.125rem)] leading-[1.35] font-medium text-pretty text-white"
+              style={{ animationDelay: "200ms" }}
+            >
+              {hero.lead}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Phones: the scroll cue stays centred at the bottom, as on the other pages' heroes. */}
+      <ScrollCue className="absolute bottom-[clamp(1.5rem,4vw,3.75rem)] left-1/2 -translate-x-1/2 md:hidden" />
     </section>
+  );
+}
+
+function ScrollCue({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href="#who-we-are"
+      aria-label="Scroll to content"
+      className={`group p-3 text-orange ${className}`}
+    >
+      <svg
+        viewBox="0 0 16 28"
+        className="motion-safe-only h-7 w-4 animate-[cue_2.4s_var(--ease-in-out-soft)_infinite] transition-transform group-hover:translate-y-1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M8 1v25M1.5 19.5 8 26l6.5-6.5" />
+      </svg>
+    </a>
   );
 }
