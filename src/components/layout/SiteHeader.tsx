@@ -68,6 +68,26 @@ export function SiteHeader() {
 
   const solid = scrolled && !menuOpen;
 
+  // Tell sticky page elements (the section sub-menus) where the header ends, so
+  // they sit just below it when it is showing and move to the top when it tucks away.
+  const headerShown = solid && !hidden;
+  useEffect(() => {
+    document.documentElement.style.setProperty("--header-offset", headerShown ? "4.5rem" : "0px");
+  }, [headerShown]);
+
+  // Let the section sub-menu know when the header is tucked away, so it can offer a way back.
+  const headerTucked = hidden && !menuOpen;
+  useEffect(() => {
+    document.documentElement.dataset.headerHidden = String(headerTucked);
+  }, [headerTucked]);
+
+  // The sub-menu's "Menu" button asks for the header back.
+  useEffect(() => {
+    const show = () => setHidden(false);
+    window.addEventListener("show-site-header", show);
+    return () => window.removeEventListener("show-site-header", show);
+  }, []);
+
   return (
     <>
       <header

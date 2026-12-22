@@ -53,7 +53,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-28 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -68,7 +68,11 @@ export default function TradingEfficiencyPage() {
       </section>
 
       {/* Why it matters */}
-      <section id="why-it-matters" aria-labelledby="why-it-matters-title" className={sectionY}>
+      <section
+        id="why-it-matters"
+        aria-labelledby="why-it-matters-title"
+        className={`scroll-mt-28 ${sectionY}`}
+      >
         <div className="container-site">
           {/* Label and title on the left, text on the right (as "Why we exist" on About us). */}
           <div className="grid gap-[clamp(1.25rem,2.4vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-[5.3%]">
@@ -87,7 +91,11 @@ export default function TradingEfficiencyPage() {
       </section>
 
       {/* The opportunity — text with the two headline figures */}
-      <section id="the-opportunity" aria-labelledby="opportunity-title" className={sectionY}>
+      <section
+        id="the-opportunity"
+        aria-labelledby="opportunity-title"
+        className={`scroll-mt-28 ${sectionY}`}
+      >
         <div className={`container-site items-start ${split.textImage}`}>
           <div className="reveal">
             <SectionIntro
@@ -139,7 +147,7 @@ export default function TradingEfficiencyPage() {
       </section>
 
       {/* Why now */}
-      <section id="why-now" aria-labelledby="why-now-title" className={sectionY}>
+      <section id="why-now" aria-labelledby="why-now-title" className={`scroll-mt-28 ${sectionY}`}>
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo
             image={whyNow.image}
@@ -157,7 +165,11 @@ export default function TradingEfficiencyPage() {
       </section>
 
       {/* Our approach */}
-      <section id="our-approach" aria-labelledby="approach-title" className={sectionY}>
+      <section
+        id="our-approach"
+        aria-labelledby="approach-title"
+        className={`scroll-mt-28 ${sectionY}`}
+      >
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>
             <div className="reveal">
