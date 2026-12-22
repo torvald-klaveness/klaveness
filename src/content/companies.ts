@@ -219,7 +219,7 @@ export const financePage = {
     imageAlt: "Members of the Klaveness investment team at work in the office",
     areas: [
       {
-        title: "Financial portfolio",
+        title: "Financial investments",
         paragraphs: [
           "Our core portfolio consists of equity and fixed-income funds, including actively managed funds and index funds. By investing across different markets, sectors, geographies and currencies, we aim to spread risk and generate returns over time.",
         ],
