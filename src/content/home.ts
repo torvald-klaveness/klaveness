@@ -80,7 +80,7 @@ export const home = {
       {
         name: "Klaveness Finans",
         tag: "Investment company",
-        body: "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
+        body: "Klaveness Finans manages a diversified investment portfolio, combining financial expertise with deep knowledge of shipping and related markets to create long-term value.",
         href: "/about/klaveness-finans",
         external: false,
         image: placeholderImage,
@@ -89,8 +89,8 @@ export const home = {
       {
         name: "Barklav",
         tag: "Joint Venture",
-        // Dummy text and image until the real material is ready.
-        body: "Placeholder text for Barklav. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        // Placeholder image until the real material is ready.
+        body: "Barklav is a joint venture between Torvald Klaveness and Wilhelmsen Ship Management, providing crew management and recruitment services to the shipping and offshore industries.",
         href: "https://barklav.ro/",
         external: true,
         image: placeholderImage,
