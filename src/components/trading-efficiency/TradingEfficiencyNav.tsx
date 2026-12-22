@@ -14,7 +14,7 @@ export function TradingEfficiencyNav({ current }: { current: string }) {
     <nav
       id="resources"
       aria-labelledby="te-nav-title"
-      className="scroll-mt-28 pt-[clamp(2.75rem,4.5vw,5.5rem)] pb-[clamp(3.5rem,6vw,7rem)]"
+      className="scroll-mt-40 pt-[clamp(2.75rem,4.5vw,5.5rem)] pb-[clamp(3.5rem,6vw,7rem)]"
     >
       <div className="container-site">
         <div className="reveal rounded-media bg-navy px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2.5rem,5vw,6rem)] text-white">

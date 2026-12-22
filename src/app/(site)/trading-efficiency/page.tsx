@@ -53,7 +53,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-28 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -71,7 +71,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="why-it-matters"
         aria-labelledby="why-it-matters-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className="container-site">
           {/* Label and title on the left, text on the right (as "Why we exist" on About us). */}
@@ -94,7 +94,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="the-opportunity"
         aria-labelledby="opportunity-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className={`container-site items-start ${split.textImage}`}>
           <div className="reveal">
@@ -147,7 +147,7 @@ export default function TradingEfficiencyPage() {
       </section>
 
       {/* Why now */}
-      <section id="why-now" aria-labelledby="why-now-title" className={`scroll-mt-28 ${sectionY}`}>
+      <section id="why-now" aria-labelledby="why-now-title" className={`scroll-mt-40 ${sectionY}`}>
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo
             image={whyNow.image}
@@ -168,7 +168,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="our-approach"
         aria-labelledby="approach-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>

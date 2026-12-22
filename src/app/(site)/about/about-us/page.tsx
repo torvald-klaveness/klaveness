@@ -55,7 +55,7 @@ export default function AboutUsPage() {
       <section
         id="who-we-are"
         aria-labelledby="who-we-are-title"
-        className={`scroll-mt-28 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -78,7 +78,7 @@ export default function AboutUsPage() {
       <section
         id="vision-and-values"
         aria-labelledby="vision-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className="container-site">
           <div>
@@ -152,7 +152,7 @@ export default function AboutUsPage() {
       <section
         id="how-we-work"
         aria-labelledby="values-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className="container-site">
           <ValuesExplorer eyebrow={values.eyebrow} title={values.title} items={values.items} />
@@ -163,7 +163,7 @@ export default function AboutUsPage() {
       <section
         id="our-companies"
         aria-labelledby="companies-title"
-        className={`scroll-mt-28 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY}`}
       >
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo
@@ -189,7 +189,7 @@ export default function AboutUsPage() {
       <section
         id="history"
         aria-labelledby="history-title"
-        className={`scroll-mt-28 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
+        className={`scroll-mt-40 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <Eyebrow as="h2" id="history-title" className="reveal">
@@ -220,7 +220,7 @@ export default function AboutUsPage() {
       <section
         id="transparency"
         aria-labelledby="transparency-title"
-        className="scroll-mt-28 pb-[clamp(5rem,8vw,9rem)]"
+        className="scroll-mt-40 pb-[clamp(5rem,8vw,9rem)]"
       >
         <div className="container-site">
           <div className="reveal">

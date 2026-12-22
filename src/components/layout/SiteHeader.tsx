@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/brand/Logo";
 import { ArrowRight } from "@/components/icons";
@@ -20,24 +20,17 @@ const inSection = (pathname: string, item: NavItem) =>
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // Desktop dropdown closed by a click on one of its links, until the pointer leaves.
   const [dismissed, setDismissed] = useState<string | null>(null);
-  const lastY = useRef(0);
 
-  // Solid background once the page scrolls; tuck the bar away while scrolling
-  // down through content and bring it back on any upward scroll.
+  // Solid background once the page scrolls. The bar stays in place whichever way you scroll.
   useEffect(() => {
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 24);
-        if (y <= 480 || y < lastY.current - 4) setHidden(false);
-        else if (y > lastY.current + 4) setHidden(true);
-        lastY.current = y;
+        setScrolled(window.scrollY > 24);
       });
     };
     onScroll();
@@ -70,30 +63,15 @@ export function SiteHeader() {
 
   // Tell sticky page elements (the section sub-menus) where the header ends, so
   // they sit just below it when it is showing and move to the top when it tucks away.
-  const headerShown = solid && !hidden;
+  const headerShown = solid;
   useEffect(() => {
     document.documentElement.style.setProperty("--header-offset", headerShown ? "4.5rem" : "0px");
   }, [headerShown]);
 
-  // Let the section sub-menu know when the header is tucked away, so it can offer a way back.
-  const headerTucked = hidden && !menuOpen;
-  useEffect(() => {
-    document.documentElement.dataset.headerHidden = String(headerTucked);
-  }, [headerTucked]);
-
-  // The sub-menu's "Menu" button asks for the header back.
-  useEffect(() => {
-    const show = () => setHidden(false);
-    window.addEventListener("show-site-header", show);
-    return () => window.removeEventListener("show-site-header", show);
-  }, []);
-
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,box-shadow,color] duration-500 ease-out-expo ${
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
-        } ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ease-out-expo ${
           solid
             ? "bg-white/90 text-ink shadow-[0_1px_0_rgb(0_20_70/0.08)] backdrop-blur-xl backdrop-saturate-150"
             : "bg-transparent text-white"
