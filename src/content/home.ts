@@ -111,7 +111,7 @@ export const home = {
 
   presence: {
     eyebrow: "Global presence",
-    title: "Five offices. One maritime group.",
+    title: "Five offices. One shipping group.",
   },
 
   news: {
