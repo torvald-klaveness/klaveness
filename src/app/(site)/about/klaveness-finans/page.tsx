@@ -20,6 +20,41 @@ export const metadata: Metadata = {
   },
 };
 
+/** Line icons for the three investment areas: portfolio, target, building. */
+function AreaIcon({ index }: { index: number }) {
+  const common = {
+    width: 26,
+    height: 26,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.6,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+  };
+  if (index === 0)
+    return (
+      <svg {...common}>
+        <path d="M12 3v9h9" />
+        <path d="M20.5 15A9 9 0 1 1 9 3.5" />
+      </svg>
+    );
+  if (index === 1)
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M12 12 20 4M17 4h3v3" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M4 21V8l8-5 8 5v13" />
+      <path d="M9 21v-6h6v6M9 10h.01M15 10h.01" />
+    </svg>
+  );
+}
+
 export default function KlavenessFinansPage() {
   const { hero, intro, strategy, investments, team } = page;
 
@@ -66,40 +101,59 @@ export default function KlavenessFinansPage() {
         </div>
       </section>
 
-      {/* Our investments */}
-      <section aria-labelledby="investments-title" className={sectionY}>
-        <div className={`container-site items-center ${split.imageText}`}>
-          <Photo
-            image={investments.image}
-            alt={investments.imageAlt}
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
-          <div className="reveal">
-            <h2 id="investments-title" className="heading-display text-section text-copy">
-              {investments.title}
-            </h2>
-            <Paragraphs
-              items={investments.paragraphs}
-              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section aria-label="Investment areas" className={sectionY}>
+      {/* Our investments: navy band, intro + photo, then three numbered cards */}
+      <section
+        aria-labelledby="investments-title"
+        className="my-[clamp(2rem,4vw,5rem)] bg-navy py-[clamp(3.5rem,6vw,7.5rem)] text-white"
+      >
         <div className="container-site">
-          <ul className="grid gap-[clamp(2rem,3.5vw,4rem)] md:grid-cols-3">
+          <div className={`items-center ${split.imageText}`}>
+            <Photo
+              image={investments.image}
+              alt={investments.imageAlt}
+              sizes="(min-width: 768px) 50vw, 100vw"
+            />
+            <div className="reveal">
+              <h2
+                id="investments-title"
+                className="heading-display text-section text-balance text-white"
+              >
+                {investments.title}
+              </h2>
+              <Paragraphs
+                items={investments.paragraphs}
+                className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em] !text-white/85"
+              />
+            </div>
+          </div>
+
+          <ul className="mt-[clamp(2.5rem,5vw,6rem)] grid gap-[clamp(1rem,1.8vw,2rem)] md:grid-cols-3">
             {investments.areas.map((area, index) => (
               <li
                 key={area.title}
-                className={`reveal ${index === 1 ? "reveal-delay-1" : index === 2 ? "reveal-delay-2" : ""} border-t border-grey-50 pt-[clamp(1.25rem,2vw,2.25rem)]`}
+                className={`reveal ${index === 1 ? "reveal-delay-1" : index === 2 ? "reveal-delay-2" : ""} group relative flex flex-col overflow-hidden rounded-media border border-white/10 bg-white/[0.05] p-[clamp(1.5rem,2.4vw,2.75rem)] transition duration-300 hover:-translate-y-1 hover:border-orange/60 hover:bg-white/[0.09]`}
               >
-                <h3 className="heading-display text-[clamp(1.375rem,1.9vw,2.125rem)] text-copy">
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.25] bg-orange transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <div className="flex items-start justify-between">
+                  <span className="grid size-[clamp(3rem,4vw,4.5rem)] place-items-center rounded-full bg-orange/15 text-orange">
+                    <AreaIcon index={index} />
+                  </span>
+                  <span
+                    aria-hidden
+                    className="font-serif text-[clamp(2.5rem,4vw,4.5rem)] leading-none font-light text-white/20"
+                  >
+                    0{index + 1}
+                  </span>
+                </div>
+                <h3 className="heading-display mt-[clamp(1.25rem,2vw,2.25rem)] text-[clamp(1.375rem,1.9vw,2.125rem)] text-white xl:min-h-[2.4em]">
                   {area.title}
                 </h3>
                 <Paragraphs
                   items={area.paragraphs}
-                  className="mt-[clamp(0.75rem,1.2vw,1.25rem)] space-y-[1.15em]"
+                  className="mt-[clamp(0.75rem,1.2vw,1.25rem)] space-y-[1.15em] !text-body-sm !text-white/80"
                 />
               </li>
             ))}
