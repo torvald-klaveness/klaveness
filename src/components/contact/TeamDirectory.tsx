@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 
-import { ArrowUpRight } from "@/components/icons";
+import { BioPanel, useBioPanels } from "@/components/about/BioPanel";
+import type { PersonSlug } from "@/content/leadership";
 import type { TeamGroup, TeamPerson, TeamSection } from "@/content/team";
-
-/* Bios open in a new tab, so visitors keep their place in the directory. */
-const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const normalize = (value: string) =>
   value
@@ -17,10 +15,8 @@ const normalize = (value: string) =>
 
 type Props = {
   sections: TeamSection[];
-  /** Section id → page with bios (e.g. the Executive Committee). */
-  bioLinks: Record<string, string>;
-  /** Person name → their bio, so leaders' names link to it wherever they appear. */
-  bios: Record<string, string>;
+  /** Person name → their bio, so leaders' names open it in a panel wherever they appear. */
+  bios: Record<string, PersonSlug>;
   officesHref: string;
 };
 
@@ -28,7 +24,8 @@ type Props = {
  * Searchable team directory. Everything is rendered on the server (so it can be
  * indexed); typing or picking an office filters it in place.
  */
-export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) {
+export function TeamDirectory({ sections, bios, officesHref }: Props) {
+  const { register, open, onClose } = useBioPanels();
   const [query, setQuery] = useState("");
   const [office, setOffice] = useState<string | null>(null);
   const deferredQuery = useDeferredValue(query);
@@ -169,7 +166,6 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
         {filtered.map((section) => {
           // Leadership lists have no departments: show them as one grid of people.
           const flat = section.departments.every((dep) => !dep.title);
-          const bioPage = bioLinks[section.id];
           return (
             <section
               key={section.id}
@@ -181,17 +177,6 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
                 <h2 id={`${section.id}-title`} className="heading-display text-section text-copy">
                   {section.title}
                 </h2>
-                {bioPage ? (
-                  <Link
-                    href={bioPage}
-                    {...newTab}
-                    className="inline-flex items-center gap-1 text-body-sm font-semibold text-copy underline decoration-grey-50 underline-offset-4 hover:decoration-orange"
-                  >
-                    View bios
-                    <ArrowUpRight aria-hidden className="size-3.5 text-orange" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </Link>
-                ) : null}
               </div>
 
               {flat ? (
@@ -201,7 +186,12 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
                   {section.departments
                     .flatMap((d) => d.groups.flatMap((g) => g.people))
                     .map((person) => (
-                      <PersonRow key={person.name} person={person} bio={bios[person.name]} />
+                      <PersonRow
+                        key={person.name}
+                        person={person}
+                        bio={bios[person.name]}
+                        onOpen={open}
+                      />
                     ))}
                 </ul>
               ) : (
@@ -222,7 +212,12 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
                         </header>
                         <div className="space-y-[clamp(1.75rem,2.6vw,2.75rem)]">
                           {dep.groups.map((group, index) => (
-                            <Group key={(group.title ?? "") + index} group={group} bios={bios} />
+                            <Group
+                              key={(group.title ?? "") + index}
+                              group={group}
+                              bios={bios}
+                              onOpen={open}
+                            />
                           ))}
                         </div>
                       </article>
@@ -234,6 +229,10 @@ export function TeamDirectory({ sections, bioLinks, bios, officesHref }: Props) 
           );
         })}
       </div>
+
+      {[...new Set(Object.values(bios))].map((slug) => (
+        <BioPanel key={slug} slug={slug} register={register} onClose={onClose} />
+      ))}
     </div>
   );
 }
@@ -258,7 +257,15 @@ function Emails({ emails, className = "" }: { emails: string[]; className?: stri
 }
 
 /** A team inside a department: optional sub-heading and email, then its people. */
-function Group({ group, bios }: { group: TeamGroup; bios: Record<string, string> }) {
+function Group({
+  group,
+  bios,
+  onOpen,
+}: {
+  group: TeamGroup;
+  bios: Record<string, PersonSlug>;
+  onOpen: (slug: PersonSlug) => void;
+}) {
   return (
     <div>
       {group.title ? (
@@ -272,7 +279,12 @@ function Group({ group, bios }: { group: TeamGroup; bios: Record<string, string>
       {group.people.length ? (
         <ul className={`sm:grid-cols-2 ${peopleGrid}`}>
           {group.people.map((person) => (
-            <PersonRow key={person.name + person.role} person={person} bio={bios[person.name]} />
+            <PersonRow
+              key={person.name + person.role}
+              person={person}
+              bio={bios[person.name]}
+              onOpen={onOpen}
+            />
           ))}
         </ul>
       ) : null}
@@ -280,20 +292,39 @@ function Group({ group, bios }: { group: TeamGroup; bios: Record<string, string>
   );
 }
 
-function PersonRow({ person, bio }: { person: TeamPerson; bio?: string }) {
+function PersonRow({
+  person,
+  bio,
+  onOpen,
+}: {
+  person: TeamPerson;
+  bio?: PersonSlug;
+  onOpen: (slug: PersonSlug) => void;
+}) {
   return (
     <li>
       <div className="flex items-baseline justify-between gap-3">
         {bio ? (
-          <Link
-            href={bio}
-            {...newTab}
-            className="inline-flex items-center gap-1 text-body-sm font-semibold text-copy underline decoration-orange/50 underline-offset-4 hover:decoration-orange"
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => onOpen(bio)}
+            className="inline-flex items-center gap-1.5 text-left text-body-sm font-semibold text-copy underline decoration-orange/50 underline-offset-4 hover:decoration-orange"
           >
             {person.name}
-            <ArrowUpRight aria-hidden className="size-3.5 shrink-0 text-orange" />
-            <span className="sr-only"> (bio, opens in a new tab)</span>
-          </Link>
+            <svg
+              aria-hidden
+              viewBox="0 0 16 16"
+              className="size-3 shrink-0 text-orange"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+            >
+              <path d="M8 2v12M2 8h12" />
+            </svg>
+            <span className="sr-only"> (read bio)</span>
+          </button>
         ) : (
           <span className="text-body-sm font-semibold text-copy">{person.name}</span>
         )}

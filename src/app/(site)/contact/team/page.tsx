@@ -4,7 +4,7 @@ import { TeamDirectory } from "@/components/contact/TeamDirectory";
 import { PageHero } from "@/components/layout/PageHero";
 import { sectionY } from "@/components/sustainability/blocks";
 import { contactPages, teamPage as page } from "@/content/contact";
-import { bioHref, bioPages, people, type PersonSlug } from "@/content/leadership";
+import { people, type PersonSlug } from "@/content/leadership";
 import { teamSections } from "@/content/team";
 import { sharedOpenGraph } from "@/lib/metadata";
 
@@ -20,12 +20,12 @@ export const metadata: Metadata = {
   },
 };
 
-/** Executive Committee names link to their bio panel. */
+/** Executive Committee names open their bio in a panel on this page. */
 const bios = Object.fromEntries(
   (Object.keys(people) as PersonSlug[])
     .filter((slug) => people[slug].group === "leadership")
-    .map((slug) => [people[slug].name, bioHref(slug)]),
-);
+    .map((slug) => [people[slug].name, slug]),
+) as Record<string, PersonSlug>;
 
 export default function TeamPage() {
   const { hero } = page;
@@ -48,7 +48,6 @@ export default function TeamPage() {
         <div className="container-site">
           <TeamDirectory
             sections={teamSections}
-            bioLinks={{ "executive-committee": bioPages.leadership }}
             bios={bios}
             officesHref={contactPages.offices.href}
           />
