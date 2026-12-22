@@ -92,6 +92,7 @@ export default function WorkingWithUsPage() {
                 <RichText line={vision.statement} strongClassName="font-normal text-orange-ink" />
               }
             />
+            <Paragraphs items={[vision.body]} className="mt-[clamp(1.25rem,2vw,2.25rem)]" />
           </div>
         </div>
       </section>

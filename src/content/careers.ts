@@ -56,7 +56,7 @@ export const careersHome = {
     title: "Joining our team",
     paragraphs: [
       "Klaveness offers opportunities across a wide range of disciplines, including commercial shipping, operations, technology, finance, compliance, sustainability, and corporate services.",
-      "With colleagues across five locations, we work closely across functions, cultures, and time zones. Whatever the role, every employee contributes to helping customers move the food, energy, and raw materials the world depends on every day.",
+      "With colleagues across five locations, we work closely across functions, cultures, and time zones.",
     ],
     cta: "Explore our current vacancies and discover where a career at Klaveness could take you.",
     image: joiningImage,
@@ -68,7 +68,6 @@ export const careersHome = {
     paragraphs: [
       "We believe meaningful careers often start with meaningful opportunities.",
       "Through partnerships with educational institutions in Norway and internationally, we offer internships and student opportunities that provide practical experience, industry exposure, and the chance to work alongside experienced professionals.",
-      "Students at Klaveness are encouraged to contribute, challenge established thinking, and develop skills that support their future careers, whether that journey continues with us or takes them elsewhere.",
     ],
     image: studentsImage,
     imageAlt: "A smiling Klaveness intern in orange overalls and a hard hat in a ship’s engine room",
@@ -99,9 +98,10 @@ export const workingWithUs = {
       { text: "Our vision, " },
       { text: "improving the nature of shipping", strong: true },
       {
-        text: ", reflects our belief that shipping can work better. By challenging convention and finding smarter ways to move cargo, we aim to support more resilient, decarbonized, and cost-effective seaborne supply chains.",
+        text: ", reflects our belief that shipping can work better.",
       },
     ] satisfies RichLine,
+    body: "By challenging convention and finding smarter ways to move cargo, we aim to support more resilient, decarbonized, and cost-effective seaborne supply chains.",
     valuesEyebrow: "Our values",
     valuesTitle:
       "The decisions we make, the solutions we develop, and the way we work together are guided by four core values.",
@@ -113,7 +113,7 @@ export const workingWithUs = {
     title: "Personal and professional development",
     paragraphs: [
       "Professional growth is a shared responsibility between employees and leaders. Through ongoing feedback, development conversations, training, and practical experience, we support employees in building rewarding long-term careers.",
-      "Learning is embedded in our culture. We encourage employees to broaden their expertise, develop new skills, and explore opportunities across functions and businesses. We believe continuous learning, adaptability, and knowledge sharing are essential to individual growth and long-term business success.",
+      "Learning is embedded in our culture. We encourage employees to broaden their expertise, develop new skills, and explore opportunities across functions and businesses.",
     ],
     // Shown as the last paragraph of the section, with the name in bold.
     academy: [
@@ -129,7 +129,7 @@ export const workingWithUs = {
     eyebrow: "Employee benefits",
     // Serif statement under the label (no separate title, per the designer review).
     intro:
-      "We believe people do their best work when they have opportunities to grow, contribute, and maintain a healthy work-life balance. That’s why we focus on creating an environment where employees can develop their skills, take on new challenges, and build rewarding long-term careers.",
+      "We believe people do their best work when they have opportunities to grow, contribute, and maintain a healthy work-life balance.",
     listIntro: "Benefits vary by role and location, and include:",
     items: [
       { icon: "compensation", text: "Competitive compensation and benefits packages" },
@@ -147,7 +147,6 @@ export const workingWithUs = {
     lead: "At Klaveness, employees have the opportunity to work across businesses, functions, and geographies while helping address some of the most important challenges facing global trade and maritime supply chains.",
     paragraphs: [
       "We combine the reach of an international business with the agility and responsibility that comes from being a Group with a diverse portfolio of companies. This creates opportunities to take ownership, broaden experience, and make a meaningful impact.",
-      "Across the Group, we are united by a shared ambition to improve trading efficiency by finding better ways to align commercial, operational, and environmental considerations. Our culture is built on collaboration, trust, curiosity, and continuous improvement. We encourage employees to challenge established thinking, learn from one another, and contribute to shaping the future of shipping.",
     ],
     links: { "trading efficiency": "/trading-efficiency" },
     image: placeToGrowImage,
@@ -210,8 +209,7 @@ export const meetOurPeople = {
   },
   introEyebrow: "Our people",
   intro: [
-    "Across the Klaveness Group, employees contribute in many ways, from building commercial relationships and optimizing vessel operations to developing digital solutions, supporting customers, managing risk, and advancing new ideas across the maritime industry.",
-    "What connects us is a shared ambition to improve the nature of shipping. Whether working in shipping, technology, finance, sustainability, or corporate functions, every employee plays a role in helping customers navigate an increasingly complex operating environment.",
+    "Across the Torvald Klaveness Group, employees contribute in many ways, from building commercial relationships and optimizing vessel operations to developing digital solutions, supporting customers, managing risk, and advancing new ideas across the maritime industry.",
     "Read the stories of colleagues across Klaveness and learn more about their experiences, career journeys, and perspectives on working in a constantly evolving industry.",
   ],
   stories: [
