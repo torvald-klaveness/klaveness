@@ -142,6 +142,35 @@ export default function KlavenessFinansPage() {
                   items={area.paragraphs}
                   className="mt-[clamp(0.75rem,1.2vw,1.25rem)] space-y-[1.15em] !text-body-sm !text-white/80"
                 />
+                {"holdings" in area ? (
+                  <div className="mt-auto pt-[clamp(1.5rem,2.4vw,2.75rem)]">
+                    <div className="border-t border-white/15 pt-[clamp(1rem,1.6vw,1.75rem)]">
+                      <p className="text-eyebrow font-bold tracking-[0.1em] text-orange uppercase">
+                        {area.holdings.label}
+                      </p>
+                      <ul className="mt-4 flex flex-nowrap items-center gap-[clamp(1rem,1.6vw,1.75rem)]">
+                        {area.holdings.items.map((holding) => (
+                          <li key={holding.name}>
+                            <a
+                              href={holding.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${holding.name} (opens in a new tab)`}
+                              className="block opacity-90 outline-offset-4 transition-opacity duration-300 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-orange"
+                            >
+                              <Image
+                                src={holding.logo}
+                                alt=""
+                                sizes="200px"
+                                className="h-auto w-[clamp(4.25rem,6.2vw,7rem)]"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : null}
               </li>
             ))}
           </ul>

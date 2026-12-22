@@ -7,6 +7,8 @@ import marketManagerImage from "@/assets/images/companies/klaveness-dry-bulk/mar
 import teamImage from "@/assets/images/companies/klaveness-dry-bulk/team-and-logo.webp";
 import financeHeroImage from "@/assets/images/companies/klaveness-finance/hero.webp";
 import financeInvestmentImage from "@/assets/images/companies/klaveness-finance/investment.webp";
+import scoutdiLogo from "@/assets/images/companies/klaveness-finance/scoutdi-logo-white.png";
+import stainlessTankersLogo from "@/assets/images/companies/klaveness-finance/stainless-tankers-logo-white.png";
 import financeTeamImage from "@/assets/images/companies/klaveness-finance/team.webp";
 import type { PersonSlug } from "@/content/leadership";
 import type { RichLine } from "@/content/types";
@@ -227,6 +229,18 @@ export const financePage = {
           "We invest directly in selected equities, bonds and companies, particularly within shipping and related sectors where we have extensive experience.",
           "Our industry knowledge, market insight and established relationships across shipping and financial markets help us identify and evaluate investment opportunities.",
         ],
+        // White versions of the companies' own logos, for the navy card.
+        holdings: {
+          label: "Selected investments",
+          items: [
+            {
+              name: "Stainless Tankers",
+              href: "https://stainlesstankers.com/",
+              logo: stainlessTankersLogo,
+            },
+            { name: "ScoutDI", href: "https://www.scoutdi.com/", logo: scoutdiLogo },
+          ],
+        },
       },
       {
         title: "Private equity and real estate",
