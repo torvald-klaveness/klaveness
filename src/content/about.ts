@@ -77,7 +77,10 @@ export const aboutPage = {
   whoWeAre: {
     eyebrow: "Who we are",
     statement:
-      "Torvald Klaveness is a family-owned shipping group with 80 years of heritage in the shipping industry. Through our businesses, we focus on exploring new ways to move cargo more efficiently across global seaborne supply chains by combining maritime expertise, innovative business models, and digital capabilities.",
+      "Torvald Klaveness is a family-owned shipping group with 80 years of heritage in the shipping industry.",
+    paragraphs: [
+      "Through our businesses, we focus on exploring new ways to move cargo more efficiently across global seaborne supply chains by combining maritime expertise, innovative business models, and digital capabilities.",
+    ],
     image: visionImage,
     imageAlt: "A vessel on the horizon at dusk",
   },
@@ -207,11 +210,11 @@ export const aboutPage = {
     statement:
       "At Klaveness, everything we do is guided by a single vision: improving the nature of shipping.",
     paragraphs: [
-      "Shipping underpins global trade, yet many inefficiencies remain across the way we trade and transport cargo. We believe better outcomes come from finding smarter ways for cargo owners, shipowners, operators, and other stakeholders to work together. This belief is reflected in our focus on improving trading efficiency across global seaborne supply chains.",
+      "Shipping underpins global trade, yet many inefficiencies remain across the way we trade and transport cargo. We believe better outcomes come from finding smarter ways for cargo owners, shipowners, operators, and other stakeholders to work together.",
       "This vision continues to guide our investments, our businesses, and the solutions we bring to market.",
     ],
     link: {
-      label: "Read more about our corporate direction.",
+      label: "Read about our corporate direction.",
       href: "/trading-efficiency",
     },
     dimensionsTitle: "What it means to us",
@@ -239,8 +242,7 @@ export const aboutPage = {
   // Placeholder text, to be edited.
   companies: {
     eyebrow: "Our companies",
-    statement:
-      "Our companies operate in different parts of the value chain, united by a shared vision: improving the nature of shipping.",
+    statement: "Our companies operate in different parts of the value chain.",
     link: { label: "Meet our companies", href: "/companies" },
     // Placeholder image until the real one is ready.
     image: placeholderImage,
