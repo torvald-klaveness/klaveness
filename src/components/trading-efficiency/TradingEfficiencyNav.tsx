@@ -5,15 +5,16 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { tradingEfficiencySection as section } from "@/content/trading-efficiency";
 
 /**
- * The navy "Explore trading efficiency" box that closes every page in the
+ * The navy "Resources" box that closes every page in the
  * Trading Efficiency section, so the five pages read as one portal. The page
  * you are on is shown, not linked.
  */
 export function TradingEfficiencyNav({ current }: { current: string }) {
   return (
     <nav
+      id="resources"
       aria-labelledby="te-nav-title"
-      className="pt-[clamp(2.75rem,4.5vw,5.5rem)] pb-[clamp(3.5rem,6vw,7rem)]"
+      className="scroll-mt-16 pt-[clamp(2.75rem,4.5vw,5.5rem)] pb-[clamp(3.5rem,6vw,7rem)]"
     >
       <div className="container-site">
         <div className="reveal rounded-media bg-navy px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2.5rem,5vw,6rem)] text-white">
@@ -45,7 +46,10 @@ export function TradingEfficiencyNav({ current }: { current: string }) {
                   {isCurrent ? (
                     <div aria-current="page" className={`${tile} border-orange bg-white/[0.08]`}>
                       {/* "You are here" marker: an orange dot in a ring, where the arrow sits on other tiles. */}
-                      <span aria-hidden className="relative grid size-5 place-items-center self-end">
+                      <span
+                        aria-hidden
+                        className="relative grid size-5 place-items-center self-end"
+                      >
                         <span className="absolute inset-0 rounded-full border border-orange/70" />
                         <span className="size-2 rounded-full bg-orange" />
                       </span>

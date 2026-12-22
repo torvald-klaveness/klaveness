@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageHero } from "@/components/layout/PageHero";
+import { SectionSubmenu } from "@/components/layout/SectionSubmenu";
 import {
   Paragraphs,
   Photo,
@@ -14,7 +15,10 @@ import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEff
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CountUp } from "@/components/ui/CountUp";
 import { RichText } from "@/components/ui/RichText";
-import { tradingEfficiencyPage as page } from "@/content/trading-efficiency";
+import {
+  tradingEfficiencyPage as page,
+  tradingEfficiencySubmenu,
+} from "@/content/trading-efficiency";
 import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -42,6 +46,8 @@ export default function TradingEfficiencyPage() {
         imagePosition="50% 30%"
         quality={90}
       />
+
+      <SectionSubmenu items={tradingEfficiencySubmenu} />
 
       {/* Introduction */}
       <section

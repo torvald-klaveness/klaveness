@@ -17,7 +17,7 @@ import type { RichLine } from "@/content/types";
  */
 export const tradingEfficiencySection = {
   eyebrow: "Trading efficiency",
-  title: "Explore trading efficiency",
+  title: "Resources",
   body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our research, insights, and industry perspectives on the challenges and opportunities ahead.",
   pages: [
     { label: "Our direction", href: "/trading-efficiency" },
@@ -27,6 +27,16 @@ export const tradingEfficiencySection = {
     { label: "Download report", href: "/trading-efficiency/report", download: true },
   ],
 } as const;
+
+/** Sub-menu at the top of the Trading Efficiency page: links to its sections, ending with the resources box. */
+export const tradingEfficiencySubmenu = [
+  { label: "Introduction", href: "#intro" },
+  { label: "Why it matters", href: "#why-it-matters" },
+  { label: "The opportunity", href: "#the-opportunity" },
+  { label: "Why now", href: "#why-now" },
+  { label: "Our approach", href: "#our-approach" },
+  { label: "Resources", href: "#resources" },
+] as const;
 
 export const tradingEfficiencyPage = {
   href: "/trading-efficiency",
@@ -103,9 +113,10 @@ export const tradingEfficiencyPage = {
       { display: "5–10%", label: "Of total freight spend" },
     ],
     // Client: "See report here (link)".
-    report: { label: "Request the Trading Efficiency Report", href: "/trading-efficiency/report" } as
-      | { label: string; href: string }
-      | null,
+    report: {
+      label: "Request the Trading Efficiency Report",
+      href: "/trading-efficiency/report",
+    } as { label: string; href: string } | null,
   },
   whyNow: {
     eyebrow: "Market trends",

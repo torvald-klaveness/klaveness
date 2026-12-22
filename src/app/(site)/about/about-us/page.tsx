@@ -6,6 +6,7 @@ import { TimelineCarousel } from "@/components/about/TimelineCarousel";
 import { ValuesExplorer } from "@/components/about/ValuesExplorer";
 import { pillarIcons } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
+import { SectionSubmenu } from "@/components/layout/SectionSubmenu";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -25,7 +26,17 @@ export const metadata: Metadata = {
 };
 
 export default function AboutUsPage() {
-  const { hero, whoWeAre, timeline, vision, values, companies, entryPoints } = page;
+  const {
+    hero,
+    submenu,
+    whoWeAre,
+    timeline,
+    vision,
+    values,
+    companies,
+    transparency,
+    entryPoints,
+  } = page;
 
   return (
     <>
@@ -37,6 +48,8 @@ export default function AboutUsPage() {
         imagePosition="50% 60%"
         quality={90}
       />
+
+      <SectionSubmenu items={submenu} />
 
       {/* Who we are */}
       <section
@@ -136,14 +149,22 @@ export default function AboutUsPage() {
       </section>
 
       {/* How we work — our values */}
-      <section aria-labelledby="values-title" className={sectionY}>
+      <section
+        id="how-we-work"
+        aria-labelledby="values-title"
+        className={`scroll-mt-16 ${sectionY}`}
+      >
         <div className="container-site">
           <ValuesExplorer eyebrow={values.eyebrow} title={values.title} items={values.items} />
         </div>
       </section>
 
       {/* Our companies — links to the Companies overview */}
-      <section aria-labelledby="companies-title" className={sectionY}>
+      <section
+        id="our-companies"
+        aria-labelledby="companies-title"
+        className={`scroll-mt-16 ${sectionY}`}
+      >
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo
             image={companies.image}
@@ -196,8 +217,20 @@ export default function AboutUsPage() {
         </div>
       </section>
       {/* Entry points: Governance, Financials, Compliance */}
-      <section aria-label="More about Klaveness" className="pb-[clamp(5rem,8vw,9rem)]">
+      <section
+        id="transparency"
+        aria-labelledby="transparency-title"
+        className="scroll-mt-16 pb-[clamp(5rem,8vw,9rem)]"
+      >
         <div className="container-site">
+          <div className="reveal">
+            <Eyebrow as="h2" id="transparency-title">
+              {transparency.eyebrow}
+            </Eyebrow>
+            <p className="mt-[clamp(1.5rem,2.6vw,3rem)] mb-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
+              {transparency.statement}
+            </p>
+          </div>
           <ul className="reveal grid rounded-media bg-panel px-6 py-4 md:grid-cols-3 md:px-4 md:py-12">
             {entryPoints.map((entry, index) => {
               const Icon = pillarIcons[entry.icon];

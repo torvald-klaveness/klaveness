@@ -40,7 +40,20 @@ export type TimelineEntry = {
  * the new design. The timeline runs newest to oldest.
  */
 export const aboutPage = {
-  // Entry points at the bottom of the page (moved out of the About menu).
+  /** Sub-menu under the hero: links to the sections of the page. */
+  submenu: [
+    { label: "Who we are", href: "#who-we-are" },
+    { label: "Why we exist", href: "#vision-and-values" },
+    { label: "How we work", href: "#how-we-work" },
+    { label: "Our companies", href: "#our-companies" },
+    { label: "Our history", href: "#history" },
+    { label: "Transparency", href: "#transparency" },
+  ],
+  // Governance, Financials and Compliance, as one section at the bottom of the page.
+  transparency: {
+    eyebrow: "Transparency and accountability",
+    statement: "How we are governed, how we perform and how we act responsibly.",
+  },
   entryPoints: [
     { icon: "compass", title: "Governance", href: "/about/governance" },
     { icon: "chart", title: "Financials", href: "/about/financials" },
