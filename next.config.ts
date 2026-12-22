@@ -34,14 +34,15 @@ const nextConfig: NextConfig = {
         destination: "/careers/working-with-us",
         permanent: true,
       },
-      // Klaveness Holding is now Ownership and Investments, under About.
+      // Klaveness Holding is now Klaveness Finans, under About.
       ...[
         "/businesses/klaveness-holding",
         "/about/klaveness-holding",
         "/companies/klaveness-finance",
+        "/about/ownership-and-investments",
       ].map((source) => ({
         source,
-        destination: "/about/ownership-and-investments",
+        destination: "/about/klaveness-finans",
         permanent: true,
       })),
       // Trading Efficiency (menu label) lives at /trading-efficiency. It was briefly at

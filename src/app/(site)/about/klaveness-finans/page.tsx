@@ -11,16 +11,16 @@ import { sharedOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/about/ownership-and-investments" },
+  alternates: { canonical: "/about/klaveness-finans" },
   openGraph: {
     ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/about/ownership-and-investments",
+    url: "/about/klaveness-finans",
   },
 };
 
-export default function KlavenessFinancePage() {
+export default function KlavenessFinansPage() {
   const { hero, intro, strategy, investments, team } = page;
 
   return (
@@ -36,7 +36,7 @@ export default function KlavenessFinancePage() {
 
       <section
         id="finance"
-        aria-label="Ownership and Investments"
+        aria-label="Klaveness Finans"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
@@ -50,7 +50,7 @@ export default function KlavenessFinancePage() {
         </div>
       </section>
 
-      {/* Driving strategy and active ownership */}
+      {/* Our investment approach */}
       <section aria-labelledby="strategy-title" className={sectionY}>
         <div className="container-site grid gap-[clamp(1.5rem,3vw,3rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-[5.3%]">
           <h2
@@ -66,7 +66,7 @@ export default function KlavenessFinancePage() {
         </div>
       </section>
 
-      {/* Investing for future growth */}
+      {/* Our investments */}
       <section aria-labelledby="investments-title" className={sectionY}>
         <div className={`container-site items-center ${split.imageText}`}>
           <Photo
@@ -86,13 +86,37 @@ export default function KlavenessFinancePage() {
         </div>
       </section>
 
-      {/* Meet our investment team */}
+      <section aria-label="Investment areas" className={sectionY}>
+        <div className="container-site">
+          <ul className="grid gap-[clamp(2rem,3.5vw,4rem)] md:grid-cols-3">
+            {investments.areas.map((area, index) => (
+              <li
+                key={area.title}
+                className={`reveal ${index === 1 ? "reveal-delay-1" : index === 2 ? "reveal-delay-2" : ""} border-t border-grey-50 pt-[clamp(1.25rem,2vw,2.25rem)]`}
+              >
+                <h3 className="heading-display text-[clamp(1.375rem,1.9vw,2.125rem)] text-copy">
+                  {area.title}
+                </h3>
+                <Paragraphs
+                  items={area.paragraphs}
+                  className="mt-[clamp(0.75rem,1.2vw,1.25rem)] space-y-[1.15em]"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Meet our team */}
       <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
           <div className="reveal grid gap-[clamp(2rem,4vw,5rem)] rounded-media bg-panel px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2rem,4.4vw,5.25rem)] 2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] 2xl:items-center">
-            <h2 id="team-title" className="heading-display text-section text-balance text-copy">
-              {team.title}
-            </h2>
+            <div>
+              <h2 id="team-title" className="heading-display text-section text-balance text-copy">
+                {team.title}
+              </h2>
+              <Paragraphs items={[team.body]} className="mt-[clamp(1rem,1.6vw,1.75rem)]" />
+            </div>
 
             {/* Two columns only when there is more than one person, so a single card keeps its width. */}
             <ul

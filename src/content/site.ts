@@ -61,7 +61,7 @@ export const mainNav: NavItem[] = [
       },
       { label: "Klaveness Digital", href: "https://www.klavenessdigital.com", external: true },
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
-      { label: "Klaveness Finans", href: "/about/ownership-and-investments" },
+      { label: "Klaveness Finans", href: "/about/klaveness-finans" },
       { label: "Barklav", href: "https://barklav.ro/", external: true },
     ],
   },

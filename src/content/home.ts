@@ -80,8 +80,8 @@ export const home = {
       {
         name: "Klaveness Finans",
         tag: "Investment company",
-        body: "Klaveness Finans provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio, and invests across the maritime and energy sectors.",
-        href: "/about/ownership-and-investments",
+        body: "Klaveness Finans manages a diversified portfolio of financial investments, combining financial expertise with deep knowledge of shipping and related markets.",
+        href: "/about/klaveness-finans",
         external: false,
         image: placeholderImage,
         imageAlt: "Placeholder image for Klaveness Finans",

@@ -179,50 +179,69 @@ export const baumarinePage = {
 } as const;
 
 /*
- * Klaveness Finance (formerly Klaveness Holding, moved from About to Companies).
- * Client's revised text, October 2026.
+ * Klaveness Finans (formerly Klaveness Holding, moved from About to Companies).
+ * Client's revised text, December 2026.
  */
 export const financePage = {
   meta: {
-    title: "Ownership and Investments",
+    title: "Klaveness Finans",
     description:
-      "Klaveness Finance provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio, and invests across the maritime and energy sectors.",
+      "Klaveness Finans manages a diversified portfolio of financial investments, combining financial expertise with deep knowledge of shipping and related markets.",
   },
   hero: {
-    eyebrow: "Ownership and Investments",
+    eyebrow: "Klaveness Finans",
     statement: [
-      { text: "Building " },
+      { text: "Investing for " },
       { text: "long-term value", strong: true },
-      { text: " through " },
-      { text: "strategy, ownership, and investment", strong: true },
     ] satisfies RichLine,
     image: financeHeroImage,
   },
   intro: {
     statement:
-      "Klaveness Finance provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio.",
-    body: "Through long-term ownership and disciplined investment management, we support the development of businesses and create financial flexibility for future growth.",
+      "Klaveness Finans manages a diversified portfolio of financial investments, combining financial expertise with deep knowledge of shipping and related markets.",
+    body: "Our approach is built on disciplined capital management, with a focus on preserving capital, generating attractive returns and maintaining the flexibility to pursue new opportunities.",
     image: financeTeamImage,
     imageAlt: "Two Klaveness colleagues working together in front of a screen",
   },
   strategy: {
-    title: "Driving strategy and active ownership",
+    title: "Our investment approach",
     paragraphs: [
-      "Klaveness Finance is responsible for Group strategy, capital allocation, and investment priorities.",
-      "Working closely with our portfolio companies, we provide active ownership and strategic direction to support long-term growth, helping to strengthen their market positions, develop new opportunities, and create sustainable value over time.",
+      "We combine a broad financial portfolio with selected direct investments in sectors where we have particular expertise.",
+      "Diversification and careful risk management provide a strong foundation, while maintaining liquidity allows us to respond to changing market conditions and act when attractive investment opportunities arise.",
     ],
   },
   investments: {
-    title: "Investing for future growth",
+    title: "Our investments",
     paragraphs: [
-      "In addition to our portfolio companies, Klaveness Finance invests in opportunities across the maritime and energy sectors where we can apply our industry expertise and long-term investment approach.",
-      "We also manage a diversified portfolio of liquid financial investments, including equity and fixed income funds. These investments support capital preservation, financial resilience, and flexibility for future strategic opportunities.",
+      "Our portfolio spans different asset classes, markets and sectors, balancing diversified financial investments with more targeted opportunities.",
     ],
     image: financeInvestmentImage,
     imageAlt: "Members of the Klaveness investment team at work in the office",
+    areas: [
+      {
+        title: "Financial portfolio",
+        paragraphs: [
+          "Our core portfolio consists of equity and fixed-income funds, including actively managed funds and index funds. By investing across different markets, sectors, geographies and currencies, we aim to spread risk and generate returns over time.",
+        ],
+      },
+      {
+        title: "Direct investments",
+        paragraphs: [
+          "We invest directly in selected equities, bonds and companies, particularly within shipping and related sectors where we have extensive experience.",
+          "Our industry knowledge, market insight and established relationships across shipping and financial markets help us identify and evaluate investment opportunities.",
+        ],
+      },
+      {
+        title: "Private equity and real estate",
+        paragraphs: [
+          "Our portfolio also includes selected investments in private equity, real estate and other less liquid assets, providing further diversification beyond traditional financial markets.",
+        ],
+      },
+    ],
   },
   team: {
-    title: "Meet our investment team",
+    title: "Meet our team",
+    body: "Our investment team combines financial expertise with deep industry knowledge and an established network across shipping and financial markets.",
     people: [{ slug: "nadia-naess", email: "nan@klaveness.com" }] satisfies {
       slug: PersonSlug;
       email: string;
