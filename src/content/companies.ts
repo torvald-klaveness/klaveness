@@ -187,7 +187,7 @@ export const financePage = {
   meta: {
     title: "Klaveness Finans",
     description:
-      "Klaveness Finans manages a diversified investment portfolio, combining broad fund investments with selected opportunities in sectors where we have particular expertise.",
+      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
   },
   hero: {
     eyebrow: "Klaveness Finans",
@@ -199,10 +199,9 @@ export const financePage = {
   },
   intro: {
     statement:
-      "Klaveness Finans manages a diversified investment portfolio, combining broad fund investments with selected opportunities in sectors where we have particular expertise.",
+      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
     paragraphs: [
-      "With deep knowledge of shipping and related markets, we use our industry insight and established relationships to identify attractive investment opportunities.",
-      "Our approach emphasizes capital preservation, diversification and maintaining sufficient liquidity to respond when market opportunities arise.",
+      "We take a disciplined approach to investing, with a focus on preserving capital, managing risk and maintaining the flexibility to act when new opportunities arise.",
     ],
     image: financeTeamImage,
     imageAlt: "Two Klaveness colleagues working together in front of a screen",

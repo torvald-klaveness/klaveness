@@ -80,7 +80,7 @@ export const home = {
       {
         name: "Klaveness Finans",
         tag: "Investment company",
-        body: "Klaveness Finans manages a diversified investment portfolio, combining broad fund investments with selected opportunities in sectors where we have particular expertise.",
+        body: "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
         href: "/about/klaveness-finans",
         external: false,
         image: placeholderImage,
