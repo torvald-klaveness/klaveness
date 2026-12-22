@@ -115,7 +115,7 @@ export function SiteHeader() {
             {/* The full logo: the mark with the Torvald Klaveness name. */}
             <Logo
               variant="stacked"
-              className="h-9 w-auto md:h-[clamp(2.5rem,3vw,3.5rem)]"
+              className="h-8 w-auto md:h-[clamp(2.125rem,2.5vw,3rem)]"
               title={site.name}
             />
           </Link>
