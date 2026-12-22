@@ -115,10 +115,10 @@ export const people = {
     group: "leadership",
     slug: "nadia-naess",
     name: "Nadia Næss",
-    role: "Chief Financial Investment Officer",
+    role: "Chief Investment Officer",
     image: nadiaNaess,
     bio: [
-      "Nadia Næss was appointed Chief Financial Investment Officer of Torvald Klaveness in April 2022. Næss held Investment Director roles at DNB Asset Management and Jebsen Asset Management after starting her career as Financial Analyst at Grieg Shipping Group.",
+      "Nadia Næss was appointed Chief Investment Officer of Torvald Klaveness in April 2022. Næss held Investment Director roles at DNB Asset Management and Jebsen Asset Management after starting her career as Financial Analyst at Grieg Shipping Group.",
       "Næss holds a Master of Science in Financial Economics from BI Norwegian Business School.",
     ],
   },
