@@ -198,8 +198,10 @@ export const stakeholdersPage = {
   },
   intro: {
     eyebrow: "Working with our stakeholders",
+    statement:
+      "Constructive stakeholder relationships support responsible ownership and long-term value creation.",
     paragraphs: [
-      "Constructive stakeholder relationships support responsible ownership and long-term value creation. Torvald Klaveness engages directly with the stakeholders connected to our role as owner, investor and employer, while our portfolio companies lead engagement with the customers, employees, suppliers, regulators and communities most closely connected to their operations. Across the Group, we expect engagement to be open, relevant and grounded in a clear understanding of responsibilities.",
+      "Torvald Klaveness engages directly with the stakeholders connected to our role as owner, investor and employer, while our portfolio companies lead engagement with the customers, employees, suppliers, regulators and communities most closely connected to their operations.",
     ],
   },
   groups: [

@@ -53,9 +53,12 @@ export default function StakeholdersPage() {
             <Eyebrow as="h2" id="intro-title">
               {intro.eyebrow}
             </Eyebrow>
+            <p className="mt-[clamp(1.75rem,3.3vw,4rem)] font-serif text-quote font-light text-pretty text-copy">
+              {intro.statement}
+            </p>
             <Paragraphs
               items={intro.paragraphs}
-              className="mt-[clamp(1.75rem,3.3vw,4rem)] space-y-[1.15em]"
+              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
             />
           </div>
 
