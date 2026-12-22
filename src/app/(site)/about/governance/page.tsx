@@ -35,7 +35,7 @@ export default function GovernancePage() {
         statement={hero.statement}
         image={hero.image}
         nextId="principles"
-        imagePosition="30% 50%"
+        imagePosition="50% 50%"
       />
 
       {/* Structure and principles: heading stays in view while the list scrolls. */}

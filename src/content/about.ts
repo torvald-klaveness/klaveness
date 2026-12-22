@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import annualReportCover from "@/assets/images/about/annual-report-cover.webp";
 import complianceHeroImage from "@/assets/images/about/compliance-hero.webp";
 import financialsHeroImage from "@/assets/images/about/financials-hero.webp";
-import governanceHeroImage from "@/assets/images/about/governance-hero.webp";
+import governanceHeroImage from "@/assets/images/about/governance-hero-crop.webp";
 import heroImage from "@/assets/images/about/hero-hull-wake.webp";
 import placeholderImage from "@/assets/images/home/placeholder.webp";
 import t1946 from "@/assets/images/about/timeline/1946.webp";
