@@ -199,8 +199,9 @@ export const financePage = {
   },
   intro: {
     statement:
-      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
+      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets.",
     paragraphs: [
+      "Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
       "We take a disciplined approach to investing, with a focus on preserving capital, managing risk and maintaining the flexibility to act when new opportunities arise.",
     ],
     image: financeTeamImage,
