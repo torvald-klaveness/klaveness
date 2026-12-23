@@ -10,7 +10,7 @@ export function GlobalPresence() {
   const { presence } = home;
 
   return (
-    <section aria-labelledby="presence-title" className="py-24 md:py-32">
+    <section aria-labelledby="presence-title" className="py-12 md:py-16">
       <div className="container-site">
         <div className="reveal relative">
           {/* Above the map on small screens; overlaid on the map from md up. */}

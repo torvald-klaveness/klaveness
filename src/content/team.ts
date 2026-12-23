@@ -17,169 +17,58 @@ export type TeamGroup = {
   people: TeamPerson[];
 };
 
-export type TeamDepartment = { title: string; groups: TeamGroup[] };
+export type TeamDepartment = {
+  title: string;
+  /** Shown under the heading when the department lists a contact address instead of people. */
+  office?: string;
+  groups: TeamGroup[];
+};
 
-export type TeamSection = { id: string; title: string; departments: TeamDepartment[] };
+export type TeamSection = {
+  id: string;
+  title: string;
+  departments: TeamDepartment[];
+  /** Head office, for link-only sections: shown beside the title and matched by the office filter. */
+  office?: string;
+  /** A company that keeps its own team page: the section links there instead of listing people. */
+  externalLink?: { label: string; href: string };
+};
 
 export const teamSections: TeamSection[] = [
   {
-    id: "executive-committee",
-    title: "Executive Committee",
-    departments: [
-      {
-        title: "",
-        groups: [
-          {
-            title: null,
-            emails: [],
-            people: [
-              {
-                name: "Ernst Meyer",
-                office: "Oslo",
-                role: "Chief Executive Officer",
-                email: null,
-              },
-              {
-                name: "Trine Hellum",
-                office: "Oslo",
-                role: "Chief HR Officer",
-                email: null,
-              },
-              {
-                name: "Fabian Flaaten",
-                office: "Oslo",
-                role: "Chief Financial Officer",
-                email: null,
-              },
-              {
-                name: "Nadia Næss",
-                office: "Oslo",
-                role: "Chief Investment Officer",
-                email: null,
-              },
-              {
-                name: "Michael Jørgensen",
-                office: "Singapore",
-                role: "Executive Vice President, Head of Dry Bulk",
-                email: null,
-              },
-              {
-                name: "Ingrid Kylstad",
-                office: "Oslo",
-                role: "Managing Director, Klaveness Digital",
-                email: null,
-              },
-              {
-                name: "Engebret Dahm",
-                office: "Oslo",
-                role: "Chief Executive Officer, Klaveness Combination Carriers ASA",
-                email: null,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: "holding-management-team",
-    title: "Holding Management Team",
-    departments: [
-      {
-        title: "",
-        groups: [
-          {
-            title: null,
-            emails: [],
-            people: [
-              {
-                name: "Ernst Meyer",
-                office: "Oslo",
-                role: "Chief Executive Officer",
-                email: null,
-              },
-              {
-                name: "Nadia Næss",
-                office: "Oslo",
-                role: "Chief Investment Officer",
-                email: null,
-              },
-              {
-                name: "Fabian Flaaten",
-                office: "Oslo",
-                role: "Chief Financial Officer",
-                email: null,
-              },
-              {
-                name: "Henrik Semb Rønningen",
-                office: "Oslo",
-                role: "Chief Legal and Compliance Officer",
-                email: null,
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-  {
     id: "corporate-functions",
-    title: "Corporate Functions",
+    title: "Corporate Contacts",
     departments: [
       {
-        title: "HR and Administration",
+        title: "HR, Administration, and IT",
+        office: "Oslo",
         groups: [
           {
             title: null,
             emails: ["administration@klaveness.com"],
-            people: [
-              {
-                name: "Trine Hellum",
-                office: "Oslo",
-                role: "Chief HR Officer",
-                email: null,
-              },
-            ],
+            people: [],
           },
         ],
       },
       {
         title: "Legal",
+        office: "Oslo",
         groups: [
           {
             title: null,
             emails: ["legal@klaveness.com"],
-            people: [
-              {
-                name: "Henrik Semb Rønningen",
-                office: "Oslo",
-                role: "Chief Legal and Compliance Officer",
-                email: null,
-              },
-            ],
+            people: [],
           },
         ],
       },
       {
         title: "Communications",
+        office: "Oslo",
         groups: [
           {
             title: null,
             emails: ["communications@klaveness.com"],
-            people: [
-              {
-                name: "Haley Zerwas Kerek",
-                office: "Oslo",
-                role: "Head of Corporate Communications",
-                email: null,
-              },
-              {
-                name: "Daniel Middleton",
-                office: "Oslo",
-                role: "Marketing and Communications Manager",
-                email: null,
-              },
-            ],
+            people: [],
           },
         ],
       },
@@ -273,12 +162,6 @@ export const teamSections: TeamSection[] = [
                 email: null,
               },
               {
-                name: "Clifford Saldanha",
-                office: "Dubai",
-                role: "Chartering Manager",
-                email: null,
-              },
-              {
                 name: "Hyrjeta Miraka",
                 office: "Dubai",
                 role: "Chartering Manager",
@@ -287,7 +170,7 @@ export const teamSections: TeamSection[] = [
               {
                 name: "Andreas H. Kristensen",
                 office: "Dubai",
-                role: "Chartering Manager - Dry Bulk",
+                role: "Chartering Manager",
                 email: null,
               },
               {
@@ -329,7 +212,7 @@ export const teamSections: TeamSection[] = [
               {
                 name: "Haruki Chua",
                 office: "Tokyo",
-                role: "General Manager",
+                role: "General Manager, Klaveness Japan KK",
                 email: null,
               },
               {
@@ -434,11 +317,6 @@ export const teamSections: TeamSection[] = [
               },
             ],
           },
-          {
-            title: "Marine Accounting",
-            emails: ["marine.accounting@klaveness.com"],
-            people: [],
-          },
         ],
       },
       {
@@ -480,7 +358,7 @@ export const teamSections: TeamSection[] = [
               },
               {
                 name: "Jakob Heber Norum",
-                office: "Dubai",
+                office: "Oslo",
                 role: "Market Analyst",
                 email: null,
               },
@@ -552,12 +430,32 @@ export const teamSections: TeamSection[] = [
                 name: "Geovanni Tacla",
                 office: "Manila",
                 role: "Freight, Laytime and Marine Accounting Manager",
-                email: null,
+                email: "marine.accounting@klaveness.com",
               },
             ],
           },
         ],
       },
     ],
+  },
+  {
+    id: "klaveness-combination-carriers",
+    title: "Klaveness Combination Carriers",
+    office: "Oslo",
+    departments: [],
+    externalLink: {
+      label: "Meet the KCC team",
+      href: "https://www.combinationcarriers.com/contact/team",
+    },
+  },
+  {
+    id: "klaveness-digital",
+    title: "Klaveness Digital",
+    office: "Oslo",
+    departments: [],
+    externalLink: {
+      label: "Contact Klaveness Digital",
+      href: "https://www.klavenessdigital.com/contact",
+    },
   },
 ];

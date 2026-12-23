@@ -15,11 +15,10 @@ type TimelineCarouselProps = {
 
 /**
  * Horizontal, scroll-snapping timeline. Native scrolling (touch, trackpad,
- * keyboard) does the work; the buttons and progress line are enhancements.
+ * keyboard) does the work; the buttons are an enhancement.
  */
 export function TimelineCarousel({ entries, heading, labelledBy }: TimelineCarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null);
-  const [progress, setProgress] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -27,7 +26,6 @@ export function TimelineCarousel({ entries, heading, labelledBy }: TimelineCarou
     const track = trackRef.current;
     if (!track) return;
     const max = track.scrollWidth - track.clientWidth;
-    setProgress(max > 0 ? track.scrollLeft / max : 1);
     setAtStart(track.scrollLeft <= 2);
     setAtEnd(track.scrollLeft >= max - 2);
   }, []);
@@ -112,12 +110,6 @@ export function TimelineCarousel({ entries, heading, labelledBy }: TimelineCarou
       </ul>
 
       <div className="container-site mt-[clamp(2rem,3vw,3.5rem)]">
-        <div aria-hidden className="relative h-px w-full bg-grey-50/70">
-          <div
-            className="absolute inset-y-0 left-0 h-px bg-orange transition-[width] duration-300 ease-out"
-            style={{ width: `${Math.max(progress, 0.04) * 100}%` }}
-          />
-        </div>
         <p id="timeline-hint" className="sr-only">
           Timeline from {first} to {last}. Scroll horizontally or use the previous and next buttons.
         </p>

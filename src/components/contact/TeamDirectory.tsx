@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
 
 import { BioPanel, useBioPanels } from "@/components/about/BioPanel";
+import { ArrowLink } from "@/components/ui/ArrowLink";
 import type { PersonSlug } from "@/content/leadership";
 import type { TeamGroup, TeamPerson, TeamSection } from "@/content/team";
 
@@ -31,10 +32,19 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
   const deferredQuery = useDeferredValue(query);
 
   const offices = useMemo(() => {
-    const all = sections.flatMap((s) =>
-      s.departments.flatMap((d) => d.groups.flatMap((g) => g.people.map((p) => p.office))),
+    const all = sections.flatMap((s) => [
+      s.office,
+      ...s.departments.flatMap((d) => [
+        d.office,
+        ...d.groups.flatMap((g) => g.people.map((p) => p.office)),
+      ]),
+    ]);
+    // Same order as the Offices page; any other office goes last.
+    const rank = (o: string) =>
+      OFFICE_ORDER.includes(o) ? OFFICE_ORDER.indexOf(o) : OFFICE_ORDER.length;
+    return [...new Set(all.filter((o): o is string => Boolean(o)))].sort(
+      (a, b) => rank(a) - rank(b),
     );
-    return [...new Set(all.filter((o): o is string => Boolean(o)))];
   }, [sections]);
 
   const filtered = useMemo(() => {
@@ -43,25 +53,36 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
       (!office || p.office === office) &&
       (!q || normalize(`${p.name} ${p.role} ${p.office ?? ""} ${context}`).includes(q));
 
-    return sections
-      .map((section) => ({
-        ...section,
-        departments: section.departments
-          .map((dep) => ({
-            ...dep,
-            groups: dep.groups
-              .map((group) => ({
-                ...group,
-                people: group.people.filter((p) =>
-                  matches(p, `${section.title} ${dep.title} ${group.title ?? ""}`),
+    return (
+      sections
+        .map((section) => ({
+          ...section,
+          departments: section.departments
+            .map((dep) => ({
+              ...dep,
+              groups: dep.groups
+                .map((group) => ({
+                  ...group,
+                  people: group.people.filter((p) =>
+                    matches(p, `${section.title} ${dep.title} ${group.title ?? ""}`),
+                  ),
+                }))
+                // Keep email-only groups (a department's contact address) unless a search
+                // or another office is chosen.
+                .filter(
+                  (g) =>
+                    g.people.length ||
+                    (!q && (!office || dep.office === office) && g.emails.length),
                 ),
-              }))
-              // Keep team-email-only groups (e.g. Marine Accounting) when not filtering.
-              .filter((g) => g.people.length || (!q && !office && g.emails.length)),
-          }))
-          .filter((d) => d.groups.length),
-      }))
-      .filter((s) => s.departments.length);
+            }))
+            .filter((d) => d.groups.length),
+        }))
+        // Link-only sections (companies with their own team page) stay unless searching,
+        // and when filtering by office, only if that is their head office.
+        .filter(
+          (s) => s.departments.length || (s.externalLink && !q && (!office || s.office === office)),
+        )
+    );
   }, [sections, deferredQuery, office]);
 
   const total = sections.reduce(
@@ -166,6 +187,9 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
         {filtered.map((section) => {
           // Leadership lists have no departments: show them as one grid of people.
           const flat = section.departments.every((dep) => !dep.title);
+          const contactsOnly = section.departments.every((dep) =>
+            dep.groups.every((g) => !g.people.length),
+          );
           return (
             <section
               key={section.id}
@@ -177,9 +201,38 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
                 <h2 id={`${section.id}-title`} className="heading-display text-section text-copy">
                   {section.title}
                 </h2>
+                {section.office ? (
+                  <span className="text-[clamp(0.75rem,0.86vw,0.9375rem)] font-medium text-ink-muted">
+                    {section.office}
+                  </span>
+                ) : null}
               </div>
 
-              {flat ? (
+              {section.externalLink ? (
+                <div className="py-[clamp(1.75rem,3vw,3.5rem)]">
+                  <ArrowLink href={section.externalLink.href} external>
+                    {section.externalLink.label}
+                  </ArrowLink>
+                </div>
+              ) : contactsOnly ? (
+                // Departments that list only a contact address: a row of cards, not a long stack.
+                <ul className="mt-[clamp(1.5rem,2.4vw,2.75rem)] grid gap-x-[clamp(1.5rem,3vw,3.5rem)] gap-y-[clamp(1.5rem,2.4vw,2.75rem)] sm:grid-cols-2 lg:grid-cols-3">
+                  {section.departments.map((dep) => (
+                    <li key={dep.title}>
+                      <h3 className="heading-display text-card text-copy">{dep.title}</h3>
+                      {dep.office ? (
+                        <p className="mt-1 text-[clamp(0.75rem,0.86vw,0.9375rem)] font-medium text-ink-muted">
+                          {dep.office}
+                        </p>
+                      ) : null}
+                      <Emails
+                        emails={dep.groups.flatMap((g) => g.emails)}
+                        className="mt-[clamp(0.75rem,1.2vw,1.25rem)]"
+                      />
+                    </li>
+                  ))}
+                </ul>
+              ) : flat ? (
                 <ul
                   className={`mt-[clamp(1.5rem,2.4vw,2.75rem)] sm:grid-cols-2 lg:grid-cols-3 ${peopleGrid}`}
                 >
@@ -205,9 +258,12 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
                         className="grid gap-y-5 py-[clamp(1.75rem,3vw,3.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-[clamp(2rem,4vw,5rem)]"
                       >
                         <header className="md:sticky md:top-28 md:self-start">
-                          <h3 className="heading-display text-card text-copy">
-                            {dep.title}
-                          </h3>
+                          <h3 className="heading-display text-card text-copy">{dep.title}</h3>
+                          {dep.office ? (
+                            <p className="mt-1 text-[clamp(0.75rem,0.86vw,0.9375rem)] font-medium text-ink-muted">
+                              {dep.office}
+                            </p>
+                          ) : null}
                           <Emails emails={emails} className="mt-2" />
                         </header>
                         <div className="space-y-[clamp(1.75rem,2.6vw,2.75rem)]">
@@ -236,6 +292,8 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
     </div>
   );
 }
+
+const OFFICE_ORDER = ["Oslo", "Singapore", "Dubai", "Tokyo", "Manila"];
 
 const peopleGrid = "grid gap-x-[clamp(1.5rem,3vw,3.5rem)] gap-y-[clamp(1.25rem,1.8vw,2rem)]";
 

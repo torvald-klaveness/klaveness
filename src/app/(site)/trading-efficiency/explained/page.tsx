@@ -179,7 +179,7 @@ export default function TradingEfficiencyExplainedPage() {
               id="te-definition-title"
               eyebrow="The definition"
               title="Looking beyond the single ship or voyage."
-              lead="Trading efficiency is about how decisions across companies affect the total cost of moving cargo by sea. Here, “trading” means moving goods by sea between markets."
+              lead="Trading efficiency is created when incentives are aligned across multiple players, lowering the total cost and emissions of moving cargo. Here, “trading” means moving goods by sea between markets."
               className="max-w-[62rem]"
             />
             <ol className="te-flow">
@@ -268,12 +268,16 @@ export default function TradingEfficiencyExplainedPage() {
         </section>
 
         {/* 4 What it looks like: each loss and its explanation on one row */}
-        <section id="te-leaks" aria-labelledby="te-leaks-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
+        <section
+          id="te-leaks"
+          aria-labelledby="te-leaks-title"
+          className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
+        >
           <div className="container-site">
             <Heading
               id="te-leaks-title"
               eyebrow="What it looks like"
-              title="Local optimization creates system inefficiencies."
+              title="Local optimization creates systemic inefficiencies."
               lead="Each party makes sensible choices for its own part of the chain. Between the handovers, time, money and emissions are lost."
             />
             <dl className="mt-[clamp(2.5rem,4.4vw,5rem)] border-b border-grey-50/70">
@@ -284,9 +288,7 @@ export default function TradingEfficiencyExplainedPage() {
                 >
                   <dt className="flex items-baseline gap-[clamp(1rem,1.6vw,1.75rem)]">
                     <span className="text-eyebrow font-medium text-orange-ink">{num(i)}</span>
-                    <span className="heading-display text-card text-copy">
-                      {l.title}
-                    </span>
+                    <span className="heading-display text-card text-copy">{l.title}</span>
                   </dt>
                   <dd className="text-body font-light text-pretty text-copy">{l.text}</dd>
                 </div>
