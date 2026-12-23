@@ -204,7 +204,7 @@ export const aboutPage = {
       "This vision continues to guide our investments, our businesses, and the solutions we bring to market.",
     ],
     link: {
-      label: "Read about our corporate direction.",
+      label: "Learn more about Trading Efficiency",
       href: "/trading-efficiency",
     },
     dimensionsTitle: "What it means to us",

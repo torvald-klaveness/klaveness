@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 
 import { TimelineCarousel } from "@/components/about/TimelineCarousel";
 import { ValuesExplorer } from "@/components/about/ValuesExplorer";
@@ -85,14 +84,9 @@ export default function AboutUsPage() {
               </p>
               <div className="reveal reveal-delay-1 space-y-[1.15em]">
                 <Paragraphs items={vision.paragraphs} className="space-y-[1.15em]" />
-                <p className="text-body font-light">
-                  <Link
-                    href={vision.link.href}
-                    className="font-normal text-orange-ink underline underline-offset-4 transition-colors duration-300 hover:text-navy"
-                  >
-                    {vision.link.label}
-                  </Link>
-                </p>
+                <ArrowLink href={vision.link.href} className="mt-[clamp(0.5rem,1vw,1.25rem)]">
+                  {vision.link.label}
+                </ArrowLink>
               </div>
             </div>
           </div>

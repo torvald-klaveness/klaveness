@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import officeDubai from "@/assets/images/contact/office-dubai.webp";
 import officesHero from "@/assets/images/contact/offices-hero.webp";
 import officeManila from "@/assets/images/contact/office-manila.webp";
-import officeOslo from "@/assets/images/contact/office-oslo.webp";
+import officeOslo from "@/assets/images/contact/office-oslo-sign.jpg";
 import officeSingapore from "@/assets/images/contact/office-singapore.webp";
 import officeTokyo from "@/assets/images/contact/office-tokyo.webp";
 import worldImage from "@/assets/images/home/world-at-night.webp";
@@ -39,13 +39,13 @@ export const officesPage = {
   meta: {
     title: "Offices",
     description:
-      "Torvald Klaveness has a global presence with offices in Oslo, Dubai, Singapore, Tokyo, and Manila. Addresses, switchboards and emails.",
+      "Torvald Klaveness has a global presence with offices in Oslo, Singapore, Dubai, Tokyo, and Manila. Addresses, switchboards and emails.",
   },
   hero: {
     eyebrow: "Offices",
     statement: [
       { text: "Torvald Klaveness has a global presence with offices in " },
-      { text: "Oslo, Dubai, Singapore, Tokyo, and Manila", strong: true },
+      { text: "Oslo, Singapore, Dubai, Tokyo, and Manila", strong: true },
     ] satisfies RichLine,
     image: officesHero,
   },
@@ -65,8 +65,8 @@ export const officesPage = {
       switchboard: { label: "+47 22 52 60 00", tel: "+4722526000" },
       email: "administration@klaveness.com",
       image: officeOslo,
-      imageAlt: "The Klaveness headquarters building at Drammensveien 260 in Oslo",
-      imagePosition: "72% 50%",
+      imageAlt: "The Torvald Klaveness logo and name on the corner of an office building",
+      imagePosition: "50% 40%",
     },
     {
       city: "Singapore",
@@ -91,10 +91,7 @@ export const officesPage = {
       id: "dubai",
       title: "Dubai, United Arab Emirates",
       area: "United Arab Emirates",
-      entities: [
-        "Klaveness Asia Pte. Ltd. (FZ Branch)",
-        "Klaveness Combination Carriers (FZ Branch)",
-      ],
+      entities: ["Klaveness Asia Pte. Ltd. (FZ Branch)"],
       paragraphs: [],
       visiting: [
         "Unit 2201, Saba Tower 1, Cluster E",
