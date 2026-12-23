@@ -25,6 +25,9 @@ const CATEGORY_ORDER = [
   "People & careers",
 ];
 
+/** Categories that articles can carry but that are not offered as a filter on the Newsroom. */
+const HIDDEN_FILTERS = new Set(["KCC"]);
+
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -64,6 +67,9 @@ function parseArticle(raw: string, file: string, snapshot: NewsSnapshot): NewsAr
   if (!SLUG_PATTERN.test(slug)) throw new Error(`"slug" must be lowercase words joined by hyphens`);
   const date = required("publishedAt");
   if (!DATE_PATTERN.test(date)) throw new Error(`"publishedAt" must look like 2026-10-19`);
+  const updated = text("updatedAt") || undefined;
+  if (updated && !DATE_PATTERN.test(updated))
+    throw new Error(`"updatedAt" must look like 2026-10-19`);
   const body = match[2].trim();
   if (!body) throw new Error("the article has no text");
 
@@ -84,8 +90,10 @@ function parseArticle(raw: string, file: string, snapshot: NewsSnapshot): NewsAr
     title: required("title"),
     description: text("description"),
     date,
+    updated,
     categories,
     cover,
+    hideCoverInArticle: data.coverInArticle === false,
     body,
     file,
   };
@@ -164,6 +172,7 @@ export function getNewsCategories(articles: NewsArticle[]): NewsCategory[] {
     return index === -1 ? CATEGORY_ORDER.length : index;
   };
   return [...counts]
+    .filter(([name]) => !HIDDEN_FILTERS.has(name))
     .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
     .map(([name, count]) => ({ name, slug: categorySlug(name), count }));
 }

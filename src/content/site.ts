@@ -46,17 +46,14 @@ export const mainNav: NavItem[] = [
     href: "/about/about-us",
     children: [
       { label: "About us", href: "/about/about-us" },
-      { label: "Governance", href: "/about/governance" },
-      { label: "Leadership team", href: "/about/executive-committee" },
-      { label: "Board of directors", href: "/about/board-of-directors" },
+      { label: "Leadership", href: "/about/leadership" },
       { label: "Financials", href: "/about/financials" },
-      { label: "Compliance", href: "/about/compliance" },
+      { label: "Transparency", href: "/about/transparency" },
     ],
   },
   {
     label: "Companies",
     href: "/companies",
-    menuOnly: true,
     // Same as the current site: these companies have their own websites.
     children: [
       {
@@ -66,34 +63,37 @@ export const mainNav: NavItem[] = [
       },
       { label: "Klaveness Digital", href: "https://www.klavenessdigital.com", external: true },
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
-      // Formerly Klaveness Holding (client, Oct 2026).
-      { label: "Klaveness Finance", href: "/companies/klaveness-finance" },
-    ],
-  },
-  { label: "Trading Efficiency", href: "/trading-efficiency" },
-  {
-    label: "Sustainability",
-    href: "/sustainability",
-    children: [
-      { label: "Sustainability", href: "/sustainability" },
-      { label: "ESG priority", href: "/sustainability/esg-priorities" },
-      { label: "Our stakeholders", href: "/sustainability/stakeholders" },
+      { label: "Klaveness Finans", href: "/companies/klaveness-finans" },
+      { label: "Barklav", href: "https://barklav.ro/", external: true },
     ],
   },
   {
-    label: "News",
-    href: "/news",
-    description: "Stories, announcements and insights from across the group.",
-  },
-  {
-    label: "Careers",
+    label: "Our people",
     href: "/careers",
     children: [
       { label: "Careers", href: "/careers" },
       { label: "Working with us", href: "/careers/working-with-us" },
-      { label: "Life at Klaveness", href: "/careers/life-at-klaveness" },
       { label: "Meet our people", href: "/careers/meet-our-people" },
       { label: "Vacancies", href: "/careers/vacancies" },
+    ],
+  },
+  {
+    label: "Sustainability",
+    href: "/sustainability",
+    children: [
+      { label: "Overview", href: "/sustainability" },
+      { label: "ESG priorities", href: "/sustainability/esg-priorities" },
+      { label: "Our stakeholders", href: "/sustainability/stakeholders" },
+      { label: "Our partners", href: "/sustainability/partners" },
+    ],
+  },
+  {
+    label: "Newsroom",
+    href: "/news",
+    description: "Stories, announcements and insights from across the Group.",
+    children: [
+      { label: "Newsroom", href: "/news" },
+      { label: "Subscribe", href: "/news#subscribe" },
     ],
   },
   {
@@ -101,10 +101,19 @@ export const mainNav: NavItem[] = [
     href: "/contact/offices",
     children: [
       { label: "Offices", href: "/contact/offices" },
-      { label: "Team", href: "/contact/team" },
+      { label: "Team directory", href: "/contact/team" },
     ],
   },
 ];
+
+/**
+ * A hub: one topic with several pages that share a sub-menu. Shown as a button
+ * after Contact in the header (and last in the mobile menu).
+ */
+export const hubLink: NavLink = {
+  label: "Trading Efficiency",
+  href: "/trading-efficiency",
+};
 
 export const legalNav: NavLink[] = [
   { label: "Legal notice", href: "/legal-notice" },

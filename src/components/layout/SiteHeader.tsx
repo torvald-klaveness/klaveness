@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Logo } from "@/components/brand/Logo";
 import { ArrowRight } from "@/components/icons";
 import { NavAnchor } from "@/components/ui/NavAnchor";
-import { type NavItem, mainNav, site } from "@/content/site";
+import { type NavItem, hubLink, mainNav, site } from "@/content/site";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -20,24 +20,17 @@ const inSection = (pathname: string, item: NavItem) =>
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   // Desktop dropdown closed by a click on one of its links, until the pointer leaves.
   const [dismissed, setDismissed] = useState<string | null>(null);
-  const lastY = useRef(0);
 
-  // Solid background once the page scrolls; tuck the bar away while scrolling
-  // down through content and bring it back on any upward scroll.
+  // Solid background once the page scrolls. The bar stays in place whichever way you scroll.
   useEffect(() => {
     let frame = 0;
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 24);
-        if (y <= 480 || y < lastY.current - 4) setHidden(false);
-        else if (y > lastY.current + 4) setHidden(true);
-        lastY.current = y;
+        setScrolled(window.scrollY > 24);
       });
     };
     onScroll();
@@ -68,12 +61,17 @@ export function SiteHeader() {
 
   const solid = scrolled && !menuOpen;
 
+  // Tell sticky page elements (the section sub-menus) where the header ends, so
+  // they sit just below it when it is showing and move to the top when it tucks away.
+  const headerShown = solid;
+  useEffect(() => {
+    document.documentElement.style.setProperty("--header-offset", headerShown ? "4.5rem" : "0px");
+  }, [headerShown]);
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color,box-shadow,color] duration-500 ease-out-expo ${
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
-        } ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ease-out-expo ${
           solid
             ? "bg-white/90 text-ink shadow-[0_1px_0_rgb(0_20_70/0.08)] backdrop-blur-xl backdrop-saturate-150"
             : "bg-transparent text-white"
@@ -87,20 +85,21 @@ export function SiteHeader() {
         </a>
 
         <div
-          className={`flex items-center justify-between px-6 transition-[height] duration-500 ease-out-expo md:px-[clamp(2.5rem,4.2vw,5rem)] ${
+          className={`container-site flex items-center justify-between transition-[height] duration-500 ease-out-expo ${
             solid ? "h-[4.5rem]" : "h-20 md:h-[clamp(6rem,9.4vw,11.25rem)]"
           }`}
         >
           <Link href="/" aria-label={`${site.name} — home`} className="relative z-10 shrink-0">
+            {/* The full logo: the mark with the Torvald Klaveness name. */}
             <Logo
               variant="stacked"
-              className="h-8 w-auto md:h-[clamp(2.25rem,2.45vw,2.95rem)]"
+              className="h-8 w-auto md:h-[clamp(2.125rem,2.5vw,3rem)]"
               title={site.name}
             />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="-mr-[clamp(0.875rem,1.5vw,1.75rem)] flex items-center gap-1">
               {mainNav.map((item) => {
                 const active = inSection(pathname, item);
                 return (
@@ -179,6 +178,25 @@ export function SiteHeader() {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href={hubLink.href}
+                  aria-current={
+                    isActive(pathname, hubLink.href)
+                      ? pathname === hubLink.href
+                        ? "page"
+                        : "true"
+                      : undefined
+                  }
+                  className={`ml-[clamp(0.5rem,1vw,1.25rem)] inline-flex h-10 items-center gap-2 rounded-full border px-[clamp(0.875rem,1.2vw,1.5rem)] text-[clamp(0.875rem,0.9375vw,1.125rem)] font-medium transition-colors duration-300 hover:bg-orange hover:text-white ${
+                    isActive(pathname, hubLink.href)
+                      ? "border-orange bg-orange/15"
+                      : "border-orange/70"
+                  }`}
+                >
+                  {hubLink.label}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -291,6 +309,14 @@ function MobileMenu({
               )}
             </li>
           ))}
+          <li>
+            <Link
+              href={hubLink.href}
+              className="heading-display flex items-center gap-3 py-5 text-[1.75rem]"
+            >
+              {hubLink.label}
+            </Link>
+          </li>
         </ul>
 
         <div className="mt-auto pt-12 text-sm text-white/60">

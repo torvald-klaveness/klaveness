@@ -1,8 +1,9 @@
 import type { StaticImageData } from "next/image";
 
 import officeDubai from "@/assets/images/contact/office-dubai.webp";
+import officesHero from "@/assets/images/contact/offices-hero.webp";
 import officeManila from "@/assets/images/contact/office-manila.webp";
-import officeOslo from "@/assets/images/contact/office-oslo.webp";
+import officeOslo from "@/assets/images/contact/office-oslo-sign.jpg";
 import officeSingapore from "@/assets/images/contact/office-singapore.webp";
 import officeTokyo from "@/assets/images/contact/office-tokyo.webp";
 import worldImage from "@/assets/images/home/world-at-night.webp";
@@ -10,7 +11,7 @@ import type { RichLine } from "@/content/types";
 
 export const contactPages = {
   offices: { label: "Offices", href: "/contact/offices" },
-  team: { label: "Team", href: "/contact/team" },
+  team: { label: "Team directory", href: "/contact/team" },
 } as const;
 
 export type OfficeDetail = {
@@ -38,34 +39,34 @@ export const officesPage = {
   meta: {
     title: "Offices",
     description:
-      "Torvald Klaveness has a global presence with offices in Oslo, Dubai, Singapore, Tokyo, and Manila. Addresses, switchboards and emails.",
+      "Torvald Klaveness has a global presence with offices in Oslo, Singapore, Dubai, Tokyo, and Manila. Addresses, switchboards and emails.",
   },
   hero: {
     eyebrow: "Offices",
     statement: [
       { text: "Torvald Klaveness has a global presence with offices in " },
-      { text: "Oslo, Dubai, Singapore, Tokyo, and Manila", strong: true },
+      { text: "Oslo, Singapore, Dubai, Tokyo, and Manila", strong: true },
     ] satisfies RichLine,
-    image: officeOslo,
+    image: officesHero,
   },
   offices: [
     {
       city: "Oslo",
       id: "oslo",
-      title: "Headquarters - Oslo, Norway",
+      title: "Oslo, Norway (headquarters)",
       area: "Headquarters",
       entities: [],
       paragraphs: [
         "Torvald Klaveness’ corporate head office is located in Oslo, Norway.",
-        "The management and support of our global activities, as well as day-to-day activities within commercial management, ship owning and ship management, are carried out from our office in Drammensveien 260, 0283 Oslo.",
+        "The management and support of our global activities, as well as day-to-day activities within investment, commercial management and ship management, are carried out from our office in Drammensveien 260, 0283 Oslo.",
       ],
       visiting: ["Drammensveien 260", "NO – 0283 Oslo, Norway"],
       postal: ["P.O.Box 182 Skøyen", "NO – 0212 Oslo, Norway"],
       switchboard: { label: "+47 22 52 60 00", tel: "+4722526000" },
       email: "administration@klaveness.com",
       image: officeOslo,
-      imageAlt: "The Klaveness headquarters building at Drammensveien 260 in Oslo",
-      imagePosition: "72% 50%",
+      imageAlt: "The Torvald Klaveness logo and name on the corner of an office building",
+      imagePosition: "50% 40%",
     },
     {
       city: "Singapore",
@@ -88,12 +89,9 @@ export const officesPage = {
     {
       city: "Dubai",
       id: "dubai",
-      title: "Dubai, UAE",
+      title: "Dubai, United Arab Emirates",
       area: "United Arab Emirates",
-      entities: [
-        "Klaveness Asia Pte. Ltd. (FZ Branch)",
-        "Klaveness Combination Carriers (FZ Branch)",
-      ],
+      entities: ["Klaveness Asia Pte. Ltd. (FZ Branch)"],
       paragraphs: [],
       visiting: [
         "Unit 2201, Saba Tower 1, Cluster E",
@@ -123,7 +121,7 @@ export const officesPage = {
     {
       city: "Manila",
       id: "manila",
-      title: "The Philippines, Manila",
+      title: "Manila, Philippines",
       area: "Philippines",
       entities: ["Klaveness Shore Services Inc."],
       paragraphs: [
@@ -145,12 +143,12 @@ export const officesPage = {
 /* Content from klaveness.com/team. */
 export const teamPage = {
   meta: {
-    title: "Team",
+    title: "Team directory",
     description:
-      "Find your department from our team across the world: Klaveness Finance, Klaveness Combination Carriers, Klaveness Digital, Klaveness Dry Bulk and Klaveness Shore Services.",
+      "Find your department from our team across the world: Klaveness Finance, Klaveness Dry Bulk and Klaveness Shore Services.",
   },
   hero: {
-    eyebrow: "Team",
+    eyebrow: "Team directory",
     statement: [
       // Client (Oct 2026): "150+" is the whole group, not everyone listed here, so no number.
       { text: "Find your department from our " },

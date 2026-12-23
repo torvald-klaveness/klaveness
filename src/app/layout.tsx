@@ -1,11 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Literata, Source_Sans_3 } from "next/font/google";
 
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import { isIndexable } from "@/lib/indexing";
-import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { site } from "@/content/site";
 
 import "./globals.css";
@@ -34,16 +31,6 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
-  keywords: [
-    "Klaveness",
-    "Torvald Klaveness",
-    "shipping",
-    "maritime",
-    "dry bulk",
-    "combination carriers",
-    "decarbonization",
-    "maritime digital solutions",
-  ],
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -75,12 +62,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${sourceSans.variable} ${literata.variable}`}
     >
       <body className="flex min-h-svh flex-col">
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-        <SiteHeader />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        {children}
+        <CookieBanner />
       </body>
     </html>
   );

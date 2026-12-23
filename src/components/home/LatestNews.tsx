@@ -9,7 +9,7 @@ export async function LatestNews() {
   if (!articles.length) return null;
 
   return (
-    <section aria-labelledby="news-title" className="pt-24 pb-32 md:pt-32 md:pb-44">
+    <section aria-labelledby="news-title" className="pt-12 pb-32 md:pt-16 md:pb-44">
       <div className="container-site">
         <div className="reveal flex items-end justify-between gap-6">
           <Eyebrow as="h2" id="news-title">

@@ -1,15 +1,34 @@
 import baumarineFleetImage from "@/assets/images/companies/baumarine/fleet.webp";
 import baumarineHeroImage from "@/assets/images/companies/baumarine/hero-propeller.webp";
 import baumarineTeamImage from "@/assets/images/companies/baumarine/michael-jorgensen-waterfront.webp";
-import baumarineImage from "@/assets/images/companies/klaveness-dry-bulk/baumarine-mv-barramundi.webp";
+import ignacioPizarroImage from "@/assets/images/companies/klaveness-dry-bulk/ignacio-pizarro.jpg";
+import jitenMehraImage from "@/assets/images/companies/klaveness-dry-bulk/jiten-mehra.webp";
+import peterBekkestadImage from "@/assets/images/companies/klaveness-dry-bulk/peter-bekkestad.webp";
+import petterMarkussenImage from "@/assets/images/companies/klaveness-dry-bulk/petter-markussen.webp";
+import michaelJorgensenImage from "@/assets/images/companies/klaveness-dry-bulk/michael-jorgensen.webp";
+import charteringHeroImage from "@/assets/images/companies/klaveness-dry-bulk/chartering-grain-loading.webp";
 import heroImage from "@/assets/images/companies/klaveness-dry-bulk/hero-operations.webp";
-import marketManagerImage from "@/assets/images/companies/klaveness-dry-bulk/market-manager.webp";
-import teamImage from "@/assets/images/companies/klaveness-dry-bulk/team-and-logo.webp";
+import kdbHeroImage from "@/assets/images/home/klaveness-dry-bulk.webp";
+import teamImage from "@/assets/images/companies/klaveness-dry-bulk/colleague-at-screens.webp";
 import financeHeroImage from "@/assets/images/companies/klaveness-finance/hero.webp";
 import financeInvestmentImage from "@/assets/images/companies/klaveness-finance/investment.webp";
-import financeTeamImage from "@/assets/images/companies/klaveness-finance/team.webp";
-import type { PersonSlug } from "@/content/leadership";
+import scoutdiLogo from "@/assets/images/companies/klaveness-finance/scoutdi-logo-white.png";
+import stainlessTankersLogo from "@/assets/images/companies/klaveness-finance/stainless-tankers-logo-white.png";
+import financeTeamImage from "@/assets/images/companies/klaveness-finance/notebook.webp";
+import { people, type PersonSlug } from "@/content/leadership";
 import type { RichLine } from "@/content/types";
+
+/**
+ * Klaveness Dry Bulk as a hub: its pages share one sub-menu under each hero,
+ * so the section reads as a site within the site. Overview is set in a heavier weight.
+ */
+export const dryBulkHub = {
+  pages: [
+    { label: "Overview", href: "/companies/klaveness-dry-bulk" },
+    { label: "Klaveness Chartering", href: "/companies/klaveness-dry-bulk/chartering" },
+    { label: "Baumarine by Klaveness", href: "/companies/klaveness-dry-bulk/baumarine" },
+  ],
+} as const;
 
 /*
  * Content from the current klaveness.com/businesses/klaveness-dry-bulk page,
@@ -28,16 +47,17 @@ export const dryBulkPage = {
       { text: "Smarter operations through " },
       { text: "collaboration and innovation", strong: true },
     ] satisfies RichLine,
-    image: heroImage,
+    image: kdbHeroImage,
   },
   intro: {
+    eyebrow: "Our business",
     title: "Much more than your traditional operator",
     paragraphs: [
       "At Klaveness Dry Bulk, we believe that commercial shipping can be smarter, more collaborative, and deliver greater value across the maritime ecosystem.",
       "Yet the reality is that freight markets are highly competitive, where standard contracts and price-driven decisions often dominate. In this environment, differentiation can be limited and value is easily lost.",
     ],
     approach: {
-      heading: "Our approach is different.",
+      heading: "Our approach is different",
       points: [
         "We offer alternative freight structures that go beyond traditional market contracts.",
         "We combine market expertise with digital enablement to reduce trading inefficiencies.",
@@ -46,8 +66,76 @@ export const dryBulkPage = {
     },
     closing:
       "As a leading operator in the global dry bulk industry and manager of the world’s largest Panamax pool, we aim to align cargo and vessel economics through disciplined execution and differentiated structures.",
+    image: heroImage,
+    imageAlt: "Klaveness Dry Bulk colleagues discussing market data on large screens in the operations room",
+  },
+  management: {
+    eyebrow: "Leadership",
+    title: "Management team",
+    people: [
+      {
+        name: "Michael Jørgensen",
+        role: "Executive Vice President, Head of Dry Bulk",
+        office: "Singapore",
+        image: michaelJorgensenImage,
+        imageAlt: "Portrait of Michael Jørgensen",
+        focus: "50% 50%",
+      },
+      {
+        name: "Jiten Mehra",
+        role: "Vice President, Head of Dry Bulk Operations",
+        office: "Singapore",
+        image: jitenMehraImage,
+        imageAlt: "Portrait of Jiten Mehra, smiling, in a dark jacket and white shirt",
+        focus: "50% 50%",
+      },
+      {
+        name: "Peter Bekkestad",
+        role: "Vice President, Head of Financial Trading and Bunker",
+        office: "Dubai",
+        image: peterBekkestadImage,
+        imageAlt: "Portrait of Peter Bekkestad in a dark jacket and striped shirt",
+        focus: "50% 50%",
+      },
+      {
+        name: "Petter Markussen",
+        role: "Vice President, Head of Performance, Risk and Finance",
+        office: "Oslo",
+        image: petterMarkussenImage,
+        imageAlt: "Portrait of Petter Markussen, smiling, in a dark jacket and light-blue shirt",
+        focus: "50% 50%",
+      },
+    ],
+  },
+  innovation: {
+    eyebrow: "Digital innovation",
+    title: "Innovation is in our DNA",
+    paragraphs: [
+      "Since 1946, Klaveness has looked for better ways of doing things. At Klaveness Dry Bulk, that means questioning how freight is planned, traded and carried: keeping what works, challenging what doesn’t, and looking for solutions that last rather than quick fixes.",
+      "Much of this starts with our customers. In dedicated workshops, we sit down with cargo owners and shipowners to look at the full life of a freight decision, from early planning and documentation to freight structures and their financial impact, and to find where value is being lost.",
+      "Internally, BulkView is our sandbox for testing new ideas in practice. Tools such as Trading Optimizer help our chartering teams understand market dynamics and adjust their strategies, and when an idea proves its value beyond a single use, it is developed further, as Pre-Vetting was when it moved from Klaveness Dry Bulk to Klaveness Digital.",
+    ],
     image: teamImage,
-    imageAlt: "Klaveness Dry Bulk colleagues talking in front of the operations screens",
+    imageAlt:
+      "A Klaveness Dry Bulk colleague working at his desk, with market dashboards and a weather map on his screens",
+  },
+} as const;
+
+/* Klaveness Chartering: the "Our services" section of the Klaveness Dry Bulk page, as its own page. */
+export const charteringPage = {
+  meta: {
+    title: "Klaveness Chartering",
+    description:
+      "Klaveness Chartering delivers freight solutions to cargo owners and shipowners across the global dry bulk market, with 80 years of experience.",
+  },
+  hero: {
+    eyebrow: "Klaveness Chartering",
+    statement: [
+      { text: "Freight solutions for " },
+      { text: "cargo owners and shipowners", strong: true },
+      { text: " across the global dry bulk market" },
+    ] satisfies RichLine,
+    image: charteringHeroImage,
   },
   services: {
     eyebrow: "Our services",
@@ -79,27 +167,6 @@ export const dryBulkPage = {
       },
     ] satisfies RichLine,
   },
-  baumarine: {
-    title: "Baumarine by Klaveness",
-    paragraphs: [
-      "Baumarine is our global Panamax and Kamsarmax pool and strategic platform for shipowners in volatile freight markets.",
-      "Through scale, collaboration and data driven insight, we offer owners an alternative to traditional employment structures, putting owners back in control of their assets.",
-    ],
-    link: { label: "Explore Baumarine", href: "/companies/klaveness-dry-bulk/baumarine" },
-    image: baumarineImage,
-    imageAlt: "A bulk carrier on the horizon at sunset, framed by dark cliffs",
-  },
-  innovation: {
-    title: "Innovation is in our DNA",
-    paragraphs: [
-      "Klaveness Dry Bulk developed its ‘Market Manager’ initiative to improve freight decision making and increase transparency in bulk shipping markets. What began as an internal innovation soon became a market facing digital solution.",
-      "Today, these products are fully owned and developed by Klaveness Digital, the digital arm of Torvald Klaveness that focuses on delivering decision-support software solutions for the global maritime industry.",
-      "We are proud of what we built at Klaveness Dry Bulk and the role it has played in strengthening freight decision-making for industrial clients. As ‘Market Manager’ continues to live and evolve within Klaveness Digital, we remain committed to advancing digital innovation across our commercial platform.",
-    ],
-    link: { label: "Explore Klaveness Digital", href: "https://www.klavenessdigital.com" },
-    image: marketManagerImage,
-    imageAlt: "Tablet showing the Market Manager dashboard with freight charts",
-  },
 } as const;
 
 /*
@@ -108,12 +175,12 @@ export const dryBulkPage = {
  */
 export const baumarinePage = {
   meta: {
-    title: "Baumarine",
+    title: "Baumarine by Klaveness",
     description:
       "Baumarine, the largest dry bulk Panamax and Kamsarmax pool worldwide, connects shipowners globally. Through close collaboration, scale, and advanced data analytics, we put owners back in control of their assets.",
   },
   hero: {
-    eyebrow: "Baumarine",
+    eyebrow: "Baumarine by Klaveness",
     statement: [
       { text: "Klaveness is " },
       { text: "the pioneer in pools", strong: true },
@@ -124,17 +191,19 @@ export const baumarinePage = {
     image: baumarineHeroImage,
   },
   intro: {
+    eyebrow: "Our pool",
     title: "Tradition meets innovation in the world of dry bulk shipping",
     paragraphs: [
       "In 1963, the first shipping pool ever was created by shipping visionary Mr. Torvald Klaveness. The idea was spun out of his belief in providing cost-efficient and predictable transport services to his customers, and finding new and creative ways to do so.",
       "In Klaveness we believe in partnerships and collaboration and Baumarine, the largest dry bulk Panamax and Kamsarmax pool worldwide, is our flagship brand, connecting shipowners globally by leveraging our extensive market and industry expertise. In a volatile market where charterers often dictate timing, we empower owners by offering a compelling alternative.",
       "Through close collaboration, scale, and advanced data analytics, we put owners back in control of their assets. Our dedicated operations team ensures the preservation of your valuable assets and the well-being of your crew. We strive to be your trusted partner and closest ally throughout the decision-making process, providing guidance on purchase, employment alternatives, earnings potential, and asset sales.",
-      "Welcome to Baumarine, where we truly believe in being Stronger Together!",
+      "Welcome to Baumarine, where we truly believe in being Stronger Together.",
     ],
     image: baumarineTeamImage,
     imageAlt: "Michael Jørgensen walking and laughing with a colleague by the waterfront",
   },
   valueProposition: {
+    eyebrow: "Value proposition",
     title: "Our unique value proposition to shipowners",
     // Bold lead phrases as on the current page.
     points: [
@@ -170,59 +239,93 @@ export const baumarinePage = {
       },
       { text: "Stronger Together", strong: true },
     ] satisfies RichLine,
-    // Same address as the current page's "contact the team" button.
-    contact: { label: "Contact the team", href: "mailto:ipi@klaveness.com" },
+  },
+  contact: {
+    title: "Contact",
+    name: "Ignacio Pizarro",
+    role: "VP, Global Head of Partner Relations, Baumarine by Klaveness",
+    email: "ipi@klaveness.com",
+    image: ignacioPizarroImage,
+    imageAlt: "Portrait of Ignacio Pizarro, smiling, in a navy jacket and striped shirt",
   },
 } as const;
 
 /*
- * Klaveness Finance (formerly Klaveness Holding, moved from About to Companies).
- * Client's revised text, October 2026.
+ * Klaveness Finans (formerly Klaveness Holding, moved from About to Companies).
+ * Client's revised text, December 2026.
  */
 export const financePage = {
   meta: {
-    title: "Klaveness Finance",
+    title: "Klaveness Finans",
     description:
-      "Klaveness Finance provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio, and invests across the maritime and energy sectors.",
+      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets. Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
   },
   hero: {
-    eyebrow: "Klaveness Finance",
+    eyebrow: "Klaveness Finans",
     statement: [
-      { text: "Building " },
+      { text: "Investing for " },
       { text: "long-term value", strong: true },
-      { text: " through " },
-      { text: "strategy, ownership, and investment", strong: true },
     ] satisfies RichLine,
     image: financeHeroImage,
   },
   intro: {
+    eyebrow: "Our approach",
     statement:
-      "Klaveness Finance provides strategic direction, capital allocation, and active ownership across the Klaveness portfolio.",
-    body: "Through long-term ownership and disciplined investment management, we support the development of businesses and create financial flexibility for future growth.",
-    image: financeTeamImage,
-    imageAlt: "Two Klaveness colleagues working together in front of a screen",
-  },
-  strategy: {
-    title: "Driving strategy and active ownership",
+      "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets.",
     paragraphs: [
-      "Klaveness Finance is responsible for Group strategy, capital allocation, and investment priorities.",
-      "Working closely with our portfolio companies, we provide active ownership and strategic direction to support long-term growth, helping to strengthen their market positions, develop new opportunities, and create sustainable value over time.",
+      "Our experience and established industry relationships help us identify opportunities where we believe we can create value.",
+      "We take a disciplined approach to investing, with a focus on preserving capital, managing risk and maintaining the flexibility to act when new opportunities arise.",
     ],
+    image: financeTeamImage,
+    imageAlt: "A Torvald Klaveness report lying on a desk next to a laptop",
   },
   investments: {
-    title: "Investing for future growth",
+    eyebrow: "Our portfolio",
+    title: "Our investments",
     paragraphs: [
-      "In addition to our portfolio companies, Klaveness Finance invests in opportunities across the maritime and energy sectors where we can apply our industry expertise and long-term investment approach.",
-      "We also manage a diversified portfolio of liquid financial investments, including equity and fixed income funds. These investments support capital preservation, financial resilience, and flexibility for future strategic opportunities.",
+      "Our portfolio spans different asset classes, markets and sectors, balancing diversified financial investments with more targeted opportunities.",
     ],
     image: financeInvestmentImage,
     imageAlt: "Members of the Klaveness investment team at work in the office",
+    areas: [
+      {
+        title: "Financial investments",
+        paragraphs: [
+          "Our core portfolio consists of equity and fixed-income funds, including actively managed funds and index funds. By investing across different markets, sectors, geographies and currencies, we aim to spread risk and generate returns over time.",
+        ],
+      },
+      {
+        title: "Direct investments",
+        paragraphs: [
+          "We invest directly in selected equities, bonds and companies, particularly within shipping and related sectors where we have extensive experience.",
+          "Our industry knowledge, market insight and established relationships across shipping and financial markets help us identify and evaluate investment opportunities.",
+        ],
+        // White versions of the companies' own logos, for the navy card.
+        holdings: {
+          label: "Selected investments",
+          items: [
+            {
+              name: "Stainless Tankers",
+              href: "https://stainlesstankers.com/",
+              logo: stainlessTankersLogo,
+            },
+            { name: "ScoutDI", href: "https://www.scoutdi.com/", logo: scoutdiLogo },
+          ],
+        },
+      },
+      {
+        title: "Private equity and real estate",
+        paragraphs: [
+          "Our portfolio also includes selected investments in private equity, real estate and other less liquid assets, providing further diversification beyond traditional financial markets.",
+        ],
+      },
+    ],
   },
   team: {
-    title: "Meet our investment team",
-    people: [
-      { slug: "goran-andreassen", email: "gan@klaveness.com" },
-      { slug: "nadia-naess", email: "nan@klaveness.com" },
-    ] satisfies { slug: PersonSlug; email: string }[],
+    title: "Contact",
+    people: [{ slug: "nadia-naess", email: "nan@klaveness.com" }] satisfies {
+      slug: PersonSlug;
+      email: string;
+    }[],
   },
 } as const;
