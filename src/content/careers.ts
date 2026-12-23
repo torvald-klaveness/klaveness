@@ -9,10 +9,12 @@ import heroMeet from "@/assets/images/careers/hero-meet-our-people.webp";
 import heroVacancies from "@/assets/images/careers/hero-vacancies.webp";
 import heroWorking from "@/assets/images/careers/hero-working-with-us.webp";
 import joiningImage from "@/assets/images/careers/joining-our-team.webp";
+import harukiChua from "@/assets/images/careers/people/haruki-chua.webp";
 import kristinaRep from "@/assets/images/careers/people/kristina-rep.webp";
 import magnusNoodt from "@/assets/images/careers/people/magnus-noodt.webp";
 import martinWattum from "@/assets/images/careers/people/martin-wattum.webp";
 import monicaLauritzen from "@/assets/images/careers/people/monica-lauritzen.webp";
+import nadiaNaess from "@/assets/images/about/people/nadia-naess.webp";
 import placeToGrowImage from "@/assets/images/careers/place-to-grow.webp";
 import studentsImage from "@/assets/images/careers/students-and-internships.webp";
 import visionImage from "@/assets/images/careers/vision-and-values.webp";
@@ -70,7 +72,8 @@ export const careersHome = {
       "Through partnerships with educational institutions in Norway and internationally, we offer internships and student opportunities that provide practical experience, industry exposure, and the chance to work alongside experienced professionals.",
     ],
     image: studentsImage,
-    imageAlt: "A smiling Klaveness intern in orange overalls and a hard hat in a ship’s engine room",
+    imageAlt:
+      "A smiling Klaveness intern in orange overalls and a hard hat in a ship’s engine room",
   },
 } as const;
 
@@ -242,6 +245,20 @@ export const meetOurPeople = {
       imageAlt: "Kristina Rep smiling in the Klaveness Digital office",
     },
     {
+      slug: "nadia-naess",
+      name: "Nadia Næss",
+      role: "Chief Investment Officer - Financial Investments, Torvald Klaveness",
+      quote:
+        'We’re not afraid to go against the grain. We like to test new products and strategies, so our "Try a little, learn a lot" motto at Klaveness is definitely something we use a lot.',
+      link: {
+        label: "Read Nadia’s story",
+        href: "/news/living-our-values-craftsmanship-and-curiosity-in-action",
+        external: false,
+      },
+      image: nadiaNaess,
+      imageAlt: "Portrait of Nadia Næss, Chief Investment Officer of Torvald Klaveness",
+    },
+    {
       slug: "martin-wattum",
       name: "Martin Wattum",
       role: "Senior Manager, Head of Energy and Operational Efficiency, KCC",
@@ -268,6 +285,20 @@ export const meetOurPeople = {
       },
       image: monicaLauritzen,
       imageAlt: "Portrait of Monica C. Lauritzen in the Klaveness office",
+    },
+    {
+      slug: "haruki-chua",
+      name: "Haruki Chua",
+      role: "General Manager, Klaveness Japan KK",
+      quote:
+        "Klaveness has a long history in Japan, and as a company, our vision and values resonate strongly with how business is done here — an emphasis on long-term partnerships and shared success.",
+      link: {
+        label: "Read Haruki’s story",
+        href: "/news/japan-is-like-an-iceberg-you-only-see-the-tip-unless-youre-here",
+        external: false,
+      },
+      image: harukiChua,
+      imageAlt: "Portrait of Haruki Chua, General Manager of Klaveness Japan KK",
     },
   ] satisfies Story[],
 } as const;

@@ -22,10 +22,12 @@ export const metadata: Metadata = {
 
 /** Where each photo is cropped, so faces stay in frame in the 4:5 card. */
 const focus: Record<string, string> = {
+  "nadia-naess": "50% 30%",
   "magnus-noodt": "52% 55%",
   "kristina-rep": "50% 35%",
   "martin-wattum": "52% 30%",
   "monica-lauritzen": "50% 25%",
+  "haruki-chua": "50% 30%",
 };
 
 export default function MeetOurPeoplePage() {
