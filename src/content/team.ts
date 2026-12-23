@@ -410,7 +410,7 @@ export const teamSections: TeamSection[] = [
             people: [
               {
                 name: "Sandy Guan",
-                office: "China",
+                office: "Singapore",
                 role: "Port Captain, Chief Representative - China",
                 email: null,
               },
