@@ -121,9 +121,12 @@ export default function KlavenessDryBulkPage() {
         className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
-          <h2 id="management-title" className="reveal heading-display text-section text-copy">
-            {management.title}
-          </h2>
+          <SectionIntro
+            id="management-title"
+            eyebrow={management.eyebrow}
+            title={management.title}
+            className="reveal"
+          />
           <ul
             // Each card spans four shared rows (photo, name, role, office) so they line up across a row.
             className="mt-[clamp(1.75rem,3vw,3.5rem)] grid grid-cols-2 gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-[clamp(2rem,3.4vw,4rem)] md:grid-cols-4"

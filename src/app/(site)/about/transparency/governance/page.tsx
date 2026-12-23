@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PeopleDirectory } from "@/components/about/PeopleDirectory";
-import { sectionY } from "@/components/sustainability/blocks";
+import { SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkedText } from "@/components/ui/LinkedText";
 import { RichText } from "@/components/ui/RichText";
@@ -49,12 +49,12 @@ export default function GovernancePage() {
         className={`scroll-mt-28 ${sectionY}`}
       >
         <div className="container-site grid gap-[clamp(2rem,4vw,5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
-          <h2
+          <SectionIntro
             id="principles-title"
-            className="reveal self-start font-serif text-quote font-light text-pretty text-copy md:sticky md:top-28"
-          >
-            {principles.title}
-          </h2>
+            eyebrow={principles.eyebrow}
+            statement={principles.title}
+            className="reveal self-start md:sticky md:top-28"
+          />
           <ol className="border-b border-grey-50/70">
             {principles.items.map((item, index) => (
               <li

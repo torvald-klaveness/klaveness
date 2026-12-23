@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Fragment } from "react";
 
 import { PageHero } from "@/components/layout/PageHero";
-import { sectionY } from "@/components/sustainability/blocks";
+import { SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { CountUp } from "@/components/ui/CountUp";
 import { DocumentCard } from "@/components/ui/DocumentCard";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -46,9 +46,7 @@ export default function FinancialsPage() {
       >
         <div className="container-site">
           <div className="reveal flex flex-wrap items-end justify-between gap-4">
-            <h2 id="key-financials-title" className="heading-display text-section text-copy">
-              {kf.title}
-            </h2>
+            <SectionIntro id="key-financials-title" eyebrow={kf.eyebrow} title={kf.title} />
             <p className="text-body-sm font-light text-ink-muted">{kf.unit}</p>
           </div>
 
@@ -160,9 +158,12 @@ export default function FinancialsPage() {
         className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
-          <h2 id="reports-title" className="reveal heading-display text-section text-copy">
-            {reports.title}
-          </h2>
+          <SectionIntro
+            id="reports-title"
+            eyebrow={reports.eyebrow}
+            title={reports.title}
+            className="reveal"
+          />
 
           <div className="mt-[clamp(2rem,3.4vw,4rem)] grid gap-[clamp(1.25rem,2.4vw,2.5rem)] lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
             {/* Latest report, featured with its cover */}

@@ -84,7 +84,6 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
         eyebrow="News"
         title={article.title}
         breadcrumb={[{ label: "News", href: "/news" }, { label: article.title }]}
-        image={cover ? { src: cover.src, unoptimized: !cover.optimized } : undefined}
       >
         <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-body-sm font-light text-white/75">
           <time dateTime={article.date}>{formatNewsDate(article.date)}</time>

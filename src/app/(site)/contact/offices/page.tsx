@@ -11,6 +11,7 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { type OfficeDetail, contactPages, mapsHref, officesPage as page } from "@/content/contact";
 import { offices } from "@/content/offices";
 import { sharedOpenGraph } from "@/lib/metadata";
+import { SectionLinks } from "@/components/layout/SectionLinks";
 
 export const metadata: Metadata = {
   title: page.meta.title,
@@ -97,6 +98,8 @@ export default function OfficesPage() {
           last={index === page.offices.length - 1}
         />
       ))}
+
+      <SectionLinks section="contact" current="/contact/offices" />
     </>
   );
 }

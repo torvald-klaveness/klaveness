@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 };
 
 const columns = [
-  { key: "who", label: "Who they are:" },
-  { key: "priorities", label: "Their priorities:" },
-  { key: "engage", label: "How we engage:" },
+  { key: "who", label: "Who they are" },
+  { key: "priorities", label: "Their priorities" },
+  { key: "engage", label: "How we engage" },
 ] as const;
 
 export default function StakeholdersPage() {
@@ -87,7 +87,7 @@ export default function StakeholdersPage() {
                     <dl className="space-y-[clamp(1.25rem,1.8vw,2rem)] px-[clamp(1.25rem,2vw,2.25rem)] pt-[clamp(0.25rem,0.6vw,0.75rem)] pb-[clamp(1.5rem,2.4vw,2.75rem)] md:pl-[calc(clamp(1.25rem,2vw,2.25rem)+clamp(2rem,2.4vw,2.75rem)+clamp(1rem,1.6vw,1.75rem))]">
                       {columns.map((column) => (
                         <div key={column.key}>
-                          <dt className="text-label font-bold text-copy">{column.label}</dt>
+                          <dt className="text-eyebrow font-medium text-ink-muted uppercase">{column.label}</dt>
                           <dd className="mt-[0.4em] text-body font-light text-pretty text-copy">
                             {group[column.key]}
                           </dd>

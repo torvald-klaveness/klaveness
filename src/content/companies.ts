@@ -70,6 +70,7 @@ export const dryBulkPage = {
     imageAlt: "Klaveness Dry Bulk colleagues discussing market data on large screens in the operations room",
   },
   management: {
+    eyebrow: "Leadership",
     title: "Management team",
     people: [
       {
@@ -190,6 +191,7 @@ export const baumarinePage = {
     image: baumarineHeroImage,
   },
   intro: {
+    eyebrow: "Our pool",
     title: "Tradition meets innovation in the world of dry bulk shipping",
     paragraphs: [
       "In 1963, the first shipping pool ever was created by shipping visionary Mr. Torvald Klaveness. The idea was spun out of his belief in providing cost-efficient and predictable transport services to his customers, and finding new and creative ways to do so.",
@@ -201,6 +203,7 @@ export const baumarinePage = {
     imageAlt: "Michael Jørgensen walking and laughing with a colleague by the waterfront",
   },
   valueProposition: {
+    eyebrow: "Value proposition",
     title: "Our unique value proposition to shipowners",
     // Bold lead phrases as on the current page.
     points: [
@@ -266,6 +269,7 @@ export const financePage = {
     image: financeHeroImage,
   },
   intro: {
+    eyebrow: "Our approach",
     statement:
       "At Klaveness Finans, we combine a diversified investment portfolio with deep knowledge of shipping and related markets.",
     paragraphs: [
@@ -276,6 +280,7 @@ export const financePage = {
     imageAlt: "A Torvald Klaveness report lying on a desk next to a laptop",
   },
   investments: {
+    eyebrow: "Our portfolio",
     title: "Our investments",
     paragraphs: [
       "Our portfolio spans different asset classes, markets and sectors, balancing diversified financial investments with more targeted opportunities.",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { esgIconColor, esgIcons } from "@/components/icons/sustainability";
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import { Paragraphs, Photo, SectionIntro, sectionY, split } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { sustainabilityPage as page } from "@/content/sustainability";
@@ -75,9 +75,7 @@ export default function SustainabilityPage() {
             className="md:mt-[clamp(1rem,1.5vw,1.75rem)]"
           />
           <div className="reveal">
-            <Eyebrow as="h2" id="improving-title">
-              {improving.eyebrow}
-            </Eyebrow>
+            <SectionIntro id="improving-title" eyebrow={improving.eyebrow} title={improving.title} />
             <Paragraphs
               items={improving.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -93,9 +91,12 @@ export default function SustainabilityPage() {
         className={`scroll-mt-16 ${sectionY}`}
       >
         <div className="container-site">
-          <Eyebrow as="h2" id="trading-title" className="reveal">
-            {te.eyebrow}
-          </Eyebrow>
+          <SectionIntro
+            id="trading-title"
+            eyebrow={te.eyebrow}
+            title={te.title}
+            className="reveal"
+          />
 
           <Photo
             image={te.image}
@@ -119,12 +120,10 @@ export default function SustainabilityPage() {
         <div className="container-site">
           <div className={`items-start ${split.textImage}`}>
             <div className="reveal">
-              <Eyebrow as="h2" id="esg-title">
-                {esg.eyebrow}
-              </Eyebrow>
+              <SectionIntro id="esg-title" eyebrow={esg.eyebrow} title={esg.title} />
               <Paragraphs
                 items={esg.paragraphs}
-                className="mt-[clamp(2rem,4.4vw,5.25rem)] space-y-[1.15em] md:pr-[4%]"
+                className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em] md:pr-[4%]"
               />
             </div>
             <Photo

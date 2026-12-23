@@ -7,6 +7,7 @@ import { contactPages, teamPage as page } from "@/content/contact";
 import { people, type PersonSlug } from "@/content/leadership";
 import { teamSections } from "@/content/team";
 import { sharedOpenGraph } from "@/lib/metadata";
+import { SectionLinks } from "@/components/layout/SectionLinks";
 
 export const metadata: Metadata = {
   title: page.meta.title,
@@ -53,6 +54,8 @@ export default function TeamPage() {
           />
         </div>
       </section>
+
+      <SectionLinks section="contact" current="/contact/team" />
     </>
   );
 }

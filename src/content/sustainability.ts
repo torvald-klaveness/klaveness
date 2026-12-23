@@ -47,6 +47,7 @@ export const sustainabilityPage = {
   },
   improving: {
     eyebrow: "What it means",
+    title: "More than reducing emissions",
     paragraphs: [
       "For us, improving the nature of shipping means more than reducing emissions. It means conducting business responsibly, protecting the wellbeing of people, and strengthening the long-term resilience of the maritime industry.",
       "We pursue this through innovative business models, new collaborations, and operational excellence working closely with our customers and partners. Our approach guides how we manage risk, engage with stakeholders, develop our people, and contribute to the industry’s transition towards a safer, lower-emission future.",
@@ -55,7 +56,8 @@ export const sustainabilityPage = {
     imageAlt: "Waves breaking on the open sea, seen through a blue porthole",
   },
   tradingEfficiency: {
-    eyebrow: "Trading Efficiency",
+    eyebrow: "Trading efficiency",
+    title: "Efficient trade for more sustainable shipping",
     image: tradingEfficiencyImage,
     imageAlt:
       "Aerial view of a red bulk carrier at sea with a digital data overlay tracing its route",
@@ -68,6 +70,7 @@ export const sustainabilityPage = {
   },
   esg: {
     eyebrow: "Our sustainability priorities",
+    title: "Responsible ownership across the Group",
     paragraphs: [
       "As an owner and investor, Torvald Klaveness has a responsibility to create long-term value while considering the environmental and social impact of our activities and investments.",
       "We set expectations for responsible business conduct across the Group, integrate sustainability-related risks and opportunities into strategy, ownership and capital-allocation decisions, and support our portfolio companies in addressing the issues most relevant to their operations. Operational targets and initiatives are developed and reported by the individual companies responsible for delivering them, while Torvald Klaveness provides strategic direction, oversight and support where relevant.",
@@ -77,7 +80,7 @@ export const sustainabilityPage = {
     pillars: [
       {
         key: "environmental",
-        title: "Environment",
+        title: "Environmental",
         body: "Reducing our environmental footprint through cleaner operations, innovation, and efficient resource use.",
       },
       {

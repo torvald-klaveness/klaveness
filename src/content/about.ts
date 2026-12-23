@@ -337,7 +337,8 @@ export const governancePage = {
     image: governanceHeroImage,
   },
   principles: {
-    title: "The main governance structure and principles are as follows:",
+    eyebrow: "Structure and principles",
+    title: "Our main governance structure and principles",
     items: [
       "Trond Harald Klaveness is the sole owner and Chair of the Board of Rederiaksjeselskapet Torvald Klaveness (RASTK). The RASTK Board of Directors further comprises independent representatives with extensive corporate experience, Christian Rynning-Tønnesen, Rebekka Glasser Herlofsen, Elisabeth Tørstad, and Mehrdad Amini.",
       "Ernst Meyer is the President and CEO of Torvald Klaveness and heads up Klaveness Holding and the Klaveness Executive Committee.",
@@ -370,7 +371,8 @@ export const financialsPage = {
     image: financialsHeroImage,
   },
   keyFinancials: {
-    title: "Key Financials",
+    eyebrow: "Financial performance",
+    title: "Key financials",
     unit: "Figures in USD Million",
     years: [2025, 2024, 2023],
     /** Headline figures: the first value is the latest year, the second the year before. */
@@ -450,7 +452,8 @@ export const financialsPage = {
     ],
   },
   reports: {
-    title: "Financial Reports",
+    eyebrow: "Reports",
+    title: "Annual and quarterly reports",
     cover: annualReportCover,
     coverAlt: "Cover of the Torvald Klaveness Annual Report 2025",
   },

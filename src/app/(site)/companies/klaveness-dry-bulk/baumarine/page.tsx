@@ -4,7 +4,8 @@ import Image from "next/image";
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import { Paragraphs, Photo, SectionIntro, sectionY, split } from "@/components/sustainability/blocks";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { RichText } from "@/components/ui/RichText";
 import { baumarinePage as page, dryBulkHub } from "@/content/companies";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -45,9 +46,7 @@ export default function BaumarinePage() {
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <h2 id="intro-title" className="heading-display text-section text-balance text-copy">
-              {intro.title}
-            </h2>
+            <SectionIntro id="intro-title" eyebrow={intro.eyebrow} title={intro.title} />
             <Paragraphs
               items={intro.paragraphs}
               className="mt-[clamp(1.5rem,2.4vw,2.75rem)] space-y-[1.15em]"
@@ -73,7 +72,11 @@ export default function BaumarinePage() {
               <div className="absolute inset-0 bg-navy/80" />
             </div>
 
-            <h2 id="value-title" className="heading-display text-section text-balance">
+            <Eyebrow tone="light">{valueProposition.eyebrow}</Eyebrow>
+            <h2
+              id="value-title"
+              className="heading-display mt-[clamp(1.5rem,2.6vw,3rem)] text-section text-balance"
+            >
               {valueProposition.title}
             </h2>
             <ol className="mt-[clamp(2rem,3.6vw,4rem)] grid gap-x-[clamp(2rem,4vw,5rem)] gap-y-[clamp(1.75rem,3vw,3.5rem)] md:grid-cols-2 lg:grid-cols-3">

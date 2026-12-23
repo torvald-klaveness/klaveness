@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import Link from "next/link";
 
 import { PageHero } from "@/components/layout/PageHero";
-import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
+import { Paragraphs, Photo, SectionIntro, sectionY, split } from "@/components/sustainability/blocks";
 import { financePage as page } from "@/content/companies";
 import { bioHref, people } from "@/content/leadership";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -71,14 +72,12 @@ export default function KlavenessFinansPage() {
 
       <section
         id="finance"
-        aria-label="Klaveness Finans"
+        aria-labelledby="finance-title"
         className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
-            <h2 className="font-serif text-quote font-light text-pretty text-copy">
-              {intro.statement}
-            </h2>
+            <SectionIntro id="finance-title" eyebrow={intro.eyebrow} statement={intro.statement} />
             <Paragraphs
               items={intro.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
@@ -101,9 +100,10 @@ export default function KlavenessFinansPage() {
               sizes="(min-width: 768px) 50vw, 100vw"
             />
             <div className="reveal">
+              <Eyebrow tone="light">{investments.eyebrow}</Eyebrow>
               <h2
                 id="investments-title"
-                className="heading-display text-section text-balance text-white"
+                className="heading-display mt-[clamp(1.5rem,2.6vw,3rem)] text-section text-balance text-white"
               >
                 {investments.title}
               </h2>
