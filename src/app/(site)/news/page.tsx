@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { TitleBand } from "@/components/layout/TitleBand";
 import { MediaContacts } from "@/components/news/MediaContacts";
+import { NewsSubscribe } from "@/components/news/NewsSubscribe";
 import { Newsroom, NewsroomGrid } from "@/components/news/Newsroom";
 import { getNewsArticles, getNewsCategories, toNewsCard } from "@/lib/news/articles";
 import { NEWS_PAGE_SIZE } from "@/lib/news/shared";
@@ -59,7 +60,11 @@ export default async function NewsPage() {
         </div>
       </section>
 
-      <MediaContacts />
+      <NewsSubscribe />
+
+      <div className="pt-[clamp(3.5rem,6vw,7rem)]">
+        <MediaContacts />
+      </div>
     </>
   );
 }

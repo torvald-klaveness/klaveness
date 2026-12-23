@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Literata, Source_Sans_3 } from "next/font/google";
 
+import { CookieBanner } from "@/components/consent/CookieBanner";
 import { isIndexable } from "@/lib/indexing";
 import { site } from "@/content/site";
 
@@ -60,7 +61,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${sourceSans.variable} ${literata.variable}`}
     >
-      <body className="flex min-h-svh flex-col">{children}</body>
+      <body className="flex min-h-svh flex-col">
+        {children}
+        <CookieBanner />
+      </body>
     </html>
   );
 }

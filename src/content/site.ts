@@ -91,6 +91,10 @@ export const mainNav: NavItem[] = [
     label: "Newsroom",
     href: "/news",
     description: "Stories, announcements and insights from across the Group.",
+    children: [
+      { label: "Newsroom", href: "/news" },
+      { label: "Subscribe", href: "/news#subscribe" },
+    ],
   },
   {
     label: "Contact",

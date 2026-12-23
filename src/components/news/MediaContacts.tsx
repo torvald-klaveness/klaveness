@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-import danielMiddleton from "@/assets/images/news/media-contact-daniel-middleton.jpg";
-import haleyKerek from "@/assets/images/news/media-contact-haley-kerek.jpg";
+import danielMiddleton from "@/assets/images/news/media-contact-daniel-middleton.webp";
+import haleyKerek from "@/assets/images/news/media-contact-haley-kerek.webp";
 
 // Both contacts share the corporate communications mailbox.
 const email = "communications@klaveness.com";
@@ -47,7 +47,7 @@ export function MediaContacts() {
                     fill
                     placeholder="blur"
                     sizes="(min-width: 768px) 13vw, 144px"
-                    className="object-cover object-[50%_20%]"
+                    className="object-cover"
                   />
                 </div>
                 <div className="min-w-0">

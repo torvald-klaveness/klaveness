@@ -6,6 +6,7 @@ import { ArrowUpRight, LinkedInIcon } from "@/components/icons";
 import { officeHref, offices } from "@/content/offices";
 import { hubLink, legalNav, mainNav, site } from "@/content/site";
 import { NavAnchor } from "@/components/ui/NavAnchor";
+import { CookieSettingsButton } from "@/components/consent/CookieBanner";
 
 export function SiteFooter() {
   // Sections with several built pages get a column of their sub-pages.
@@ -108,6 +109,9 @@ export function SiteFooter() {
                 <FooterLink href={link.href}>{link.label}</FooterLink>
               </li>
             ))}
+            <li>
+              <CookieSettingsButton className="cursor-pointer transition-colors hover:text-white" />
+            </li>
             <li>
               <a
                 href={site.linkedin}

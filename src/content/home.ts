@@ -2,8 +2,9 @@ import heroPoster from "@/assets/images/home/hero-video-poster.webp";
 import historyImage from "@/assets/images/home/history.webp";
 import kccImage from "@/assets/images/home/klaveness-combination-carriers.webp";
 import kdImage from "@/assets/images/home/klaveness-digital.webp";
+import barklavImage from "@/assets/images/home/barklav.webp";
+import finansImage from "@/assets/images/companies/klaveness-finance/hero.webp";
 import kdbImage from "@/assets/images/home/klaveness-dry-bulk.webp";
-import placeholderImage from "@/assets/images/home/placeholder.webp";
 
 export const home = {
   hero: {
@@ -56,7 +57,7 @@ export const home = {
         external: true,
         image: kccImage,
         imageAlt:
-          "Aerial view of the combination carrier MV Ballard at sea, with the Klaveness Combination Carriers logo",
+          "Aerial view of a Klaveness Combination Carriers vessel at sea",
       },
       {
         name: "Klaveness Digital",
@@ -65,7 +66,7 @@ export const home = {
         href: "https://www.klavenessdigital.com",
         external: true,
         image: kdImage,
-        imageAlt: "Developer working on code at a screen, with the Klaveness Digital logo",
+        imageAlt: "A Klaveness Digital colleague at her desk, working on screens with a world map",
       },
       {
         name: "Klaveness Dry Bulk",
@@ -75,7 +76,7 @@ export const home = {
         external: false,
         image: kdbImage,
         imageAlt:
-          "Aerial view of bulk carriers moored at a terminal, with the Klaveness Dry Bulk logo",
+          "Aerial view of bulk carriers moored at a terminal",
       },
       {
         name: "Klaveness Finans",
@@ -83,18 +84,17 @@ export const home = {
         body: "Klaveness Finans manages a diversified investment portfolio, combining financial expertise with deep knowledge of shipping and related markets to create long-term value.",
         href: "/about/klaveness-finans",
         external: false,
-        image: placeholderImage,
-        imageAlt: "Placeholder image for Klaveness Finans",
+        image: finansImage,
+        imageAlt: "Abstract chart of market data with rising and falling lines",
       },
       {
         name: "Barklav",
         tag: "Joint Venture",
-        // Placeholder image until the real material is ready.
         body: "Barklav is a joint venture between Torvald Klaveness and Wilhelmsen Ship Management, providing crew management and recruitment services to the shipping and offshore industries.",
         href: "https://barklav.ro/",
         external: true,
-        image: placeholderImage,
-        imageAlt: "Placeholder image for Barklav",
+        image: barklavImage,
+        imageAlt: "Seafarers in orange coveralls and hard hats smiling together in a ship’s engine room",
       },
     ],
   },

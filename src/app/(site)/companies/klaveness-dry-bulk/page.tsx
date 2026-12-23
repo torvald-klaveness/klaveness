@@ -11,7 +11,6 @@ import {
   sectionY,
   split,
 } from "@/components/sustainability/blocks";
-import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { dryBulkHub, dryBulkPage as page } from "@/content/companies";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -107,13 +106,6 @@ export default function KlavenessDryBulkPage() {
               items={innovation.paragraphs}
               className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
             />
-            <ArrowLink
-              href={innovation.link.href}
-              external
-              className="mt-[clamp(1.5rem,2.6vw,3rem)]"
-            >
-              {innovation.link.label}
-            </ArrowLink>
           </div>
           <Photo
             image={innovation.image}

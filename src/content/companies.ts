@@ -2,17 +2,18 @@ import baumarineFleetImage from "@/assets/images/companies/baumarine/fleet.webp"
 import baumarineHeroImage from "@/assets/images/companies/baumarine/hero-propeller.webp";
 import baumarineTeamImage from "@/assets/images/companies/baumarine/michael-jorgensen-waterfront.webp";
 import ignacioPizarroImage from "@/assets/images/companies/klaveness-dry-bulk/ignacio-pizarro.jpg";
-import jitenMehraImage from "@/assets/images/companies/klaveness-dry-bulk/jiten-mehra.jpg";
-import peterBekkestadImage from "@/assets/images/companies/klaveness-dry-bulk/peter-bekkestad.jpg";
-import petterMarkussenImage from "@/assets/images/companies/klaveness-dry-bulk/petter-markussen.jpg";
+import jitenMehraImage from "@/assets/images/companies/klaveness-dry-bulk/jiten-mehra.webp";
+import peterBekkestadImage from "@/assets/images/companies/klaveness-dry-bulk/peter-bekkestad.webp";
+import petterMarkussenImage from "@/assets/images/companies/klaveness-dry-bulk/petter-markussen.webp";
+import michaelJorgensenImage from "@/assets/images/companies/klaveness-dry-bulk/michael-jorgensen.webp";
 import heroImage from "@/assets/images/companies/klaveness-dry-bulk/hero-operations.webp";
-import marketManagerImage from "@/assets/images/companies/klaveness-dry-bulk/market-manager.webp";
-import teamImage from "@/assets/images/companies/klaveness-dry-bulk/team-and-logo.webp";
+import kdbHeroImage from "@/assets/images/home/klaveness-dry-bulk.webp";
+import teamImage from "@/assets/images/companies/klaveness-dry-bulk/colleague-at-screens.webp";
 import financeHeroImage from "@/assets/images/companies/klaveness-finance/hero.webp";
 import financeInvestmentImage from "@/assets/images/companies/klaveness-finance/investment.webp";
 import scoutdiLogo from "@/assets/images/companies/klaveness-finance/scoutdi-logo-white.png";
 import stainlessTankersLogo from "@/assets/images/companies/klaveness-finance/stainless-tankers-logo-white.png";
-import financeTeamImage from "@/assets/images/companies/klaveness-finance/team.webp";
+import financeTeamImage from "@/assets/images/companies/klaveness-finance/notebook.webp";
 import { people, type PersonSlug } from "@/content/leadership";
 import type { RichLine } from "@/content/types";
 
@@ -45,7 +46,7 @@ export const dryBulkPage = {
       { text: "Smarter operations through " },
       { text: "collaboration and innovation", strong: true },
     ] satisfies RichLine,
-    image: heroImage,
+    image: kdbHeroImage,
   },
   intro: {
     eyebrow: "Our business",
@@ -66,7 +67,7 @@ export const dryBulkPage = {
       "As a leading operator in the global dry bulk industry and manager of the world’s largest Panamax pool, we aim to align cargo and vessel economics through disciplined execution and differentiated structures.",
     image: teamImage,
     imageAlt:
-      "A Klaveness Dry Bulk colleague working at his screens, with the Klaveness Dry Bulk logo",
+      "A Klaveness Dry Bulk colleague working at his desk, with market dashboards and a weather map on his screens",
   },
   management: {
     title: "Management team",
@@ -75,9 +76,9 @@ export const dryBulkPage = {
         name: "Michael Jørgensen",
         role: "Executive Vice President, Head of Dry Bulk",
         office: "Singapore",
-        image: people["michael-jorgensen"].image,
+        image: michaelJorgensenImage,
         imageAlt: "Portrait of Michael Jørgensen",
-        focus: "50% 25%",
+        focus: "50% 50%",
       },
       {
         name: "Jiten Mehra",
@@ -85,7 +86,7 @@ export const dryBulkPage = {
         office: "Singapore",
         image: jitenMehraImage,
         imageAlt: "Portrait of Jiten Mehra, smiling, in a dark jacket and white shirt",
-        focus: "52% 30%",
+        focus: "50% 50%",
       },
       {
         name: "Peter Bekkestad",
@@ -93,7 +94,7 @@ export const dryBulkPage = {
         office: "Dubai",
         image: peterBekkestadImage,
         imageAlt: "Portrait of Peter Bekkestad in a dark jacket and striped shirt",
-        focus: "52% 30%",
+        focus: "50% 50%",
       },
       {
         name: "Petter Markussen",
@@ -101,7 +102,7 @@ export const dryBulkPage = {
         office: "Oslo",
         image: petterMarkussenImage,
         imageAlt: "Portrait of Petter Markussen, smiling, in a dark jacket and light-blue shirt",
-        focus: "52% 30%",
+        focus: "50% 50%",
       },
     ],
   },
@@ -109,13 +110,12 @@ export const dryBulkPage = {
     eyebrow: "Digital innovation",
     title: "Innovation is in our DNA",
     paragraphs: [
-      "Klaveness Dry Bulk developed its ‘Market Manager’ initiative to improve freight decision-making and increase transparency in bulk shipping markets. What began as an internal innovation soon became a market-facing digital solution.",
-      "Today, these products are fully owned and developed by Klaveness Digital, the digital arm of Torvald Klaveness that focuses on delivering decision-support software solutions for the global maritime industry.",
-      "We are proud of what we built at Klaveness Dry Bulk and the role it has played in strengthening freight decision-making for industrial clients. As ‘Market Manager’ continues to live and evolve within Klaveness Digital, we remain committed to advancing digital innovation across our commercial platform.",
+      "Since 1946, Klaveness has looked for better ways of doing things. At Klaveness Dry Bulk, that means questioning how freight is planned, traded and carried: keeping what works, challenging what doesn’t, and looking for solutions that last rather than quick fixes.",
+      "Much of this starts with our customers. In dedicated workshops, we sit down with cargo owners and shipowners to look at the full life of a freight decision, from early planning and documentation to freight structures and their financial impact, and to find where value is being lost.",
+      "Internally, BulkView is our sandbox for testing new ideas in practice. Tools such as Trading Optimizer help our chartering teams understand market dynamics and adjust their strategies, and when an idea proves its value beyond a single use, it is developed further, as Pre-Vetting was when it moved from Klaveness Dry Bulk to Klaveness Digital.",
     ],
-    link: { label: "Explore Klaveness Digital", href: "https://www.klavenessdigital.com" },
-    image: marketManagerImage,
-    imageAlt: "Phone showing a vessel’s performance charts and ratings in Market Manager",
+    image: heroImage,
+    imageAlt: "Klaveness Dry Bulk colleagues discussing market data on large screens in the operations room",
   },
 } as const;
 
@@ -272,7 +272,7 @@ export const financePage = {
       "We take a disciplined approach to investing, with a focus on preserving capital, managing risk and maintaining the flexibility to act when new opportunities arise.",
     ],
     image: financeTeamImage,
-    imageAlt: "Two Klaveness colleagues working together in front of a screen",
+    imageAlt: "A Torvald Klaveness report lying on a desk next to a laptop",
   },
   investments: {
     title: "Our investments",
