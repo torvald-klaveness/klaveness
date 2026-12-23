@@ -94,7 +94,11 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
                   style={{ gridColumn: `span ${4 - (team.members.length % 4)}` }}
                 >
                   <span className="flex items-center justify-center">
-                    <span className="h-px w-3/5 bg-orange" />
+                    {/* Same length whatever the gap: 60% of one card's width. */}
+                    <span
+                      className="h-px bg-orange"
+                      style={{ width: `${60 / (4 - (team.members.length % 4))}%` }}
+                    />
                   </span>
                 </li>
               ) : null}

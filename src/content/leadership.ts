@@ -204,6 +204,7 @@ export const leadershipPage = {
     {
       id: "executive-committee",
       title: "Executive Committee",
+      fillLastRow: true,
       members: [
         "ernst-meyer",
         "trine-hellum",

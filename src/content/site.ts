@@ -68,7 +68,7 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "Our People",
+    label: "Our people",
     href: "/careers",
     children: [
       { label: "Careers", href: "/careers" },
