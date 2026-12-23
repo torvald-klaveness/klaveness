@@ -251,8 +251,7 @@ export const financePage = {
     ],
   },
   team: {
-    title: "Meet our team",
-    body: "Our investment team combines financial expertise with deep industry knowledge and an established network across shipping and financial markets.",
+    title: "Contact",
     people: [{ slug: "nadia-naess", email: "nan@klaveness.com" }] satisfies {
       slug: PersonSlug;
       email: string;

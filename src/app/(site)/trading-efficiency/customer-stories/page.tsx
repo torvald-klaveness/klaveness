@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { customerStoriesPage as page } from "@/content/trading-efficiency-stories";
@@ -28,6 +29,7 @@ export default function CustomerStoriesPage() {
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -37,11 +39,7 @@ export default function CustomerStoriesPage() {
         quality={90}
       />
 
-      <PageTabs
-        label="Trading Efficiency Hub"
-        id={tradingEfficiencyHub.menuId}
-        items={tradingEfficiencyHub.pages}
-      />
+      <PageTabs label="Trading Efficiency Hub" items={tradingEfficiencyHub.pages} />
 
       <section
         id="stories"

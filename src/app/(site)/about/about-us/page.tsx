@@ -4,7 +4,6 @@ import Link from "next/link";
 
 import { TimelineCarousel } from "@/components/about/TimelineCarousel";
 import { ValuesExplorer } from "@/components/about/ValuesExplorer";
-import { pillarIcons } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
 import { SectionSubmenu } from "@/components/layout/SectionSubmenu";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
@@ -26,17 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default function AboutUsPage() {
-  const {
-    hero,
-    submenu,
-    whoWeAre,
-    timeline,
-    vision,
-    values,
-    companies,
-    transparency,
-    entryPoints,
-  } = page;
+  const { hero, submenu, whoWeAre, timeline, vision, values, companies } = page;
 
   return (
     <>
@@ -218,47 +207,6 @@ export default function AboutUsPage() {
             labelledBy="history-title"
             heading={<span />}
           />
-        </div>
-      </section>
-      {/* Entry points: Governance, Financials, Compliance */}
-      <section
-        id="transparency"
-        aria-labelledby="transparency-title"
-        className="scroll-mt-40 pb-[clamp(5rem,8vw,9rem)]"
-      >
-        <div className="container-site">
-          <div className="reveal">
-            <Eyebrow as="h2" id="transparency-title">
-              {transparency.eyebrow}
-            </Eyebrow>
-            <p className="mt-[clamp(1.5rem,2.6vw,3rem)] mb-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
-              {transparency.statement}
-            </p>
-          </div>
-          <ul className="reveal grid rounded-media bg-panel px-6 py-4 md:grid-cols-3 md:px-4 md:py-12">
-            {entryPoints.map((entry, index) => {
-              const Icon = pillarIcons[entry.icon];
-              return (
-                <li
-                  key={entry.title}
-                  className={`flex flex-col items-center px-4 py-10 text-center md:py-2 lg:px-10 ${
-                    index > 0 ? "border-t border-line md:border-t-0 md:border-l" : ""
-                  }`}
-                >
-                  <Icon className="size-[clamp(2.25rem,2.6vw,3rem)] text-navy" strokeWidth={1.1} />
-                  <h3 className="mt-5 text-[clamp(1.125rem,1.35vw,1.625rem)] font-medium text-copy">
-                    {entry.title}
-                  </h3>
-                  <Link
-                    href={entry.href}
-                    className="mt-6 inline-flex h-[clamp(2.25rem,2.3vw,2.75rem)] items-center rounded-md border border-grey-50 px-5 text-[clamp(0.8125rem,0.94vw,1.125rem)] text-copy transition-colors duration-300 hover:border-navy hover:bg-navy hover:text-white"
-                  >
-                    Read more<span className="sr-only"> about {entry.title}</span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </section>
     </>

@@ -81,9 +81,10 @@ export const mainNav: NavItem[] = [
     label: "Sustainability",
     href: "/sustainability",
     children: [
-      { label: "Sustainability", href: "/sustainability" },
+      { label: "Overview", href: "/sustainability" },
       { label: "ESG priorities", href: "/sustainability/esg-priorities" },
       { label: "Our stakeholders", href: "/sustainability/stakeholders" },
+      { label: "Our partners", href: "/sustainability/partners" },
     ],
   },
   {

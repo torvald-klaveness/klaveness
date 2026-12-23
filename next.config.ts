@@ -132,7 +132,7 @@ const nextConfig: NextConfig = {
         ["/market-manager", "/companies/klaveness-dry-bulk"],
         ["/vep", "/companies/klaveness-dry-bulk"],
         ["/tellef-thorleifsson", "/about/transparency/governance"],
-        ["/sustainability/our-partners", "/sustainability/stakeholders"],
+        ["/sustainability/our-partners", "/sustainability/partners"],
         ["/emergency", "/contact/offices"],
         ["/recruitment-privacy-notice", "/privacy-policy#recruitment-privacy-notice"],
         ["/redefining-shipping-2024", "/news/redefining-shipping-in-geneva-the-journey-to-2050"],

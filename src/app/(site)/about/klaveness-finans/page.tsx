@@ -177,45 +177,39 @@ export default function KlavenessFinansPage() {
         </div>
       </section>
 
-      {/* Meet our team */}
+      {/* Contact: a light row under a rule, so a single contact doesn't sit in a big panel. */}
       <section aria-labelledby="team-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
         <div className="container-site">
-          <div className="reveal grid gap-[clamp(2rem,4vw,5rem)] rounded-media bg-panel px-[clamp(1.5rem,4.5vw,5.5rem)] py-[clamp(2rem,4.4vw,5.25rem)] 2xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)] 2xl:items-center">
-            <div>
-              <h2 id="team-title" className="heading-display text-section text-balance text-copy">
-                {team.title}
-              </h2>
-              <Paragraphs items={[team.body]} className="mt-[clamp(1rem,1.6vw,1.75rem)]" />
-            </div>
+          <div className="reveal grid gap-[clamp(1.5rem,3vw,3.5rem)] border-t border-copy pt-[clamp(1.75rem,3vw,3.5rem)] md:grid-cols-[max-content_minmax(0,1fr)] md:gap-[clamp(2.5rem,6vw,7rem)]">
+            <h2 id="team-title" className="heading-display text-section text-balance text-copy">
+              {team.title}
+            </h2>
 
-            {/* Two columns only when there is more than one person, so a single card keeps its width. */}
-            <ul
-              className={`grid gap-[clamp(1.5rem,2.6vw,3rem)] ${team.people.length > 1 ? "sm:grid-cols-2" : ""}`}
-            >
+            <ul className="space-y-[clamp(1.5rem,2.6vw,3rem)]">
               {team.people.map(({ slug, email }) => {
                 const person = people[slug];
                 return (
-                  <li key={slug} className="flex gap-[clamp(1rem,1.6vw,1.75rem)]">
-                    <div className="relative aspect-[4/5] w-[clamp(9rem,15vw,17rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+                  <li key={slug} className="flex items-center gap-[clamp(1.25rem,2vw,2.25rem)]">
+                    <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
                       <Image
                         src={person.image}
                         alt={`Portrait of ${person.name}`}
                         fill
-                        sizes="(min-width: 768px) 15vw, 144px"
+                        sizes="(min-width: 768px) 14vw, 144px"
                         className="object-cover object-[50%_20%]"
                       />
                     </div>
-                    <div className="flex min-w-0 flex-col">
-                      <p className="heading-display text-[clamp(1.125rem,1.55vw,1.75rem)] whitespace-nowrap text-copy">
+                    <div className="min-w-0">
+                      <p className="heading-display text-[clamp(1.375rem,2vw,2.25rem)] text-copy">
                         {person.name}
                       </p>
                       <p className="mt-1 text-body-sm font-light text-pretty text-copy">
                         {person.role}
                       </p>
-                      <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 text-body-sm">
+                      <div className="mt-[clamp(0.75rem,1.2vw,1.25rem)] flex flex-wrap items-center gap-x-5 gap-y-2 text-body-sm">
                         <a
                           href={`mailto:${email}?subject=Enquiry`}
-                          className="font-medium whitespace-nowrap text-orange-ink underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange"
+                          className="font-medium break-all text-orange-ink underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange"
                         >
                           {email}
                         </a>

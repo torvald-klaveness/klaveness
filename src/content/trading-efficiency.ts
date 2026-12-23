@@ -16,8 +16,6 @@ import type { RichLine } from "@/content/types";
  * sub-menu (tabs) under each page's hero; Overview is set in a heavier weight.
  */
 export const tradingEfficiencyHub = {
-  /** Where the sub-menu sits, so switching pages lands on it with the hero scrolled away. */
-  menuId: "hub-menu",
   pages: [
     { label: "Overview", href: "/trading-efficiency", emphasis: true },
     { label: "Our definition", href: "/trading-efficiency/explained" },

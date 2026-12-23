@@ -6,6 +6,7 @@ import esgHeroImage from "@/assets/images/sustainability/esg-hero-bow.webp";
 import heroImage from "@/assets/images/sustainability/hero-sunset.webp";
 import ceoImage from "@/assets/images/sustainability/ernst-meyer-square.webp";
 import portholeImage from "@/assets/images/sustainability/porthole.webp";
+import partnersHeroImage from "@/assets/images/sustainability/partners-hero.webp";
 import stakeholdersHeroImage from "@/assets/images/sustainability/stakeholders-hero.webp";
 import tradingEfficiencyImage from "@/assets/images/sustainability/trading-efficiency.webp";
 import type { RichLine } from "@/content/types";
@@ -179,6 +180,68 @@ export const esgPage = {
 
 export type StakeholderIcon =
   "employees" | "customers" | "financing" | "regulators" | "suppliers" | "communities";
+
+/* Content from klaveness.com/sustainability/our-partners, without the joint ventures section. */
+export const partnersPage = {
+  meta: {
+    title: "Our partners",
+    description:
+      "Collaboration is essential to our approach: the industry initiatives and organizations Klaveness supports and works with.",
+  },
+  hero: {
+    eyebrow: "Our partners",
+    statement: [
+      { text: "Collaboration is " },
+      { text: "essential", strong: true },
+      { text: " to our approach" },
+    ] satisfies RichLine,
+    image: partnersHeroImage,
+  },
+  intro: { eyebrow: "Partners and initiatives" },
+  groups: [
+    {
+      title: "Global Maritime Forum",
+      lead: "The Global Maritime Forum (GMF) brings together decision-makers from across the maritime industry to work on initiatives that have meaningful impact. Within the GMF portfolio of initiatives, we are proud supporters of:",
+      items: [
+        {
+          name: "Member of The Getting to Zero Coalition",
+          text: "A powerful alliance of more than 150 companies within the maritime, energy, infrastructure and finance sectors, supported by key governments and IGOs.",
+          href: "https://www.globalmaritimeforum.org/getting-to-zero-coalition/",
+        },
+        {
+          name: "Signatory of The Call to Action for Shipping Decarbonization",
+          text: "An initiative developed by a multi-stakeholder task force convened by the Getting to Zero Coalition with members from the entire maritime ecosystem including shipping, chartering, finance, ports, and fuel production.",
+          href: "https://www.globalmaritimeforum.org/getting-to-zero-coalition/call-to-action",
+        },
+        {
+          name: "Signatory of The Neptune Declaration on Seafarer Wellbeing and Crew Change",
+          text: "In recognizing the shared responsibility to resolve the crew change crisis amidst Covid-19, together with more than 850 companies and organizations we have committed to supporting this initiative.",
+          href: "https://www.globalmaritimeforum.org/neptune-declaration/",
+        },
+      ],
+    },
+    {
+      title: "Other partners",
+      items: [
+        {
+          name: "Founding member of the Maritime Anti-Corruption Network (MACN) in 2011",
+          text: "Since then it has grown to include over 140 member companies. MACN is a mission driven not for profit organization established by the maritime industry to tackle corruption in the maritime industry.",
+          href: "https://macn.dk/",
+        },
+        {
+          name: "Member of The Norwegian Shipowners’ Association",
+          text: "A trade and employment organization for Norwegian controlled companies within the shipping and offshore industry. The primary fields are national and international industry policies, employer issues, competence and recruitment, environmental issues and innovation in addition to safety at sea.",
+          href: "https://rederi.no/",
+        },
+        {
+          name: "Partner of Smart Maritime - SINTEF",
+          text: "This Centre for Research-based Innovation (SFI) is led by Marintek, and the project will have a duration of eight years (2015 – 2023) with a mission to create innovations securing sustainability and competitiveness of the maritime transport sector.",
+          href: "https://www.sintef.no/en/ocean/",
+        },
+      ],
+    },
+  ],
+} as const;
 
 export const stakeholdersPage = {
   meta: {

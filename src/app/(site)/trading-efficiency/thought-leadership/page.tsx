@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { people } from "@/content/leadership";
@@ -43,6 +44,7 @@ export default function ThoughtLeadershipPage() {
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -52,11 +54,7 @@ export default function ThoughtLeadershipPage() {
         quality={90}
       />
 
-      <PageTabs
-        label="Trading Efficiency Hub"
-        id={tradingEfficiencyHub.menuId}
-        items={tradingEfficiencyHub.pages}
-      />
+      <PageTabs label="Trading Efficiency Hub" items={tradingEfficiencyHub.pages} />
 
       {/* Published insights: our own research and articles */}
       <section

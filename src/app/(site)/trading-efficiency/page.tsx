@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import {
   Paragraphs,
   Photo,
@@ -33,6 +34,7 @@ export default function TradingEfficiencyPage() {
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -42,11 +44,7 @@ export default function TradingEfficiencyPage() {
         quality={90}
       />
 
-      <PageTabs
-        label="Trading Efficiency Hub"
-        id={tradingEfficiencyHub.menuId}
-        items={tradingEfficiencyHub.pages}
-      />
+      <PageTabs label="Trading Efficiency Hub" items={tradingEfficiencyHub.pages} />
 
       {/* Introduction */}
       <section

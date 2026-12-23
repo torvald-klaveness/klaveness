@@ -47,17 +47,6 @@ export const aboutPage = {
     { label: "How we work", href: "#how-we-work" },
     { label: "Our companies", href: "#our-companies" },
     { label: "Our history", href: "#history" },
-    { label: "Transparency", href: "#transparency" },
-  ],
-  // Governance, Financials and Compliance, as one section at the bottom of the page.
-  transparency: {
-    eyebrow: "Transparency and accountability",
-    statement: "How we are governed, how we perform and how we act responsibly.",
-  },
-  entryPoints: [
-    { icon: "compass", title: "Governance", href: "/about/transparency/governance" },
-    { icon: "chart", title: "Financials", href: "/about/financials" },
-    { icon: "document", title: "Compliance", href: "/about/transparency/compliance" },
   ],
   meta: {
     title: "About us",

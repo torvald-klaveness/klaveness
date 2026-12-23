@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { HubSpotForm } from "@/components/forms/HubSpotForm";
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import {
   Paragraphs,
   Photo,
@@ -37,6 +38,7 @@ export default function TradingEfficiencyReportPage() {
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -46,11 +48,7 @@ export default function TradingEfficiencyReportPage() {
         quality={90}
       />
 
-      <PageTabs
-        label="Trading Efficiency Hub"
-        id={tradingEfficiencyHub.menuId}
-        items={tradingEfficiencyHub.pages}
-      />
+      <PageTabs label="Trading Efficiency Hub" items={tradingEfficiencyHub.pages} />
 
       {/* The study, with the key figures beside it */}
       <section

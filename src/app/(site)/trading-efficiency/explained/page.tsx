@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import heroImage from "@/assets/images/trading-efficiency/explained-hero.webp";
 import { PageHero } from "@/components/layout/PageHero";
 import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { Ic } from "@/components/trading-efficiency/ExplainerIcon";
 import type { ExplainerIcon } from "@/content/trading-efficiency-explained-icons";
@@ -151,6 +152,7 @@ const delay = (i: number) => (i ? `reveal-delay-${Math.min(i, 2)}` : "");
 export default function TradingEfficiencyExplainedPage() {
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow="Trading efficiency explained"
         statement={[
@@ -163,11 +165,7 @@ export default function TradingEfficiencyExplainedPage() {
         quality={90}
       />
 
-      <PageTabs
-        label="Trading Efficiency Hub"
-        id={tradingEfficiencyHub.menuId}
-        items={tradingEfficiencyHub.pages}
-      />
+      <PageTabs label="Trading Efficiency Hub" items={tradingEfficiencyHub.pages} />
 
       <div id="te-story">
         {/* 1 The definition */}
