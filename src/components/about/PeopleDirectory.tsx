@@ -19,7 +19,6 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
   return (
     <>
       {teams.map((team) => {
-        const compact = team.layout === "compact";
         return (
           <section
             key={team.id}
@@ -33,9 +32,8 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
             <ul
               // Each card spans three shared rows (photo, name, role), so names and
               // roles line up across a row even when a name wraps to two lines.
-              className={`mt-[clamp(1.75rem,3vw,3.5rem)] grid grid-cols-2 gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-[clamp(2rem,3.4vw,4rem)] ${
-                compact ? "md:grid-cols-4 lg:grid-cols-4" : "md:grid-cols-3 lg:grid-cols-3"
-              }`}
+              // One card size for every group, so all portraits on the page match.
+              className="mt-[clamp(1.75rem,3vw,3.5rem)] grid grid-cols-2 gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-[clamp(2rem,3.4vw,4rem)] md:grid-cols-4"
             >
               {team.members.map((slug, index) => {
                 const person = people[slug];
@@ -56,11 +54,7 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
                           alt=""
                           fill
                           placeholder="blur"
-                          sizes={
-                            compact
-                              ? "(min-width: 1024px) 18vw, (min-width: 768px) 30vw, 46vw"
-                              : "(min-width: 1024px) 23vw, (min-width: 768px) 30vw, 46vw"
-                          }
+                          sizes="(min-width: 768px) 18vw, 46vw"
                           className="object-cover object-[50%_20%] transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
                         />
                         <span
@@ -80,11 +74,7 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
                         </span>
                       </span>
                       <span
-                        className={`heading-display mt-[clamp(0.9rem,1.3vw,1.5rem)] block text-copy ${
-                          compact
-                            ? "text-[clamp(1.0625rem,1.3vw,1.5rem)]"
-                            : "text-card"
-                        }`}
+                        className="heading-display mt-[clamp(0.9rem,1.3vw,1.5rem)] block text-card text-copy"
                       >
                         {person.name}
                       </span>
@@ -96,12 +86,12 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
                   </li>
                 );
               })}
-              {/* A thin orange rule fills the empty slots after a short last row (three-column layout). */}
-              {team.fillLastRow && !compact && team.members.length % 3 ? (
+              {/* A thin orange rule fills the empty slots after a short last row. */}
+              {team.fillLastRow && team.members.length % 4 ? (
                 <li
                   aria-hidden
                   className="reveal row-span-3 hidden grid-rows-subgrid gap-y-0 md:grid"
-                  style={{ gridColumn: `span ${3 - (team.members.length % 3)}` }}
+                  style={{ gridColumn: `span ${4 - (team.members.length % 4)}` }}
                 >
                   <span className="flex items-center justify-center">
                     <span className="h-px w-3/5 bg-orange" />

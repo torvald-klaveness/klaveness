@@ -24,7 +24,7 @@ import type { RichLine } from "@/content/types";
  */
 export const dryBulkHub = {
   pages: [
-    { label: "Overview", href: "/companies/klaveness-dry-bulk", emphasis: true },
+    { label: "Overview", href: "/companies/klaveness-dry-bulk" },
     { label: "Klaveness Chartering", href: "/companies/klaveness-dry-bulk/chartering" },
     { label: "Baumarine by Klaveness", href: "/companies/klaveness-dry-bulk/baumarine" },
   ],

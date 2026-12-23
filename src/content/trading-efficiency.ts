@@ -17,7 +17,7 @@ import type { RichLine } from "@/content/types";
  */
 export const tradingEfficiencyHub = {
   pages: [
-    { label: "Overview", href: "/trading-efficiency", emphasis: true },
+    { label: "Overview", href: "/trading-efficiency" },
     { label: "Our definition", href: "/trading-efficiency/explained" },
     { label: "Customer stories", href: "/trading-efficiency/customer-stories" },
     { label: "Thought leadership", href: "/trading-efficiency/thought-leadership" },

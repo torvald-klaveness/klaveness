@@ -204,7 +204,6 @@ export const leadershipPage = {
     {
       id: "executive-committee",
       title: "Executive Committee",
-      layout: "large",
       members: [
         "ernst-meyer",
         "trine-hellum",
@@ -218,7 +217,6 @@ export const leadershipPage = {
     {
       id: "holding-management-team",
       title: "Holding Management Team",
-      layout: "compact",
       members: ["ernst-meyer", "henrik-semb-ronningen", "fabian-flaaten", "nadia-naess"],
     },
   ] satisfies Team[],
@@ -230,7 +228,6 @@ export const boardPage = {
     {
       id: "board-of-directors",
       title: "Board of Directors",
-      layout: "large",
       // Three on top, two below; an orange rule fills the empty slot.
       fillLastRow: true,
       members: [
@@ -247,8 +244,6 @@ export const boardPage = {
 export type Team = {
   id: string;
   title: string;
-  /** `large`: three per row. `compact`: four per row. */
-  layout: "large" | "compact";
   /** Fill the empty space after a short last row with a thin orange rule. */
   fillLastRow?: boolean;
   members: PersonSlug[];
