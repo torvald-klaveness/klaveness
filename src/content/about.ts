@@ -5,7 +5,7 @@ import complianceHeroImage from "@/assets/images/about/compliance-hero.webp";
 import financialsHeroImage from "@/assets/images/about/financials-hero.webp";
 import governanceHeroImage from "@/assets/images/about/governance-hero-crop.webp";
 import heroImage from "@/assets/images/about/hero-hull-wake.webp";
-import placeholderImage from "@/assets/images/home/placeholder.webp";
+import companiesImage from "@/assets/images/home/hero-ocean.webp";
 import t1946 from "@/assets/images/about/timeline/1946.webp";
 import t1958 from "@/assets/images/about/timeline/1958.webp";
 import t1960s from "@/assets/images/about/timeline/1960s.webp";
@@ -68,7 +68,8 @@ export const aboutPage = {
     statement:
       "Torvald Klaveness is a family-owned shipping group with 80 years of heritage in the shipping industry.",
     paragraphs: [
-      "Through our businesses, we focus on exploring new ways to move cargo more efficiently across global seaborne supply chains by combining maritime expertise, innovative business models, and digital capabilities.",
+      "The Klaveness Group has investments in several companies, which we support through active ownership, while also pursuing new strategic investments.",
+      "Through these companies, we help customers move cargo more efficiently by combining maritime expertise, innovative shipping solutions, and digital capabilities.",
     ],
     image: visionImage,
     imageAlt: "A vessel on the horizon at dusk",
@@ -233,9 +234,9 @@ export const aboutPage = {
     eyebrow: "Our companies",
     statement: "Our companies operate in different parts of the value chain.",
     link: { label: "Meet our companies", href: "/companies" },
-    // Placeholder image until the real one is ready.
-    image: placeholderImage,
-    imageAlt: "Placeholder image for the Our companies section",
+    // Same photo as the hero of the Companies page.
+    image: companiesImage,
+    imageAlt: "Ocean waves at dusk",
   },
   values: {
     eyebrow: "How we work",
