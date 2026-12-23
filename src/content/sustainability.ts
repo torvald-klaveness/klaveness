@@ -170,7 +170,7 @@ export const esgPage = {
     structureNote: {
       text: "See the main governance structure",
       linkLabel: "here",
-      href: "/about/governance",
+      href: "/about/transparency/governance",
     },
     image: esgGovernanceImage,
     imageAlt: "Torvald Klaveness sign with the company logo in the Oslo office",

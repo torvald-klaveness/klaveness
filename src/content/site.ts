@@ -47,6 +47,8 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "About us", href: "/about/about-us" },
       { label: "Leadership", href: "/about/executive-committee" },
+      { label: "Financials", href: "/about/financials" },
+      { label: "Transparency", href: "/about/transparency" },
     ],
   },
   {
@@ -85,17 +87,9 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: "News & Insights",
-    href: "/explore",
-    menuOnly: true,
-    children: [
-      {
-        label: "News",
-        href: "/news",
-        description: "Stories, announcements and insights from across the Group.",
-      },
-      { label: "Trading Efficiency", href: "/trading-efficiency" },
-    ],
+    label: "Newsroom",
+    href: "/news",
+    description: "Stories, announcements and insights from across the Group.",
   },
   {
     label: "Contact",
@@ -106,6 +100,15 @@ export const mainNav: NavItem[] = [
     ],
   },
 ];
+
+/**
+ * A hub: one topic with several pages that share a sub-menu. Shown as a button
+ * after Contact in the header (and last in the mobile menu).
+ */
+export const hubLink: NavLink = {
+  label: "Trading Efficiency",
+  href: "/trading-efficiency",
+};
 
 export const legalNav: NavLink[] = [
   { label: "Legal notice", href: "/legal-notice" },

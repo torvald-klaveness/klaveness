@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
 import { SectionIntro, sectionY } from "@/components/sustainability/blocks";
-import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { customerStoriesPage as page } from "@/content/trading-efficiency-stories";
+import { tradingEfficiencyHub } from "@/content/trading-efficiency";
 import { formatNewsDate } from "@/lib/news/shared";
 import { sharedOpenGraph } from "@/lib/metadata";
 
@@ -34,6 +35,12 @@ export default function CustomerStoriesPage() {
         nextId="stories"
         imagePosition="50% 30%"
         quality={90}
+      />
+
+      <PageTabs
+        label="Trading Efficiency Hub"
+        id={tradingEfficiencyHub.menuId}
+        items={tradingEfficiencyHub.pages}
       />
 
       <section
@@ -76,7 +83,10 @@ export default function CustomerStoriesPage() {
                     <div className="reveal">
                       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-eyebrow font-medium uppercase">
                         <span className="text-orange-ink">{story.company}</span>
-                        <span aria-hidden className="h-px w-[clamp(1.25rem,1.6vw,1.75rem)] bg-orange" />
+                        <span
+                          aria-hidden
+                          className="h-px w-[clamp(1.25rem,1.6vw,1.75rem)] bg-orange"
+                        />
                         <time dateTime={story.date} className="text-ink-muted">
                           {formatNewsDate(story.date)}
                         </time>
@@ -93,7 +103,11 @@ export default function CustomerStoriesPage() {
 
                       <figure className="mt-[clamp(1.5rem,2.4vw,2.5rem)] border-l-2 border-orange pl-[clamp(1rem,1.6vw,1.5rem)]">
                         <blockquote className="font-serif text-quote font-light text-pretty text-copy">
-                          <p>{story.highlight.by ? `“${story.highlight.text}”` : story.highlight.text}</p>
+                          <p>
+                            {story.highlight.by
+                              ? `“${story.highlight.text}”`
+                              : story.highlight.text}
+                          </p>
                         </blockquote>
                         {story.highlight.by ? (
                           <figcaption className="mt-2 text-body-sm font-light text-ink-muted">
@@ -118,8 +132,6 @@ export default function CustomerStoriesPage() {
           </ol>
         </div>
       </section>
-
-      <TradingEfficiencyNav current={page.href} />
     </>
   );
 }

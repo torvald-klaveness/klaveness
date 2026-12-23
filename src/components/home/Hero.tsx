@@ -50,7 +50,7 @@ export function Hero() {
         </h1>
         {/* Phones: the supporting line sits under the title. */}
         <p
-          className="motion-safe-only max-w-[26rem] animate-rise text-[clamp(1.125rem,4.6vw,1.375rem)] leading-[1.45] font-medium text-pretty text-white md:hidden"
+          className="motion-safe-only max-w-[26rem] animate-rise text-[clamp(1.125rem,4.6vw,1.375rem)] leading-[1.45] font-light text-pretty text-white md:hidden"
           style={{ animationDelay: "200ms" }}
         >
           {hero.lead}
@@ -63,7 +63,7 @@ export function Hero() {
           <div className="col-span-6 col-start-7 flex items-end gap-[clamp(1rem,1.8vw,2rem)]">
             <ScrollCue className="shrink-0" />
             <p
-              className="motion-safe-only max-w-[36rem] animate-rise text-[clamp(1.25rem,1.75vw,2.125rem)] leading-[1.35] font-medium text-pretty text-white"
+              className="motion-safe-only max-w-[36rem] animate-rise text-[clamp(1.25rem,1.75vw,2.125rem)] leading-[1.35] font-light text-pretty text-white"
               style={{ animationDelay: "200ms" }}
             >
               {hero.lead}

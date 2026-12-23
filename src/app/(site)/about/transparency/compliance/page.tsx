@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 import { ArrowUpRight } from "@/components/icons";
-import { PageHero } from "@/components/layout/PageHero";
 import { Paragraphs, sectionY } from "@/components/sustainability/blocks";
 import { DocumentCard } from "@/components/ui/DocumentCard";
+import { Eyebrow } from "@/components/ui/Eyebrow";
+import { RichText } from "@/components/ui/RichText";
 import { compliancePage as page } from "@/content/about";
 import { complianceDocuments, whistleblowingPortal } from "@/content/documents";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -11,12 +12,12 @@ import { sharedOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/about/compliance" },
+  alternates: { canonical: "/about/transparency/compliance" },
   openGraph: {
     ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/about/compliance",
+    url: "/about/transparency/compliance",
   },
 };
 
@@ -25,17 +26,20 @@ export default function CompliancePage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={hero.eyebrow}
-        statement={hero.statement}
-        image={hero.image}
-        nextId="compliance"
-        imagePosition="50% 40%"
-      />
+      <section aria-labelledby="compliance-title" className="pt-[clamp(3rem,5.5vw,6.5rem)]">
+        <div className="container-site">
+          <Eyebrow as="h2" id="compliance-title">
+            {hero.eyebrow}
+          </Eyebrow>
+          <p className="reveal mt-[clamp(1.5rem,2.6vw,3rem)] max-w-[60rem] font-serif text-quote font-light text-pretty text-copy">
+            <RichText line={hero.statement} strongClassName="font-bold" />
+          </p>
+        </div>
+      </section>
 
       <div
         id="compliance"
-        className={`container-site scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
+        className={`container-site scroll-mt-16 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="grid gap-[clamp(2.5rem,5vw,6rem)] md:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)]">
           {/* In-page index: stays in view while reading */}

@@ -17,10 +17,21 @@ const nextConfig: NextConfig = {
     return [
       { source: "/sustainability/our-approach", destination: "/sustainability", permanent: true },
       { source: "/about-us", destination: "/about/about-us", permanent: true },
+      // Governance and Compliance moved under Transparency (December 2026).
+      {
+        source: "/about/governance",
+        destination: "/about/transparency/governance",
+        permanent: true,
+      },
+      {
+        source: "/about/compliance",
+        destination: "/about/transparency/compliance",
+        permanent: true,
+      },
       // The Board of Directors now lives on the Governance page.
       {
         source: "/about/board-of-directors",
-        destination: "/about/governance#board-of-directors",
+        destination: "/about/transparency/governance#board-of-directors",
         permanent: true,
       },
       {
@@ -91,7 +102,7 @@ const nextConfig: NextConfig = {
         ["mehrdad-amini", "mehrdad-amini"],
       ].map(([from, to]) => ({
         source: `/${from}`,
-        destination: `/about/governance#${to}`,
+        destination: `/about/transparency/governance#${to}`,
         permanent: true,
       })),
       {
@@ -120,7 +131,7 @@ const nextConfig: NextConfig = {
         ],
         ["/market-manager", "/companies/klaveness-dry-bulk"],
         ["/vep", "/companies/klaveness-dry-bulk"],
-        ["/tellef-thorleifsson", "/about/governance"],
+        ["/tellef-thorleifsson", "/about/transparency/governance"],
         ["/sustainability/our-partners", "/sustainability/stakeholders"],
         ["/emergency", "/contact/offices"],
         ["/recruitment-privacy-notice", "/privacy-policy#recruitment-privacy-notice"],

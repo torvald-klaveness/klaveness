@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ArrowRight } from "@/components/icons";
 import { NavAnchor } from "@/components/ui/NavAnchor";
-import { type NavItem, mainNav, site } from "@/content/site";
+import { type NavItem, hubLink, mainNav, site } from "@/content/site";
 
 const isActive = (pathname: string, href: string) =>
   href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -178,6 +178,25 @@ export function SiteHeader() {
                   </li>
                 );
               })}
+              <li>
+                <Link
+                  href={hubLink.href}
+                  aria-current={
+                    isActive(pathname, hubLink.href)
+                      ? pathname === hubLink.href
+                        ? "page"
+                        : "true"
+                      : undefined
+                  }
+                  className={`ml-[clamp(0.5rem,1vw,1.25rem)] inline-flex h-10 items-center gap-2 rounded-full border px-[clamp(0.875rem,1.2vw,1.5rem)] text-[clamp(0.875rem,0.9375vw,1.125rem)] font-medium transition-colors duration-300 hover:bg-orange hover:text-white ${
+                    isActive(pathname, hubLink.href)
+                      ? "border-orange bg-orange/15"
+                      : "border-orange/70"
+                  }`}
+                >
+                  {hubLink.label}
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -290,6 +309,14 @@ function MobileMenu({
               )}
             </li>
           ))}
+          <li>
+            <Link
+              href={hubLink.href}
+              className="heading-display flex items-center gap-3 py-5 text-[1.75rem]"
+            >
+              {hubLink.label}
+            </Link>
+          </li>
         </ul>
 
         <div className="mt-auto pt-12 text-sm text-white/60">

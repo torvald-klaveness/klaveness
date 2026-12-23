@@ -3,7 +3,6 @@ import { Suspense } from "react";
 
 import { TitleBand } from "@/components/layout/TitleBand";
 import { Newsroom, NewsroomGrid } from "@/components/news/Newsroom";
-import { mainNav } from "@/content/site";
 import { getNewsArticles, getNewsCategories, toNewsCard } from "@/lib/news/articles";
 import { NEWS_PAGE_SIZE } from "@/lib/news/shared";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -11,9 +10,7 @@ import { sharedOpenGraph } from "@/lib/metadata";
 // Articles come from the content repo; see src/lib/news/config.ts.
 export const revalidate = 900;
 
-const description = mainNav
-  .flatMap((item) => item.children ?? [])
-  .find((link) => link.href === "/news")?.description;
+const description = "Stories, announcements and insights from across the Group.";
 
 export const metadata: Metadata = {
   title: "Newsroom",

@@ -55,9 +55,9 @@ export const aboutPage = {
     statement: "How we are governed, how we perform and how we act responsibly.",
   },
   entryPoints: [
-    { icon: "compass", title: "Governance", href: "/about/governance" },
+    { icon: "compass", title: "Governance", href: "/about/transparency/governance" },
     { icon: "chart", title: "Financials", href: "/about/financials" },
-    { icon: "document", title: "Compliance", href: "/about/compliance" },
+    { icon: "document", title: "Compliance", href: "/about/transparency/compliance" },
   ],
   meta: {
     title: "About us",
@@ -290,6 +290,45 @@ export const aboutPage = {
       },
     ],
   },
+} as const;
+
+/*
+ * Transparency: the section page that holds Governance and Compliance as sub-pages.
+ * The sub-menu (tabs) stays in place while you switch between them.
+ */
+export const transparencyPage = {
+  meta: {
+    title: "Transparency",
+    description:
+      "How Klaveness is governed and how we act responsibly: our governance structure and principles, and our compliance programme.",
+  },
+  hero: {
+    eyebrow: "Transparency",
+    statement: [
+      { text: "How we are " },
+      { text: "governed", strong: true },
+      { text: " and how we " },
+      { text: "act responsibly", strong: true },
+    ] satisfies RichLine,
+    image: governanceHeroImage,
+  },
+  intro:
+    "Klaveness believes openness builds trust. Here you can read how the Group is governed, who sits on the Board, and how we work to meet the highest standards of compliance in global shipping.",
+  /** Sub-menu: each item is its own page under /about/transparency. */
+  tabs: [
+    {
+      label: "Governance",
+      href: "/about/transparency/governance",
+      description:
+        "Our governance structure and principles, and the Board of Directors of Rederiaksjeselskapet Torvald Klaveness.",
+    },
+    {
+      label: "Compliance",
+      href: "/about/transparency/compliance",
+      description:
+        "Our Code of Conduct, Counterparty Code of Conduct, whistleblowing channel and Transparency Act report.",
+    },
+  ],
 } as const;
 
 /* Content from klaveness.com/about/governance. */

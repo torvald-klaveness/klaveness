@@ -12,31 +12,20 @@ import type { RichLine } from "@/content/types";
  * until the client supplies their own.
  */
 /**
- * The Trading Efficiency section: its pages, in menu order. The navigation box
- * at the end of every page in the section is built from this list.
+ * The Trading Efficiency Hub: its pages, in menu order. They share one
+ * sub-menu (tabs) under each page's hero; Overview is set in a heavier weight.
  */
-export const tradingEfficiencySection = {
-  eyebrow: "Trading efficiency",
-  title: "Resources",
-  body: "Trading efficiency represents one of the largest opportunities for value creation in shipping. Explore our research, insights, and industry perspectives on the challenges and opportunities ahead.",
+export const tradingEfficiencyHub = {
+  /** Where the sub-menu sits, so switching pages lands on it with the hero scrolled away. */
+  menuId: "hub-menu",
   pages: [
-    { label: "Our direction", href: "/trading-efficiency" },
+    { label: "Overview", href: "/trading-efficiency", emphasis: true },
     { label: "Our definition", href: "/trading-efficiency/explained" },
     { label: "Customer stories", href: "/trading-efficiency/customer-stories" },
     { label: "Thought leadership", href: "/trading-efficiency/thought-leadership" },
-    { label: "Download report", href: "/trading-efficiency/report", download: true },
+    { label: "Download report", href: "/trading-efficiency/report" },
   ],
 } as const;
-
-/** Sub-menu at the top of the Trading Efficiency page: links to its sections, ending with the resources box. */
-export const tradingEfficiencySubmenu = [
-  { label: "Introduction", href: "#intro" },
-  { label: "Why it matters", href: "#why-it-matters" },
-  { label: "The opportunity", href: "#the-opportunity" },
-  { label: "Why now", href: "#why-now" },
-  { label: "Our approach", href: "#our-approach" },
-  { label: "Resources", href: "#resources" },
-] as const;
 
 export const tradingEfficiencyPage = {
   href: "/trading-efficiency",

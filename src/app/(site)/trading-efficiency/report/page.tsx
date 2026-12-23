@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 import { HubSpotForm } from "@/components/forms/HubSpotForm";
-import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
 import {
   Paragraphs,
   Photo,
@@ -14,6 +14,7 @@ import {
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { site } from "@/content/site";
+import { tradingEfficiencyHub } from "@/content/trading-efficiency";
 import { tradingEfficiencyReport as page } from "@/content/trading-efficiency";
 import { sharedOpenGraph } from "@/lib/metadata";
 
@@ -43,6 +44,12 @@ export default function TradingEfficiencyReportPage() {
         nextId="study"
         imagePosition="50% 50%"
         quality={90}
+      />
+
+      <PageTabs
+        label="Trading Efficiency Hub"
+        id={tradingEfficiencyHub.menuId}
+        items={tradingEfficiencyHub.pages}
       />
 
       {/* The study, with the key figures beside it */}
@@ -120,7 +127,10 @@ export default function TradingEfficiencyReportPage() {
                     <dd className="text-body-sm font-semibold whitespace-nowrap">
                       ~{area.value.toFixed(1)}bn
                     </dd>
-                    <span aria-hidden className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                    <span
+                      aria-hidden
+                      className="col-span-2 h-1.5 overflow-hidden rounded-full bg-white/10"
+                    >
                       <span
                         className="block h-full rounded-full bg-orange"
                         style={{ width: `${(area.value / largest) * 100}%` }}
@@ -172,7 +182,6 @@ export default function TradingEfficiencyReportPage() {
           </div>
         </div>
       </section>
-      <TradingEfficiencyNav current={page.href} />
     </>
   );
 }

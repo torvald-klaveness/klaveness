@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 import { PeopleDirectory } from "@/components/about/PeopleDirectory";
-import { PageHero } from "@/components/layout/PageHero";
 import { sectionY } from "@/components/sustainability/blocks";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkedText } from "@/components/ui/LinkedText";
+import { RichText } from "@/components/ui/RichText";
 import { governancePage as page } from "@/content/about";
 import { bioHref, boardPage, people, type PersonSlug } from "@/content/leadership";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -16,12 +17,12 @@ const personLinks = Object.fromEntries(
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/about/governance" },
+  alternates: { canonical: "/about/transparency/governance" },
   openGraph: {
     ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/about/governance",
+    url: "/about/transparency/governance",
   },
 };
 
@@ -30,19 +31,22 @@ export default function GovernancePage() {
 
   return (
     <>
-      <PageHero
-        eyebrow={hero.eyebrow}
-        statement={hero.statement}
-        image={hero.image}
-        nextId="principles"
-        imagePosition="50% 50%"
-      />
+      <section aria-labelledby="governance-title" className="pt-[clamp(3rem,5.5vw,6.5rem)]">
+        <div className="container-site">
+          <Eyebrow as="h2" id="governance-title">
+            {hero.eyebrow}
+          </Eyebrow>
+          <p className="reveal mt-[clamp(1.5rem,2.6vw,3rem)] max-w-[60rem] font-serif text-quote font-light text-pretty text-copy">
+            <RichText line={hero.statement} strongClassName="font-bold" />
+          </p>
+        </div>
+      </section>
 
       {/* Structure and principles: heading stays in view while the list scrolls. */}
       <section
         id="principles"
         aria-labelledby="principles-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-28 ${sectionY}`}
       >
         <div className="container-site grid gap-[clamp(2rem,4vw,5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)]">
           <h2

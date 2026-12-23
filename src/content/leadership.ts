@@ -256,7 +256,7 @@ export type Team = {
 
 export const bioPages = {
   leadership: "/about/executive-committee",
-  board: "/about/governance",
+  board: "/about/transparency/governance",
 } as const;
 
 /** Link that opens a person's bio panel on the page it lives on. */

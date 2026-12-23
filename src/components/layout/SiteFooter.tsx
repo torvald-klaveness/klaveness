@@ -4,20 +4,15 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { ArrowUpRight, LinkedInIcon } from "@/components/icons";
 import { officeHref, offices } from "@/content/offices";
-import { legalNav, mainNav, site } from "@/content/site";
+import { hubLink, legalNav, mainNav, site } from "@/content/site";
 import { NavAnchor } from "@/components/ui/NavAnchor";
 
 export function SiteFooter() {
   // Sections with several built pages get a column of their sub-pages.
   // Contact is covered by the Offices column (cities + team directory).
   const sectionColumns = mainNav.filter(
-    (item) =>
-      (item.children?.length ?? 0) > 1 &&
-      item.href !== "/contact/offices" &&
-      item.href !== "/explore",
+    (item) => (item.children?.length ?? 0) > 1 && item.href !== "/contact/offices",
   );
-  // The Explore menu's pages go in the footer's Explore column.
-  const exploreLinks = mainNav.find((item) => item.href === "/explore")?.children ?? [];
   const year = new Date().getFullYear();
   const { headquarters: hq } = site;
 
@@ -74,11 +69,9 @@ export function SiteFooter() {
                   <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
-            {exploreLinks.map((link) => (
-              <li key={link.href}>
-                <FooterLink href={link.href}>{link.label}</FooterLink>
-              </li>
-            ))}
+            <li>
+              <FooterLink href={hubLink.href}>{hubLink.label}</FooterLink>
+            </li>
           </FooterColumn>
 
           {sectionColumns.map((column) => (

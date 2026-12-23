@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { PageHero } from "@/components/layout/PageHero";
-import { SectionSubmenu } from "@/components/layout/SectionSubmenu";
+import { PageTabs } from "@/components/layout/PageTabs";
 import {
   Paragraphs,
   Photo,
@@ -10,15 +10,10 @@ import {
   split,
 } from "@/components/sustainability/blocks";
 import { DiscoveryLoop } from "@/components/trading-efficiency/DiscoveryLoop";
-import { ReportCta } from "@/components/trading-efficiency/ReportCta";
-import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CountUp } from "@/components/ui/CountUp";
 import { RichText } from "@/components/ui/RichText";
-import {
-  tradingEfficiencyPage as page,
-  tradingEfficiencySubmenu,
-} from "@/content/trading-efficiency";
+import { tradingEfficiencyPage as page, tradingEfficiencyHub } from "@/content/trading-efficiency";
 import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -47,7 +42,11 @@ export default function TradingEfficiencyPage() {
         quality={90}
       />
 
-      <SectionSubmenu items={tradingEfficiencySubmenu} />
+      <PageTabs
+        label="Trading Efficiency Hub"
+        id={tradingEfficiencyHub.menuId}
+        items={tradingEfficiencyHub.pages}
+      />
 
       {/* Introduction */}
       <section
@@ -192,9 +191,6 @@ export default function TradingEfficiencyPage() {
           </div>
         </div>
       </section>
-
-      <ReportCta />
-      <TradingEfficiencyNav current={page.href} />
     </>
   );
 }

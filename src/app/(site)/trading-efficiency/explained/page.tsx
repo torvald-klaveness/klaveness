@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 
 import heroImage from "@/assets/images/trading-efficiency/explained-hero.webp";
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
 import { Ic } from "@/components/trading-efficiency/ExplainerIcon";
-import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import type { ExplainerIcon } from "@/content/trading-efficiency-explained-icons";
+import { tradingEfficiencyHub } from "@/content/trading-efficiency";
 
 import "./explained.css";
 
@@ -162,6 +163,12 @@ export default function TradingEfficiencyExplainedPage() {
         quality={90}
       />
 
+      <PageTabs
+        label="Trading Efficiency Hub"
+        id={tradingEfficiencyHub.menuId}
+        items={tradingEfficiencyHub.pages}
+      />
+
       <div id="te-story">
         {/* 1 The definition */}
         <section
@@ -289,8 +296,6 @@ export default function TradingEfficiencyExplainedPage() {
             </dl>
           </div>
         </section>
-
-        <TradingEfficiencyNav current="/trading-efficiency/explained" />
       </div>
     </>
   );

@@ -4,10 +4,11 @@ import Link from "next/link";
 
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
 import { Paragraphs, SectionIntro, sectionY } from "@/components/sustainability/blocks";
-import { TradingEfficiencyNav } from "@/components/trading-efficiency/TradingEfficiencyNav";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { people } from "@/content/leadership";
+import { tradingEfficiencyHub } from "@/content/trading-efficiency";
 import { thoughtLeadershipPage as page } from "@/content/trading-efficiency-stories";
 import { formatNewsDate } from "@/lib/news/shared";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -25,15 +26,7 @@ export const metadata: Metadata = {
 };
 
 /** Source and date on one line, as the news cards do. */
-function Byline({
-  source,
-  date,
-  label,
-}: {
-  source: string;
-  date: string;
-  label?: string;
-}) {
+function Byline({ source, date, label }: { source: string; date: string; label?: string }) {
   return (
     <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-eyebrow font-medium uppercase">
       <span className="text-orange-ink">{source}</span>
@@ -59,6 +52,12 @@ export default function ThoughtLeadershipPage() {
         quality={90}
       />
 
+      <PageTabs
+        label="Trading Efficiency Hub"
+        id={tradingEfficiencyHub.menuId}
+        items={tradingEfficiencyHub.pages}
+      />
+
       {/* Published insights: our own research and articles */}
       <section
         id="insights"
@@ -78,13 +77,18 @@ export default function ThoughtLeadershipPage() {
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {};
               return (
-                <li key={item.title} className={`reveal ${i ? `reveal-delay-${Math.min(i, 2)}` : ""}`}>
+                <li
+                  key={item.title}
+                  className={`reveal ${i ? `reveal-delay-${Math.min(i, 2)}` : ""}`}
+                >
                   <Link
                     href={item.link.href}
                     {...external}
                     className="group grid overflow-hidden rounded-media bg-panel text-copy md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
                   >
-                    <span className={`relative block aspect-[16/10] overflow-hidden ${item.contain ? "bg-mist" : ""} md:aspect-auto md:min-h-[clamp(16rem,22vw,22rem)]`}>
+                    <span
+                      className={`relative block aspect-[16/10] overflow-hidden ${item.contain ? "bg-mist" : ""} md:aspect-auto md:min-h-[clamp(16rem,22vw,22rem)]`}
+                    >
                       <Image
                         src={item.image}
                         alt={item.imageAlt}
@@ -92,7 +96,9 @@ export default function ThoughtLeadershipPage() {
                         placeholder={item.contain ? "empty" : "blur"}
                         sizes="(min-width: 768px) 45vw, 100vw"
                         className={`transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04] ${
-                          item.contain ? "object-contain p-[clamp(1.5rem,3vw,3rem)]" : "object-cover"
+                          item.contain
+                            ? "object-contain p-[clamp(1.5rem,3vw,3rem)]"
+                            : "object-cover"
                         }`}
                       />
                     </span>
@@ -116,7 +122,9 @@ export default function ThoughtLeadershipPage() {
                             className="size-4 text-orange transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
                           />
                         )}
-                        {item.link.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
+                        {item.link.external ? (
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        ) : null}
                       </span>
                     </span>
                   </Link>
@@ -152,7 +160,9 @@ export default function ThoughtLeadershipPage() {
                         sizes="72px"
                         className="size-[clamp(3.5rem,4.4vw,4.5rem)] shrink-0 rounded-full bg-mist object-cover object-top"
                       />
-                      <p className="text-body-sm font-light text-pretty text-ink-muted">{item.people}</p>
+                      <p className="text-body-sm font-light text-pretty text-ink-muted">
+                        {item.people}
+                      </p>
                     </div>
                   </div>
                   <div>
@@ -173,7 +183,9 @@ export default function ThoughtLeadershipPage() {
                       srContext={`: ${item.headline}`}
                       className="mt-[clamp(1rem,1.6vw,1.5rem)]"
                     >
-                      {item.paywalled ? `Read on ${item.outlet} (subscription)` : `Read on ${item.outlet}`}
+                      {item.paywalled
+                        ? `Read on ${item.outlet} (subscription)`
+                        : `Read on ${item.outlet}`}
                     </ArrowLink>
                   </div>
                 </li>
@@ -182,8 +194,6 @@ export default function ThoughtLeadershipPage() {
           </div>
         </section>
       ) : null}
-
-      <TradingEfficiencyNav current={page.href} />
     </>
   );
 }
