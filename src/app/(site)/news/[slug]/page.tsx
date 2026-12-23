@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
         className="container-site pt-[clamp(3rem,5vw,6rem)] pb-[clamp(2.75rem,4.5vw,5.5rem)]"
       >
         <div className="mx-auto max-w-[52rem]">
-          {cover && article.cover ? (
+          {cover && article.cover && !article.hideCoverInArticle ? (
             <figure className="mb-[clamp(2.5rem,4vw,4.5rem)]">
               <Image
                 src={cover.src}

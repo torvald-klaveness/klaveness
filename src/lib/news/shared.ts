@@ -20,6 +20,11 @@ export type NewsArticle = {
   updated?: string;
   categories: string[];
   cover?: NewsImage;
+  /**
+   * `coverInArticle: false` in the frontmatter: the cover is the Newsroom thumbnail
+   * only, and the article opens with its own first image or video instead.
+   */
+  hideCoverInArticle?: boolean;
   /** Markdown body. */
   body: string;
   /** Repo path of the Markdown file; images in the body are relative to it. */

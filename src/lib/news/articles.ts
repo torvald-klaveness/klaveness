@@ -93,6 +93,7 @@ function parseArticle(raw: string, file: string, snapshot: NewsSnapshot): NewsAr
     updated,
     categories,
     cover,
+    hideCoverInArticle: data.coverInArticle === false,
     body,
     file,
   };
