@@ -12,12 +12,12 @@ import { sharedOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/about/klaveness-finans" },
+  alternates: { canonical: "/companies/klaveness-finans" },
   openGraph: {
     ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/about/klaveness-finans",
+    url: "/companies/klaveness-finans",
   },
 };
 
@@ -130,12 +130,12 @@ export default function KlavenessFinansPage() {
                   </span>
                   <span
                     aria-hidden
-                    className="font-serif text-[clamp(2.5rem,4vw,4.5rem)] leading-none font-light text-white/20"
+                    className="text-eyebrow font-medium text-orange"
                   >
-                    0{index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="heading-display mt-[clamp(1.25rem,2vw,2.25rem)] text-[clamp(1.375rem,1.9vw,2.125rem)] text-white xl:min-h-[2.4em]">
+                <h3 className="heading-display mt-[clamp(1.25rem,2vw,2.25rem)] text-card text-white xl:min-h-[2.4em]">
                   {area.title}
                 </h3>
                 <Paragraphs
@@ -145,9 +145,7 @@ export default function KlavenessFinansPage() {
                 {"holdings" in area ? (
                   <div className="mt-auto pt-[clamp(1.5rem,2.4vw,2.75rem)]">
                     <div className="border-t border-white/15 pt-[clamp(1rem,1.6vw,1.75rem)]">
-                      <p className="text-eyebrow font-bold tracking-[0.1em] text-orange uppercase">
-                        {area.holdings.label}
-                      </p>
+                      <Eyebrow tone="light">{area.holdings.label}</Eyebrow>
                       <ul className="mt-4 flex flex-nowrap items-center gap-[clamp(1rem,1.6vw,1.75rem)]">
                         {area.holdings.items.map((holding) => (
                           <li key={holding.name}>
@@ -190,7 +188,7 @@ export default function KlavenessFinansPage() {
                 const person = people[slug];
                 return (
                   <li key={slug} className="flex items-center gap-[clamp(1.25rem,2vw,2.25rem)]">
-                    <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+                    <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-media bg-mist">
                       <Image
                         src={person.image}
                         alt={`Portrait of ${person.name}`}
@@ -200,7 +198,7 @@ export default function KlavenessFinansPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="heading-display text-[clamp(1.375rem,2vw,2.25rem)] text-copy">
+                      <p className="heading-display text-card text-copy">
                         {person.name}
                       </p>
                       <p className="mt-1 text-body-sm font-light text-pretty text-copy">

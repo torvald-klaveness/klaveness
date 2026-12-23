@@ -54,7 +54,7 @@ export default function TradingEfficiencyReportPage() {
       <section
         id="study"
         aria-labelledby="study-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-start ${split.textImage}`}>
           <div className="reveal">
@@ -86,7 +86,7 @@ export default function TradingEfficiencyReportPage() {
                 <dt className="text-body-sm font-light text-white/80">
                   {figures.identified.label}
                 </dt>
-                <dd className="heading-display text-[clamp(2.5rem,4.2vw,5rem)] leading-none">
+                <dd className="heading-display text-stat leading-none">
                   {figures.identified.value}
                 </dd>
               </div>
@@ -137,7 +137,7 @@ export default function TradingEfficiencyReportPage() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-[clamp(1rem,1.6vw,1.5rem)] text-[0.8125rem] leading-relaxed font-light text-pretty text-white/60">
+              <p className="mt-[clamp(1rem,1.6vw,1.5rem)] text-body-sm font-light text-pretty text-white/60">
                 {figures.caveat}
               </p>
             </div>

@@ -42,7 +42,7 @@ export default function BaumarinePage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
@@ -102,7 +102,7 @@ export default function BaumarinePage() {
       <section aria-label="Stronger Together" className={sectionY}>
         <div className="reveal container-site flex flex-col items-center text-center">
           <p className="max-w-[min(100%,56rem)] font-serif text-quote font-light text-balance text-copy">
-            <RichText line={closing.statement} strongClassName="font-semibold" />
+            <RichText line={closing.statement} strongClassName="font-bold" />
           </p>
         </div>
       </section>
@@ -118,7 +118,7 @@ export default function BaumarinePage() {
               {contact.title}
             </h2>
             <div className="flex items-center gap-[clamp(1.25rem,2vw,2.25rem)]">
-              <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+              <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-media bg-mist">
                 <Image
                   src={contact.image}
                   alt={contact.imageAlt}
@@ -129,7 +129,7 @@ export default function BaumarinePage() {
                 />
               </div>
               <div className="min-w-0">
-                <p className="heading-display text-[clamp(1.375rem,2vw,2.25rem)] text-copy">
+                <p className="heading-display text-card text-copy">
                   {contact.name}
                 </p>
                 <p className="mt-1 text-body-sm font-light text-pretty text-copy">{contact.role}</p>

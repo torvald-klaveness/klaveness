@@ -85,7 +85,7 @@ export function TimelineCarousel({ entries, heading, labelledBy }: TimelineCarou
                     src={entry.image}
                     alt={entry.imageAlt}
                     sizes="182px"
-                    className="h-[78%] w-auto rounded-[0.75rem] grayscale"
+                    className="h-[78%] w-auto rounded-media grayscale"
                   />
                 ) : (
                   <Image

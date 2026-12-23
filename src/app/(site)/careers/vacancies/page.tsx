@@ -56,7 +56,7 @@ export default function VacanciesPage() {
                     href={vacancy.href}
                     className="group grid items-center gap-2 py-[clamp(1.25rem,2vw,2rem)] md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto] md:gap-6"
                   >
-                    <span className="heading-display text-[clamp(1.25rem,1.8vw,2rem)] text-copy">
+                    <span className="heading-display text-card text-copy">
                       {vacancy.title}
                     </span>
                     <span className="text-body-sm font-light text-copy">{vacancy.company}</span>

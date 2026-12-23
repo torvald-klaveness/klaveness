@@ -61,7 +61,7 @@ export default function FinancialsPage() {
               >
                 <dt className="text-body-sm font-medium text-copy">{item.label}</dt>
                 <dd className="mt-[clamp(0.75rem,1.4vw,1.5rem)]">
-                  <span className="heading-display block text-[clamp(2.5rem,4.6vw,5.5rem)] leading-none text-copy">
+                  <span className="heading-display block text-stat leading-none text-copy">
                     <CountUp value={item.values[0]} prefix={item.prefix} suffix={item.suffix} />
                   </span>
                   <span className="mt-[clamp(0.5rem,0.9vw,1rem)] block text-[clamp(0.8125rem,0.94vw,1.0625rem)] font-light text-ink-muted">
@@ -184,7 +184,7 @@ export default function FinancialsPage() {
               </span>
               <span className="block">
                 <Eyebrow>Latest</Eyebrow>
-                <span className="heading-display mt-[clamp(0.75rem,1.2vw,1.25rem)] block text-[clamp(2.5rem,4.2vw,5rem)] leading-none text-copy">
+                <span className="heading-display mt-[clamp(0.75rem,1.2vw,1.25rem)] block text-stat leading-none text-copy">
                   {latest.year}
                 </span>
                 <span className="mt-[clamp(0.5rem,0.8vw,0.875rem)] block text-body-sm font-light text-copy">

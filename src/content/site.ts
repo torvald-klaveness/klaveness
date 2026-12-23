@@ -46,7 +46,7 @@ export const mainNav: NavItem[] = [
     href: "/about/about-us",
     children: [
       { label: "About us", href: "/about/about-us" },
-      { label: "Leadership", href: "/about/executive-committee" },
+      { label: "Leadership", href: "/about/leadership" },
       { label: "Financials", href: "/about/financials" },
       { label: "Transparency", href: "/about/transparency" },
     ],
@@ -63,7 +63,7 @@ export const mainNav: NavItem[] = [
       },
       { label: "Klaveness Digital", href: "https://www.klavenessdigital.com", external: true },
       { label: "Klaveness Dry Bulk", href: "/companies/klaveness-dry-bulk" },
-      { label: "Klaveness Finans", href: "/about/klaveness-finans" },
+      { label: "Klaveness Finans", href: "/companies/klaveness-finans" },
       { label: "Barklav", href: "https://barklav.ro/", external: true },
     ],
   },

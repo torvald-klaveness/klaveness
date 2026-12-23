@@ -67,7 +67,7 @@ export default function PartnersPage() {
                         className="disclosure group rounded-xl bg-panel ring-1 ring-transparent transition-[background-color,box-shadow] duration-300 open:bg-white open:shadow-[0_12px_40px_-24px_rgb(0_20_70/0.35)] open:ring-grey-50/70 hover:bg-mist open:hover:bg-white"
                       >
                         <summary className="flex cursor-pointer list-none items-center gap-[clamp(1rem,1.6vw,1.75rem)] rounded-xl px-[clamp(1.25rem,2vw,2.25rem)] py-[clamp(1rem,1.5vw,1.6rem)] [&::-webkit-details-marker]:hidden">
-                          <h4 className="heading-display flex-1 text-[clamp(1.125rem,1.5vw,1.75rem)] text-copy">
+                          <h4 className="heading-display flex-1 text-card text-copy">
                             {item.name}
                           </h4>
                           <span aria-hidden className="relative size-4 shrink-0 text-orange">

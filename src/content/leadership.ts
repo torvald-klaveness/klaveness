@@ -255,7 +255,7 @@ export type Team = {
 };
 
 export const bioPages = {
-  leadership: "/about/executive-committee",
+  leadership: "/about/leadership",
   board: "/about/transparency/governance",
 } as const;
 

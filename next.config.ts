@@ -45,7 +45,10 @@ const nextConfig: NextConfig = {
         destination: "/careers/working-with-us",
         permanent: true,
       },
-      // Klaveness Holding is now Klaveness Finans, under About.
+      // Addresses match the menu (December 2026): Leadership and Klaveness Finans (under Companies).
+      { source: "/about/executive-committee", destination: "/about/leadership", permanent: true },
+      { source: "/about/klaveness-finans", destination: "/companies/klaveness-finans", permanent: true },
+      // Klaveness Holding is now Klaveness Finans.
       ...[
         "/businesses/klaveness-holding",
         "/about/klaveness-holding",
@@ -53,7 +56,7 @@ const nextConfig: NextConfig = {
         "/about/ownership-and-investments",
       ].map((source) => ({
         source,
-        destination: "/about/klaveness-finans",
+        destination: "/companies/klaveness-finans",
         permanent: true,
       })),
       // Trading Efficiency (menu label) lives at /trading-efficiency. It was briefly at
@@ -84,13 +87,13 @@ const nextConfig: NextConfig = {
         "nadia-naess",
       ].map((slug) => ({
         source: `/${slug}`,
-        destination: `/about/executive-committee#${slug}`,
+        destination: `/about/leadership#${slug}`,
         permanent: true,
       })),
       // Gøran Andreassen has left; his old bio page goes to the team page.
       {
         source: "/goran-andreassen",
-        destination: "/about/executive-committee",
+        destination: "/about/leadership",
         permanent: true,
       },
       // Same for the Board of Directors bios (the old site spelled one slug "trstad").

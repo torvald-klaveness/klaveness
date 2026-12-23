@@ -205,7 +205,7 @@ export function TeamDirectory({ sections, bios, officesHref }: Props) {
                         className="grid gap-y-5 py-[clamp(1.75rem,3vw,3.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-[clamp(2rem,4vw,5rem)]"
                       >
                         <header className="md:sticky md:top-28 md:self-start">
-                          <h3 className="heading-display text-[clamp(1.375rem,1.8vw,2.125rem)] text-copy">
+                          <h3 className="heading-display text-card text-copy">
                             {dep.title}
                           </h3>
                           <Emails emails={emails} className="mt-2" />

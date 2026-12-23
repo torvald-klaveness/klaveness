@@ -60,7 +60,7 @@ export default function ThoughtLeadershipPage() {
       <section
         id="insights"
         aria-labelledby="insights-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className="reveal max-w-[52rem]">
@@ -102,22 +102,27 @@ export default function ThoughtLeadershipPage() {
                     </span>
                     <span className="flex flex-col p-[clamp(1.5rem,3vw,3.5rem)]">
                       <Byline source={item.source} date={item.date} />
-                      <span className="heading-display mt-[clamp(1rem,1.6vw,1.5rem)] block text-[clamp(1.5rem,2.2vw,2.5rem)] text-pretty">
+                      <span className="heading-display mt-[clamp(1rem,1.6vw,1.5rem)] block text-card text-pretty">
                         {item.title}
                       </span>
                       <span className="mt-[clamp(0.75rem,1.2vw,1.25rem)] block text-body font-light text-pretty">
                         {item.summary}
                       </span>
-                      <span className="mt-auto inline-flex items-center gap-2 pt-[clamp(1.5rem,2.4vw,2.5rem)] text-body-sm font-semibold">
-                        <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-orange">
+                      {/* Same look as ArrowLink (the whole card is the link, so it can't nest one). */}
+                      <span className="mt-auto inline-flex items-center gap-[clamp(0.75rem,1.4vw,1.75rem)] pt-[clamp(1.5rem,2.4vw,2.5rem)] text-label font-semibold text-copy">
+                        <span className="relative">
                           {item.link.label}
+                          <span
+                            aria-hidden
+                            className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
+                          />
                         </span>
                         {item.link.external ? (
-                          <ArrowUpRight aria-hidden className="size-4 text-orange" />
+                          <ArrowUpRight aria-hidden className="size-[1.1em] shrink-0 text-orange" />
                         ) : (
                           <ArrowRight
                             aria-hidden
-                            className="size-4 text-orange transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
+                            className="size-[1.1em] shrink-0 text-orange transition-transform duration-500 ease-out-expo group-hover:translate-x-1"
                           />
                         )}
                         {item.link.external ? (
@@ -135,7 +140,7 @@ export default function ThoughtLeadershipPage() {
 
       {/* In the media: headlines, with a short summary and who spoke */}
       {media.items.length ? (
-        <section id="in-the-media" aria-labelledby="media-title" className={sectionY}>
+        <section id="in-the-media" aria-labelledby="media-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
           <div className="container-site">
             <div className="reveal max-w-[52rem]">
               <SectionIntro id="media-title" eyebrow={media.eyebrow} title={media.title} />
@@ -164,7 +169,7 @@ export default function ThoughtLeadershipPage() {
                     </div>
                   </div>
                   <div>
-                    <h3 className="heading-display text-[clamp(1.375rem,1.9vw,2.125rem)] text-pretty text-copy">
+                    <h3 className="heading-display text-card text-pretty text-copy">
                       {item.headline}
                     </h3>
                     <p className="mt-[clamp(0.5rem,0.9vw,1rem)] text-body font-light text-pretty text-copy">

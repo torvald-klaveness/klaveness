@@ -50,7 +50,7 @@ const MOVED_PAGES = {
   "/team": "/contact/team",
   "/baumarine": "/companies/klaveness-dry-bulk/baumarine",
   "/businesses/klaveness-dry-bulk": "/companies/klaveness-dry-bulk",
-  "/businesses/klaveness-holding": "/about/klaveness-finans",
+  "/businesses/klaveness-holding": "/companies/klaveness-finans",
   "/sustainability/our-approach": "/sustainability",
   "/sustainability/trading-efficiency": "/trading-efficiency",
   "/trading-efficiency-report-download": "/trading-efficiency/report",
@@ -74,7 +74,7 @@ const BOARD = [
   "rebekka-glasser-herlofsen",
   "mehrdad-amini",
 ];
-for (const slug of LEADERSHIP) MOVED_PAGES[`/${slug}`] = `/about/executive-committee#${slug}`;
+for (const slug of LEADERSHIP) MOVED_PAGES[`/${slug}`] = `/about/leadership#${slug}`;
 for (const slug of BOARD) MOVED_PAGES[`/${slug}`] = `/about/governance#${slug}`;
 
 /* Pages the new site has at the same address. */
@@ -83,8 +83,8 @@ const SAME_PAGES = new Set([
   "/news",
   "/about/about-us",
   "/about/governance",
-  "/about/executive-committee",
-  "/about/klaveness-finans",
+  "/about/leadership",
+  "/companies/klaveness-finans",
   "/about/financials",
   "/about/compliance",
   "/careers",

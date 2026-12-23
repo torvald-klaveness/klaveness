@@ -44,7 +44,7 @@ export default function CustomerStoriesPage() {
       <section
         id="stories"
         aria-labelledby="stories-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)] pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <SectionIntro
@@ -91,7 +91,7 @@ export default function CustomerStoriesPage() {
                       </p>
                       <h2
                         id={`${story.slug}-title`}
-                        className="heading-display mt-[clamp(1rem,1.6vw,1.75rem)] text-[clamp(1.625rem,2.5vw,3rem)] text-pretty text-copy"
+                        className="heading-display mt-[clamp(1rem,1.6vw,1.75rem)] text-title text-pretty text-copy"
                       >
                         {story.title}
                       </h2>

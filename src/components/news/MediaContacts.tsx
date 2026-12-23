@@ -40,7 +40,7 @@ export function MediaContacts() {
           <ul className="grid gap-[clamp(2rem,3vw,3.5rem)] sm:grid-cols-2">
             {contacts.map((person) => (
               <li key={person.name} className="flex flex-col gap-[clamp(1rem,1.5vw,1.75rem)]">
-                <div className="relative aspect-[4/5] w-[clamp(9rem,13vw,15rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+                <div className="relative aspect-[4/5] w-[clamp(9rem,13vw,15rem)] shrink-0 overflow-hidden rounded-media bg-mist">
                   <Image
                     src={person.image}
                     alt={person.alt}
@@ -51,7 +51,7 @@ export function MediaContacts() {
                   />
                 </div>
                 <div className="min-w-0">
-                  <p className="heading-display text-[clamp(1.25rem,1.8vw,2rem)] text-copy">
+                  <p className="heading-display text-card text-copy">
                     {person.name}
                   </p>
                   <p className="mt-1 text-body-sm font-light text-pretty text-copy">

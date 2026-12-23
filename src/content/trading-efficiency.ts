@@ -41,7 +41,7 @@ export const tradingEfficiencyPage = {
     image: heroImage,
   },
   intro: {
-    eyebrow: "Trading efficiency",
+    eyebrow: "Our direction",
     // One-line summary from the internal "Our strategic direction" page (December 2026).
     statement:
       "Trading efficiency is how we look for better ways to create value across the wider shipping system.",

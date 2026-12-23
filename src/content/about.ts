@@ -396,7 +396,7 @@ export const financialsPage = {
     ],
     groups: [
       {
-        title: "Profit and Loss",
+        title: "Profit and loss",
         rows: [
           { label: "Gross operating revenue", values: ["315", "409", "434"] },
           { label: "EBITDA", values: ["65", "115", "123"] },
@@ -411,7 +411,7 @@ export const financialsPage = {
         ],
       },
       {
-        title: "Balance Sheet",
+        title: "Balance sheet",
         rows: [
           { label: "Total assets", values: ["963", "902", "873"] },
           { label: "Total equity (incl. minority interests)", values: ["560", "578", "512"] },

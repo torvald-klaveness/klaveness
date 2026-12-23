@@ -53,7 +53,7 @@ export default function StakeholdersPage() {
             <Eyebrow as="h2" id="intro-title">
               {intro.eyebrow}
             </Eyebrow>
-            <p className="mt-[clamp(1.75rem,3.3vw,4rem)] font-serif text-quote font-light text-pretty text-copy">
+            <p className="mt-[clamp(1.5rem,2.6vw,3rem)] font-serif text-quote font-light text-pretty text-copy">
               {intro.statement}
             </p>
             <Paragraphs
@@ -75,7 +75,7 @@ export default function StakeholdersPage() {
                   >
                     <summary className="flex cursor-pointer list-none items-center gap-[clamp(1rem,1.6vw,1.75rem)] rounded-xl px-[clamp(1.25rem,2vw,2.25rem)] py-[clamp(1rem,1.5vw,1.6rem)] [&::-webkit-details-marker]:hidden">
                       <Icon className="size-[clamp(2rem,2.4vw,2.75rem)] shrink-0 text-navy" />
-                      <h3 className="heading-display flex-1 text-[clamp(1.25rem,1.8vw,2.125rem)] text-copy">
+                      <h3 className="heading-display flex-1 text-card text-copy">
                         {group.name}
                       </h3>
                       {/* Plus that turns into a minus when open */}

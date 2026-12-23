@@ -47,7 +47,7 @@ export default function KlavenessDryBulkPage() {
       <section
         id="intro"
         aria-labelledby="intro-title"
-        className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+        className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
       >
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>
@@ -147,7 +147,7 @@ export default function KlavenessDryBulkPage() {
                     className="object-cover"
                   />
                 </span>
-                <span className="heading-display mt-[clamp(0.875rem,1.3vw,1.5rem)] block text-[clamp(1.125rem,1.55vw,1.75rem)] text-copy">
+                <span className="heading-display mt-[clamp(0.875rem,1.3vw,1.5rem)] block text-card text-copy">
                   {person.name}
                 </span>
                 <span className="mt-1 block text-body-sm font-light text-pretty text-copy">

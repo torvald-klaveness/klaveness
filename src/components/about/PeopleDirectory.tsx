@@ -83,7 +83,7 @@ export function PeopleDirectory({ teams }: { teams: readonly Readonly<Team>[] })
                         className={`heading-display mt-[clamp(0.9rem,1.3vw,1.5rem)] block text-copy ${
                           compact
                             ? "text-[clamp(1.0625rem,1.3vw,1.5rem)]"
-                            : "text-[clamp(1.125rem,1.55vw,1.875rem)]"
+                            : "text-card"
                         }`}
                       >
                         {person.name}

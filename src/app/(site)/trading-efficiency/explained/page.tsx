@@ -154,7 +154,7 @@ export default function TradingEfficiencyExplainedPage() {
     <>
       <ScrollToTop />
       <PageHero
-        eyebrow="Trading efficiency explained"
+        eyebrow="Our definition"
         statement={[
           { text: "What is " },
           { text: "trading efficiency", strong: true },
@@ -172,7 +172,7 @@ export default function TradingEfficiencyExplainedPage() {
         <section
           id="te-definition"
           aria-labelledby="te-definition-title"
-          className={`scroll-mt-16 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
+          className={`scroll-mt-40 ${sectionY} pt-[clamp(3rem,5.5vw,6.5rem)]`}
         >
           <div className="container-site">
             <Heading
@@ -253,7 +253,7 @@ export default function TradingEfficiencyExplainedPage() {
                     i ? "bg-navy text-white" : "bg-panel text-copy"
                   }`}
                 >
-                  <h3 className="heading-display text-[clamp(1.5rem,2.2vw,2.5rem)]">{a.title}</h3>
+                  <h3 className="heading-display text-card">{a.title}</h3>
                   <p
                     className={`mt-[clamp(0.75rem,1.2vw,1.25rem)] text-body font-light text-pretty ${
                       i ? "text-white/85" : ""
@@ -268,7 +268,7 @@ export default function TradingEfficiencyExplainedPage() {
         </section>
 
         {/* 4 What it looks like: each loss and its explanation on one row */}
-        <section id="te-leaks" aria-labelledby="te-leaks-title" className={sectionY}>
+        <section id="te-leaks" aria-labelledby="te-leaks-title" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
           <div className="container-site">
             <Heading
               id="te-leaks-title"
@@ -284,7 +284,7 @@ export default function TradingEfficiencyExplainedPage() {
                 >
                   <dt className="flex items-baseline gap-[clamp(1rem,1.6vw,1.75rem)]">
                     <span className="text-eyebrow font-medium text-orange-ink">{num(i)}</span>
-                    <span className="heading-display text-[clamp(1.5rem,2.2vw,2.5rem)] text-copy">
+                    <span className="heading-display text-card text-copy">
                       {l.title}
                     </span>
                   </dt>

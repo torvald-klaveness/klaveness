@@ -130,7 +130,7 @@ export default function TradingEfficiencyPage() {
                 <dt className="text-body-sm font-light text-pretty text-white/80">
                   {figure.label}
                 </dt>
-                <dd className="heading-display text-[clamp(2.75rem,5.2vw,6rem)] leading-none whitespace-nowrap text-white">
+                <dd className="heading-display text-stat leading-none whitespace-nowrap text-white">
                   {"value" in figure ? (
                     <CountUp value={figure.value} prefix={figure.prefix} suffix={figure.suffix} />
                   ) : (
@@ -165,7 +165,7 @@ export default function TradingEfficiencyPage() {
       <section
         id="our-approach"
         aria-labelledby="approach-title"
-        className={`scroll-mt-40 ${sectionY}`}
+        className={`scroll-mt-40 ${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
       >
         <div className="container-site">
           <div className={`items-center ${split.textImage}`}>

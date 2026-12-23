@@ -9,12 +9,12 @@ import { sharedOpenGraph } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: page.meta.title,
   description: page.meta.description,
-  alternates: { canonical: "/about/executive-committee" },
+  alternates: { canonical: "/about/leadership" },
   openGraph: {
     ...sharedOpenGraph,
     title: page.meta.title,
     description: page.meta.description,
-    url: "/about/executive-committee",
+    url: "/about/leadership",
   },
 };
 

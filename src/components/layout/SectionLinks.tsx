@@ -45,7 +45,7 @@ export function SectionLinks({
                   />
                 </span>
                 <span className="mt-[clamp(0.75rem,1.2vw,1.25rem)] flex items-center justify-between gap-3">
-                  <span className="heading-display text-[clamp(1.125rem,1.55vw,1.75rem)] text-copy">
+                  <span className="heading-display text-card text-copy">
                     {page.label}
                   </span>
                   <ArrowRight className="size-[clamp(1.1rem,1.3vw,1.5rem)] shrink-0 text-orange transition-transform duration-500 ease-out-expo group-hover:translate-x-1.5" />

@@ -53,7 +53,7 @@ export const officesPage = {
     {
       city: "Oslo",
       id: "oslo",
-      title: "Headquarters - Oslo, Norway",
+      title: "Oslo, Norway (headquarters)",
       area: "Headquarters",
       entities: [],
       paragraphs: [
@@ -89,7 +89,7 @@ export const officesPage = {
     {
       city: "Dubai",
       id: "dubai",
-      title: "Dubai, UAE",
+      title: "Dubai, United Arab Emirates",
       area: "United Arab Emirates",
       entities: [
         "Klaveness Asia Pte. Ltd. (FZ Branch)",
@@ -124,7 +124,7 @@ export const officesPage = {
     {
       city: "Manila",
       id: "manila",
-      title: "The Philippines, Manila",
+      title: "Manila, Philippines",
       area: "Philippines",
       entities: ["Klaveness Shore Services Inc."],
       paragraphs: [

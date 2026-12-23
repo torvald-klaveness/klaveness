@@ -66,7 +66,7 @@ export default function KlavenessCharteringPage() {
                   className="flex flex-col-reverse gap-1 pt-6 md:flex-row-reverse md:items-baseline md:justify-between md:border-b md:border-grey-50/70 md:py-[clamp(1.25rem,2vw,2.25rem)]"
                 >
                   <dt className="text-body-sm font-light text-copy md:text-right">{stat.label}</dt>
-                  <dd className="heading-display text-[clamp(2.25rem,4.4vw,5.25rem)] leading-none text-copy">
+                  <dd className="heading-display text-stat leading-none text-copy">
                     <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                   </dd>
                 </div>
