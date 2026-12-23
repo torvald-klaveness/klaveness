@@ -34,7 +34,7 @@ export default function KlavenessCharteringPage() {
         statement={hero.statement}
         image={hero.image}
         nextId="services"
-        imagePosition="70% 50%"
+        imagePosition="77% 50%"
       />
 
       <PageTabs label="Klaveness Dry Bulk" items={dryBulkHub.pages} />

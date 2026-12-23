@@ -6,6 +6,7 @@ import jitenMehraImage from "@/assets/images/companies/klaveness-dry-bulk/jiten-
 import peterBekkestadImage from "@/assets/images/companies/klaveness-dry-bulk/peter-bekkestad.webp";
 import petterMarkussenImage from "@/assets/images/companies/klaveness-dry-bulk/petter-markussen.webp";
 import michaelJorgensenImage from "@/assets/images/companies/klaveness-dry-bulk/michael-jorgensen.webp";
+import charteringHeroImage from "@/assets/images/companies/klaveness-dry-bulk/chartering-grain-loading.webp";
 import heroImage from "@/assets/images/companies/klaveness-dry-bulk/hero-operations.webp";
 import kdbHeroImage from "@/assets/images/home/klaveness-dry-bulk.webp";
 import teamImage from "@/assets/images/companies/klaveness-dry-bulk/colleague-at-screens.webp";
@@ -65,9 +66,8 @@ export const dryBulkPage = {
     },
     closing:
       "As a leading operator in the global dry bulk industry and manager of the world’s largest Panamax pool, we aim to align cargo and vessel economics through disciplined execution and differentiated structures.",
-    image: teamImage,
-    imageAlt:
-      "A Klaveness Dry Bulk colleague working at his desk, with market dashboards and a weather map on his screens",
+    image: heroImage,
+    imageAlt: "Klaveness Dry Bulk colleagues discussing market data on large screens in the operations room",
   },
   management: {
     title: "Management team",
@@ -114,8 +114,9 @@ export const dryBulkPage = {
       "Much of this starts with our customers. In dedicated workshops, we sit down with cargo owners and shipowners to look at the full life of a freight decision, from early planning and documentation to freight structures and their financial impact, and to find where value is being lost.",
       "Internally, BulkView is our sandbox for testing new ideas in practice. Tools such as Trading Optimizer help our chartering teams understand market dynamics and adjust their strategies, and when an idea proves its value beyond a single use, it is developed further, as Pre-Vetting was when it moved from Klaveness Dry Bulk to Klaveness Digital.",
     ],
-    image: heroImage,
-    imageAlt: "Klaveness Dry Bulk colleagues discussing market data on large screens in the operations room",
+    image: teamImage,
+    imageAlt:
+      "A Klaveness Dry Bulk colleague working at his desk, with market dashboards and a weather map on his screens",
   },
 } as const;
 
@@ -133,7 +134,7 @@ export const charteringPage = {
       { text: "cargo owners and shipowners", strong: true },
       { text: " across the global dry bulk market" },
     ] satisfies RichLine,
-    image: heroImage,
+    image: charteringHeroImage,
   },
   services: {
     eyebrow: "Our services",
