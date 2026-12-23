@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { TitleBand } from "@/components/layout/TitleBand";
+import { MediaContacts } from "@/components/news/MediaContacts";
 import { NewsCardItem } from "@/components/news/NewsCardItem";
 import { getNewsArticles, toNewsCard } from "@/lib/news/articles";
 import { sharedOpenGraph } from "@/lib/metadata";
@@ -68,7 +69,10 @@ export default async function NewsArchivePage({ params }: PageProps<"/news/page/
         breadcrumb={[{ label: "News", href: "/news" }, { label: `Page ${page}` }]}
       />
 
-      <section aria-label="Articles" className="pt-[clamp(3rem,5vw,6rem)] pb-32 md:pb-44">
+      <section
+        aria-label="Articles"
+        className="pt-[clamp(3rem,5vw,6rem)] pb-[clamp(5rem,8vw,9rem)]"
+      >
         <div className="container-site">
           <ul className="grid gap-14 md:grid-cols-3 md:gap-x-6 md:gap-y-20 lg:gap-x-8">
             {cards.map((article) => (
@@ -93,6 +97,8 @@ export default async function NewsArchivePage({ params }: PageProps<"/news/page/
           </nav>
         </div>
       </section>
+
+      <MediaContacts />
     </>
   );
 }

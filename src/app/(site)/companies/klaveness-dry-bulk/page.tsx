@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
-import { OperationsMap } from "@/components/companies/OperationsMap";
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import {
   Paragraphs,
   Photo,
@@ -10,10 +12,8 @@ import {
   split,
 } from "@/components/sustainability/blocks";
 import { ArrowLink } from "@/components/ui/ArrowLink";
-import { CountUp } from "@/components/ui/CountUp";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { RichText } from "@/components/ui/RichText";
-import { dryBulkPage as page } from "@/content/companies";
+import { dryBulkHub, dryBulkPage as page } from "@/content/companies";
 import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -29,10 +29,11 @@ export const metadata: Metadata = {
 };
 
 export default function KlavenessDryBulkPage() {
-  const { hero, intro, services, baumarine, innovation } = page;
+  const { hero, intro, innovation, management } = page;
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -40,6 +41,8 @@ export default function KlavenessDryBulkPage() {
         nextId="intro"
         imagePosition="35% 50%"
       />
+
+      <PageTabs label="Klaveness Dry Bulk" items={dryBulkHub.pages} />
 
       {/* Much more than your traditional operator */}
       <section
@@ -91,79 +94,8 @@ export default function KlavenessDryBulkPage() {
         </div>
       </section>
 
-      {/* Our services — Klaveness Chartering, key figures and the live operations map */}
-      <section aria-labelledby="services-title" className={sectionY}>
-        <div className="container-site">
-          <Eyebrow as="h2" id="services-title" className="reveal">
-            {services.eyebrow}
-          </Eyebrow>
-
-          <div className={`mt-[clamp(1.5rem,2.6vw,3rem)] items-start ${split.textImage}`}>
-            <div className="reveal">
-              <h3 className="heading-display text-section text-copy">{services.title}</h3>
-              <Paragraphs
-                items={services.paragraphs}
-                className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
-              />
-            </div>
-
-            <dl className="reveal reveal-delay-1 grid grid-cols-3 gap-4 border-t border-grey-50/70 md:grid-cols-1 md:gap-0">
-              {services.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="flex flex-col-reverse gap-1 pt-6 md:flex-row-reverse md:items-baseline md:justify-between md:border-b md:border-grey-50/70 md:py-[clamp(1.25rem,2vw,2.25rem)]"
-                >
-                  <dt className="text-body-sm font-light text-copy md:text-right">{stat.label}</dt>
-                  <dd className="heading-display text-[clamp(2.25rem,4.4vw,5.25rem)] leading-none text-copy">
-                    <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="reveal mt-[clamp(3rem,5vw,6rem)]">
-            <OperationsMap
-              caption={
-                <p className="text-body font-light text-pretty text-copy md:text-white">
-                  <RichText line={services.teams} />
-                </p>
-              }
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Baumarine by Klaveness */}
-      <section aria-labelledby="baumarine-title" className={sectionY}>
-        <div className={`container-site items-center ${split.imageText}`}>
-          <Photo
-            image={baumarine.image}
-            alt={baumarine.imageAlt}
-            sizes="(min-width: 768px) 50vw, 100vw"
-          />
-          <div className="reveal">
-            <SectionIntro
-              id="baumarine-title"
-              eyebrow={baumarine.eyebrow}
-              title={baumarine.title}
-            />
-            <Paragraphs
-              items={baumarine.paragraphs}
-              className="mt-[clamp(1.25rem,2vw,2.25rem)] space-y-[1.15em]"
-            />
-            <ArrowLink href={baumarine.link.href} className="mt-[clamp(1.5rem,2.6vw,3rem)]">
-              {baumarine.link.label}
-            </ArrowLink>
-          </div>
-        </div>
-      </section>
-
       {/* Innovation is in our DNA */}
-      <section
-        aria-labelledby="innovation-title"
-        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
-      >
+      <section aria-labelledby="innovation-title" className={sectionY}>
         <div className={`container-site items-center ${split.textImage}`}>
           <div className="reveal">
             <SectionIntro
@@ -188,6 +120,50 @@ export default function KlavenessDryBulkPage() {
             alt={innovation.imageAlt}
             sizes="(min-width: 768px) 50vw, 100vw"
           />
+        </div>
+      </section>
+
+      {/* Management */}
+      <section
+        aria-labelledby="management-title"
+        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
+      >
+        <div className="container-site">
+          <h2 id="management-title" className="reveal heading-display text-section text-copy">
+            {management.title}
+          </h2>
+          <ul
+            // Each card spans four shared rows (photo, name, role, office) so they line up across a row.
+            className="mt-[clamp(1.75rem,3vw,3.5rem)] grid grid-cols-2 gap-x-[clamp(1rem,2vw,2.5rem)] gap-y-[clamp(2rem,3.4vw,4rem)] md:grid-cols-4"
+          >
+            {management.people.map((person, index) => (
+              <li
+                key={person.name}
+                className={`reveal row-span-4 grid grid-rows-subgrid gap-y-0 ${index ? `reveal-delay-${Math.min(index, 2)}` : ""}`}
+              >
+                <span className="relative block aspect-[4/5] overflow-hidden rounded-media bg-mist">
+                  <Image
+                    src={person.image}
+                    alt={person.imageAlt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 768px) 22vw, 46vw"
+                    style={{ objectPosition: person.focus }}
+                    className="object-cover"
+                  />
+                </span>
+                <span className="heading-display mt-[clamp(0.875rem,1.3vw,1.5rem)] block text-[clamp(1.125rem,1.55vw,1.75rem)] text-copy">
+                  {person.name}
+                </span>
+                <span className="mt-1 block text-body-sm font-light text-pretty text-copy">
+                  {person.role}
+                </span>
+                <span className="mt-2 block text-eyebrow font-medium text-orange-ink uppercase">
+                  {person.office}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

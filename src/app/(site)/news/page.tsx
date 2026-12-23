@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import { TitleBand } from "@/components/layout/TitleBand";
+import { MediaContacts } from "@/components/news/MediaContacts";
 import { Newsroom, NewsroomGrid } from "@/components/news/Newsroom";
 import { getNewsArticles, getNewsCategories, toNewsCard } from "@/lib/news/articles";
 import { NEWS_PAGE_SIZE } from "@/lib/news/shared";
@@ -38,7 +39,10 @@ export default async function NewsPage() {
         breadcrumb={[{ label: "News" }]}
       />
 
-      <section aria-label="Articles" className="pt-[clamp(3rem,5vw,6rem)] pb-32 md:pb-44">
+      <section
+        aria-label="Articles"
+        className="pt-[clamp(3rem,5vw,6rem)] pb-[clamp(5rem,8vw,9rem)]"
+      >
         <div className="container-site">
           <Suspense
             fallback={
@@ -54,6 +58,8 @@ export default async function NewsPage() {
           </Suspense>
         </div>
       </section>
+
+      <MediaContacts />
     </>
   );
 }

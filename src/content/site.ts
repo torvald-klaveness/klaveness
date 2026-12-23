@@ -97,7 +97,7 @@ export const mainNav: NavItem[] = [
     href: "/contact/offices",
     children: [
       { label: "Offices", href: "/contact/offices" },
-      { label: "Team", href: "/contact/team" },
+      { label: "Team directory", href: "/contact/team" },
     ],
   },
 ];

@@ -11,7 +11,7 @@ import type { RichLine } from "@/content/types";
 
 export const contactPages = {
   offices: { label: "Offices", href: "/contact/offices" },
-  team: { label: "Team", href: "/contact/team" },
+  team: { label: "Team directory", href: "/contact/team" },
 } as const;
 
 export type OfficeDetail = {
@@ -146,12 +146,12 @@ export const officesPage = {
 /* Content from klaveness.com/team. */
 export const teamPage = {
   meta: {
-    title: "Team",
+    title: "Team directory",
     description:
       "Find your department from our team across the world: Klaveness Finance, Klaveness Dry Bulk and Klaveness Shore Services.",
   },
   hero: {
-    eyebrow: "Team",
+    eyebrow: "Team directory",
     statement: [
       // Client (Oct 2026): "150+" is the whole group, not everyone listed here, so no number.
       { text: "Find your department from our " },

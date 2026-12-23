@@ -1,7 +1,10 @@
 import baumarineFleetImage from "@/assets/images/companies/baumarine/fleet.webp";
 import baumarineHeroImage from "@/assets/images/companies/baumarine/hero-propeller.webp";
 import baumarineTeamImage from "@/assets/images/companies/baumarine/michael-jorgensen-waterfront.webp";
-import baumarineImage from "@/assets/images/companies/klaveness-dry-bulk/baumarine-mv-barramundi.webp";
+import ignacioPizarroImage from "@/assets/images/companies/klaveness-dry-bulk/ignacio-pizarro.jpg";
+import jitenMehraImage from "@/assets/images/companies/klaveness-dry-bulk/jiten-mehra.jpg";
+import peterBekkestadImage from "@/assets/images/companies/klaveness-dry-bulk/peter-bekkestad.jpg";
+import petterMarkussenImage from "@/assets/images/companies/klaveness-dry-bulk/petter-markussen.jpg";
 import heroImage from "@/assets/images/companies/klaveness-dry-bulk/hero-operations.webp";
 import marketManagerImage from "@/assets/images/companies/klaveness-dry-bulk/market-manager.webp";
 import teamImage from "@/assets/images/companies/klaveness-dry-bulk/team-and-logo.webp";
@@ -10,8 +13,20 @@ import financeInvestmentImage from "@/assets/images/companies/klaveness-finance/
 import scoutdiLogo from "@/assets/images/companies/klaveness-finance/scoutdi-logo-white.png";
 import stainlessTankersLogo from "@/assets/images/companies/klaveness-finance/stainless-tankers-logo-white.png";
 import financeTeamImage from "@/assets/images/companies/klaveness-finance/team.webp";
-import type { PersonSlug } from "@/content/leadership";
+import { people, type PersonSlug } from "@/content/leadership";
 import type { RichLine } from "@/content/types";
+
+/**
+ * Klaveness Dry Bulk as a hub: its pages share one sub-menu under each hero,
+ * so the section reads as a site within the site. Overview is set in a heavier weight.
+ */
+export const dryBulkHub = {
+  pages: [
+    { label: "Overview", href: "/companies/klaveness-dry-bulk", emphasis: true },
+    { label: "Klaveness Chartering", href: "/companies/klaveness-dry-bulk/chartering" },
+    { label: "Baumarine by Klaveness", href: "/companies/klaveness-dry-bulk/baumarine" },
+  ],
+} as const;
 
 /*
  * Content from the current klaveness.com/businesses/klaveness-dry-bulk page,
@@ -53,6 +68,73 @@ export const dryBulkPage = {
     imageAlt:
       "A Klaveness Dry Bulk colleague working at his screens, with the Klaveness Dry Bulk logo",
   },
+  management: {
+    title: "Management team",
+    people: [
+      {
+        name: "Michael Jørgensen",
+        role: "Executive Vice President, Head of Dry Bulk",
+        office: "Singapore",
+        image: people["michael-jorgensen"].image,
+        imageAlt: "Portrait of Michael Jørgensen",
+        focus: "50% 25%",
+      },
+      {
+        name: "Jiten Mehra",
+        role: "Vice President, Head of Dry Bulk Operations",
+        office: "Singapore",
+        image: jitenMehraImage,
+        imageAlt: "Portrait of Jiten Mehra, smiling, in a dark jacket and white shirt",
+        focus: "52% 30%",
+      },
+      {
+        name: "Peter Bekkestad",
+        role: "Vice President, Head of Financial Trading and Bunker",
+        office: "Dubai",
+        image: peterBekkestadImage,
+        imageAlt: "Portrait of Peter Bekkestad in a dark jacket and striped shirt",
+        focus: "52% 30%",
+      },
+      {
+        name: "Petter Markussen",
+        role: "Vice President, Head of Performance, Risk and Finance",
+        office: "Oslo",
+        image: petterMarkussenImage,
+        imageAlt: "Portrait of Petter Markussen, smiling, in a dark jacket and light-blue shirt",
+        focus: "52% 30%",
+      },
+    ],
+  },
+  innovation: {
+    eyebrow: "Digital innovation",
+    title: "Innovation is in our DNA",
+    paragraphs: [
+      "Klaveness Dry Bulk developed its ‘Market Manager’ initiative to improve freight decision-making and increase transparency in bulk shipping markets. What began as an internal innovation soon became a market-facing digital solution.",
+      "Today, these products are fully owned and developed by Klaveness Digital, the digital arm of Torvald Klaveness that focuses on delivering decision-support software solutions for the global maritime industry.",
+      "We are proud of what we built at Klaveness Dry Bulk and the role it has played in strengthening freight decision-making for industrial clients. As ‘Market Manager’ continues to live and evolve within Klaveness Digital, we remain committed to advancing digital innovation across our commercial platform.",
+    ],
+    link: { label: "Explore Klaveness Digital", href: "https://www.klavenessdigital.com" },
+    image: marketManagerImage,
+    imageAlt: "Phone showing a vessel’s performance charts and ratings in Market Manager",
+  },
+} as const;
+
+/* Klaveness Chartering: the "Our services" section of the Klaveness Dry Bulk page, as its own page. */
+export const charteringPage = {
+  meta: {
+    title: "Klaveness Chartering",
+    description:
+      "Klaveness Chartering delivers freight solutions to cargo owners and shipowners across the global dry bulk market, with 80 years of experience.",
+  },
+  hero: {
+    eyebrow: "Klaveness Chartering",
+    statement: [
+      { text: "Freight solutions for " },
+      { text: "cargo owners and shipowners", strong: true },
+      { text: " across the global dry bulk market" },
+    ] satisfies RichLine,
+    image: heroImage,
+  },
   services: {
     eyebrow: "Our services",
     title: "Klaveness Chartering",
@@ -83,29 +165,6 @@ export const dryBulkPage = {
       },
     ] satisfies RichLine,
   },
-  baumarine: {
-    eyebrow: "Our Panamax pool",
-    title: "Baumarine by Klaveness",
-    paragraphs: [
-      "Baumarine is our global Panamax and Kamsarmax pool and strategic platform for shipowners in volatile freight markets.",
-      "Through scale, collaboration and data-driven insight, we offer owners an alternative to traditional employment structures, putting owners back in control of their assets.",
-    ],
-    link: { label: "Explore Baumarine", href: "/companies/klaveness-dry-bulk/baumarine" },
-    image: baumarineImage,
-    imageAlt: "A bulk carrier on the horizon at sunset, framed by dark cliffs",
-  },
-  innovation: {
-    eyebrow: "Digital innovation",
-    title: "Innovation is in our DNA",
-    paragraphs: [
-      "Klaveness Dry Bulk developed its ‘Market Manager’ initiative to improve freight decision-making and increase transparency in bulk shipping markets. What began as an internal innovation soon became a market-facing digital solution.",
-      "Today, these products are fully owned and developed by Klaveness Digital, the digital arm of Torvald Klaveness that focuses on delivering decision-support software solutions for the global maritime industry.",
-      "We are proud of what we built at Klaveness Dry Bulk and the role it has played in strengthening freight decision-making for industrial clients. As ‘Market Manager’ continues to live and evolve within Klaveness Digital, we remain committed to advancing digital innovation across our commercial platform.",
-    ],
-    link: { label: "Explore Klaveness Digital", href: "https://www.klavenessdigital.com" },
-    image: marketManagerImage,
-    imageAlt: "Phone showing a vessel’s performance charts and ratings in Market Manager",
-  },
 } as const;
 
 /*
@@ -114,12 +173,12 @@ export const dryBulkPage = {
  */
 export const baumarinePage = {
   meta: {
-    title: "Baumarine",
+    title: "Baumarine by Klaveness",
     description:
       "Baumarine, the largest dry bulk Panamax and Kamsarmax pool worldwide, connects shipowners globally. Through close collaboration, scale, and advanced data analytics, we put owners back in control of their assets.",
   },
   hero: {
-    eyebrow: "Baumarine",
+    eyebrow: "Baumarine by Klaveness",
     statement: [
       { text: "Klaveness is " },
       { text: "the pioneer in pools", strong: true },
@@ -176,8 +235,14 @@ export const baumarinePage = {
       },
       { text: "Stronger Together", strong: true },
     ] satisfies RichLine,
-    // Same address as the current page's "contact the team" button.
-    contact: { label: "Contact the team", href: "mailto:ipi@klaveness.com" },
+  },
+  contact: {
+    title: "Contact",
+    name: "Ignacio Pizarro",
+    role: "VP, Global Head of Partner Relations, Baumarine by Klaveness",
+    email: "ipi@klaveness.com",
+    image: ignacioPizarroImage,
+    imageAlt: "Portrait of Ignacio Pizarro, smiling, in a navy jacket and striped shirt",
   },
 } as const;
 

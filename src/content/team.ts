@@ -326,6 +326,18 @@ export const teamSections: TeamSection[] = [
                 role: "Chartering Manager",
                 email: null,
               },
+              {
+                name: "Haruki Chua",
+                office: "Tokyo",
+                role: "General Manager",
+                email: null,
+              },
+              {
+                name: "Alexey Piskun",
+                office: "Oslo",
+                role: "Data Scientist",
+                email: null,
+              },
             ],
           },
         ],
@@ -494,52 +506,6 @@ export const teamSections: TeamSection[] = [
                 office: "Oslo",
                 role: "Vice President, Dry Bulk Treasury and Risk",
                 email: "finance@klaveness.com",
-              },
-            ],
-          },
-        ],
-      },
-      {
-        title: "Market Manager",
-        groups: [
-          {
-            title: "Product",
-            emails: [],
-            people: [
-              {
-                name: "Haruki Chua",
-                office: "Tokyo",
-                role: "General Manager",
-                email: null,
-              },
-            ],
-          },
-          {
-            title: "Research",
-            emails: [],
-            people: [
-              {
-                name: "Alexey Piskun",
-                office: "Oslo",
-                role: "Data Scientist",
-                email: null,
-              },
-            ],
-          },
-        ],
-      },
-      {
-        title: "QuantBook",
-        groups: [
-          {
-            title: null,
-            emails: [],
-            people: [
-              {
-                name: "Ragnhild Noven",
-                office: "Oslo",
-                role: "Senior Quantitative Researcher",
-                email: null,
               },
             ],
           },

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 
 import { PageHero } from "@/components/layout/PageHero";
+import { PageTabs } from "@/components/layout/PageTabs";
+import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import { Paragraphs, Photo, sectionY, split } from "@/components/sustainability/blocks";
-import { ArrowLink } from "@/components/ui/ArrowLink";
 import { RichText } from "@/components/ui/RichText";
-import { baumarinePage as page } from "@/content/companies";
+import { baumarinePage as page, dryBulkHub } from "@/content/companies";
 import { sharedOpenGraph } from "@/lib/metadata";
 
 export const metadata: Metadata = {
@@ -21,10 +22,11 @@ export const metadata: Metadata = {
 };
 
 export default function BaumarinePage() {
-  const { hero, intro, valueProposition, closing } = page;
+  const { hero, intro, valueProposition, closing, contact } = page;
 
   return (
     <>
+      <ScrollToTop />
       <PageHero
         eyebrow={hero.eyebrow}
         statement={hero.statement}
@@ -32,6 +34,8 @@ export default function BaumarinePage() {
         nextId="intro"
         imagePosition="68% 40%"
       />
+
+      <PageTabs label="Klaveness Dry Bulk" items={dryBulkHub.pages} />
 
       {/* Tradition meets innovation */}
       <section
@@ -92,14 +96,49 @@ export default function BaumarinePage() {
       </section>
 
       {/* Stronger Together */}
-      <section aria-label="Contact" className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}>
+      <section aria-label="Stronger Together" className={sectionY}>
         <div className="reveal container-site flex flex-col items-center text-center">
           <p className="max-w-[min(100%,56rem)] font-serif text-quote font-light text-balance text-copy">
             <RichText line={closing.statement} strongClassName="font-semibold" />
           </p>
-          <ArrowLink href={closing.contact.href} className="mt-[clamp(1.5rem,2.6vw,3rem)]">
-            {closing.contact.label}
-          </ArrowLink>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section
+        aria-labelledby="contact-title"
+        className={`${sectionY} pb-[clamp(3.5rem,6vw,7rem)]`}
+      >
+        <div className="container-site">
+          <div className="reveal grid gap-[clamp(1.5rem,3vw,3.5rem)] border-t border-copy pt-[clamp(1.75rem,3vw,3.5rem)] md:grid-cols-[max-content_minmax(0,1fr)] md:gap-[clamp(2.5rem,6vw,7rem)]">
+            <h2 id="contact-title" className="heading-display text-section text-balance text-copy">
+              {contact.title}
+            </h2>
+            <div className="flex items-center gap-[clamp(1.25rem,2vw,2.25rem)]">
+              <div className="relative aspect-[4/5] w-[clamp(9rem,14vw,16rem)] shrink-0 overflow-hidden rounded-[clamp(0.75rem,1vw,1.25rem)] bg-mist">
+                <Image
+                  src={contact.image}
+                  alt={contact.imageAlt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 768px) 14vw, 144px"
+                  className="object-cover object-[50%_25%]"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="heading-display text-[clamp(1.375rem,2vw,2.25rem)] text-copy">
+                  {contact.name}
+                </p>
+                <p className="mt-1 text-body-sm font-light text-pretty text-copy">{contact.role}</p>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="mt-[clamp(0.75rem,1.2vw,1.25rem)] inline-block text-body-sm font-medium break-all text-orange-ink underline decoration-orange/40 underline-offset-4 transition-colors hover:decoration-orange"
+                >
+                  {contact.email}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>
